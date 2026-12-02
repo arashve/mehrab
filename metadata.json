@@ -1,0 +1,6 @@
+{
+  "name": "سامانه مهرآب | مدیریت خدمات مشترکین",
+  "description": "وب‌سایت معرفی سامانه مهرآب و اپلیکیشن وصول مطالبات — شرکت توسعه سازه‌های اطلاعاتی نوین مهرآب با طراحی کامل متریال ۳",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
