@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import { MaterialShape } from './MaterialShape';
 
-// ExpressiveMotionTokens: slow spatial (200, .8), default spatial (380, .8).
-const footerSpring = { type: 'spring' as const, stiffness: 200, damping: 2 * 0.8 * Math.sqrt(200), mass: 1 };
+// ExpressiveMotionTokens: default spatial (380, .8).
 const contentSpring = { type: 'spring' as const, stiffness: 380, damping: 2 * 0.8 * Math.sqrt(380), mass: 1 };
 const COLLAPSED_HEIGHT = 88;
+const REVEAL_DISTANCE = 120;
 const footerValues = [
   { icon: 'fact_check', title: 'مسیر روشن برای هر درخواست', description: 'ثبت، پیگیری و پاسخ‌گویی در بستری یکپارچه.' },
   { icon: 'devices', title: 'ابزار مناسب هر نقش', description: 'از اپلیکیشن میدانی تا کارتابل مدیریتی.' },
@@ -15,40 +15,20 @@ const footerValues = [
 export function SiteFooter() {
   const stageRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLElement>(null);
-  const manualScrollRef = useRef<number | null>(null);
+  const expandedRef = useRef(false);
+  const autoScrollRef = useRef(false);
+  const scrollAnimationRef = useRef<{ stop: () => void } | null>(null);
+  const previewResetRef = useRef<number | null>(null);
   const visible = useInView(footerRef);
   const [isExpanded, setExpanded] = useState(false);
   const reducedMotion = useReducedMotion();
+  const revealProgress = useMotionValue(0);
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window === 'undefined' ? 1200 : window.innerWidth
   );
   const isMobile = viewportWidth <= 640;
   const isTablet = viewportWidth > 640 && viewportWidth <= 900;
   const expandedHeight = isMobile ? 540 : 535;
-
-  useEffect(() => {
-    const onScroll = () => {
-      if (manualScrollRef.current !== null && Math.abs(window.scrollY - manualScrollRef.current) < 24) return;
-      manualScrollRef.current = null;
-      const top = stageRef.current?.getBoundingClientRect().top ?? Infinity;
-      setExpanded(window.scrollY > 0 && top < window.innerHeight);
-    };
-    const onWheel = (event: WheelEvent) => {
-      if (event.deltaY <= 0 || window.scrollY > 1) return;
-      const top = stageRef.current?.getBoundingClientRect().top ?? Infinity;
-      if (top < window.innerHeight) setExpanded(true);
-    };
-    const onResize = () => setViewportWidth(window.innerWidth);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('resize', onResize);
-    onScroll();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('resize', onResize);
-    };
-  }, []);
 
   const collapsedBadge = { left: isMobile ? 16 : isTablet ? 28 : 40, top: 10, width: 68, height: 68 };
   const expandedBadge = {
@@ -57,6 +37,173 @@ export function SiteFooter() {
     width: isMobile ? 116 : isTablet ? 220 : 320,
     height: isMobile ? 116 : isTablet ? 220 : 320,
   };
+  const badgeLeft = useTransform(revealProgress, [0, 1], [collapsedBadge.left, expandedBadge.left]);
+  const badgeTop = useTransform(revealProgress, [0, 1], [collapsedBadge.top, expandedBadge.top]);
+  const badgeWidth = useTransform(revealProgress, [0, 1], [collapsedBadge.width, expandedBadge.width]);
+  const badgeHeight = useTransform(revealProgress, [0, 1], [collapsedBadge.height, expandedBadge.height]);
+
+  // Keep the sheet's bottom at the viewport edge while the page is pulled upward.
+  const applyProgress = useCallback((progress: number, followSheet: boolean) => {
+    const footerTop = (stageRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+    const height = COLLAPSED_HEIGHT + (expandedHeight - COLLAPSED_HEIGHT) * progress;
+    revealProgress.set(progress);
+    if (footerRef.current) footerRef.current.style.height = `${height}px`;
+    if (followSheet) window.scrollTo(0, Math.max(0, footerTop + height - window.innerHeight));
+  }, [expandedHeight, revealProgress]);
+
+  const revealFooter = useCallback(() => {
+    if (expandedRef.current) return;
+    if (previewResetRef.current !== null) window.clearTimeout(previewResetRef.current);
+    scrollAnimationRef.current?.stop();
+    expandedRef.current = true;
+    autoScrollRef.current = true;
+    document.documentElement.classList.add('footer-dragging');
+    setExpanded(true);
+
+    if (reducedMotion) {
+      applyProgress(1, true);
+      autoScrollRef.current = false;
+      document.documentElement.classList.remove('footer-dragging');
+      return;
+    }
+
+    scrollAnimationRef.current = animate(revealProgress.get(), 1, {
+      type: 'spring', stiffness: 150, damping: 20,
+      onUpdate: (value) => applyProgress(value, true),
+      onComplete: () => {
+        applyProgress(1, true);
+        autoScrollRef.current = false;
+        scrollAnimationRef.current = null;
+        document.documentElement.classList.remove('footer-dragging');
+      },
+    });
+  }, [applyProgress, reducedMotion, revealProgress]);
+
+  const collapseFooter = useCallback((followSheet: boolean) => {
+    if (previewResetRef.current !== null) window.clearTimeout(previewResetRef.current);
+    scrollAnimationRef.current?.stop();
+    autoScrollRef.current = false;
+    expandedRef.current = false;
+    if (followSheet) document.documentElement.classList.add('footer-dragging');
+    setExpanded(false);
+    if (reducedMotion) {
+      applyProgress(0, followSheet);
+      document.documentElement.classList.remove('footer-dragging');
+      return;
+    }
+    scrollAnimationRef.current = animate(revealProgress.get(), 0, {
+      type: 'spring', stiffness: 170, damping: 22,
+      onUpdate: (value) => applyProgress(value, followSheet),
+      onComplete: () => {
+        applyProgress(0, followSheet);
+        scrollAnimationRef.current = null;
+        document.documentElement.classList.remove('footer-dragging');
+      },
+    });
+  }, [applyProgress, reducedMotion, revealProgress]);
+
+  useEffect(() => {
+    let wheelDistance = 0;
+    let lastWheelTime = 0;
+    let touchStartY: number | null = null;
+    const settlePreview = () => {
+      if (expandedRef.current) return;
+      wheelDistance = 0;
+      scrollAnimationRef.current?.stop();
+      if (reducedMotion) {
+        applyProgress(0, true);
+        document.documentElement.classList.remove('footer-dragging');
+        return;
+      }
+      scrollAnimationRef.current = animate(revealProgress.get(), 0, {
+        type: 'spring', stiffness: 240, damping: 22,
+        onUpdate: (value) => applyProgress(value, true),
+        onComplete: () => {
+          applyProgress(0, true);
+          scrollAnimationRef.current = null;
+          document.documentElement.classList.remove('footer-dragging');
+        },
+      });
+    };
+    const preview = (distance: number) => {
+      if (previewResetRef.current !== null) window.clearTimeout(previewResetRef.current);
+      scrollAnimationRef.current?.stop();
+      document.documentElement.classList.add('footer-dragging');
+      applyProgress(0.12 * (1 - Math.exp(-distance / 55)), true);
+      previewResetRef.current = window.setTimeout(settlePreview, 320);
+    };
+    const onScroll = () => {
+      if (autoScrollRef.current || !expandedRef.current || window.scrollY > 1) return;
+      collapseFooter(false);
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (autoScrollRef.current) {
+        event.preventDefault();
+        if (event.deltaY < 0) collapseFooter(true);
+        return;
+      }
+      if (expandedRef.current || event.ctrlKey || event.metaKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const top = stageRef.current?.getBoundingClientRect().top ?? Infinity;
+      if (top >= window.innerHeight) return;
+      if (event.deltaY <= 0) {
+        wheelDistance = 0;
+        if (revealProgress.get() > 0) settlePreview();
+        return;
+      }
+      event.preventDefault();
+      if (event.timeStamp - lastWheelTime > 900) wheelDistance = 0;
+      lastWheelTime = event.timeStamp;
+      wheelDistance += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+      if (wheelDistance >= REVEAL_DISTANCE) {
+        wheelDistance = 0;
+        revealFooter();
+      } else preview(wheelDistance);
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      touchStartY = event.touches[0]?.clientY ?? null;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (autoScrollRef.current) {
+        event.preventDefault();
+        if (touchStartY !== null && (event.touches[0]?.clientY ?? touchStartY) > touchStartY + 24) collapseFooter(true);
+        return;
+      }
+      if (expandedRef.current || touchStartY === null) return;
+      const top = stageRef.current?.getBoundingClientRect().top ?? Infinity;
+      if (top >= window.innerHeight) return;
+      const distance = touchStartY - (event.touches[0]?.clientY ?? touchStartY);
+      if (distance <= 0) return;
+      event.preventDefault();
+      if (distance >= REVEAL_DISTANCE) {
+        touchStartY = null;
+        revealFooter();
+      } else preview(distance);
+    };
+    const onTouchEnd = () => {
+      touchStartY = null;
+      if (!expandedRef.current && revealProgress.get() > 0) settlePreview();
+    };
+    const onResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('resize', onResize);
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('resize', onResize);
+      if (previewResetRef.current !== null) window.clearTimeout(previewResetRef.current);
+      scrollAnimationRef.current?.stop();
+      autoScrollRef.current = false;
+      document.documentElement.classList.remove('footer-dragging');
+    };
+  }, [applyProgress, collapseFooter, reducedMotion, revealFooter, revealProgress]);
 
   return (
     <div ref={stageRef} id="about" className="site-footer-stage">
@@ -64,28 +211,25 @@ export function SiteFooter() {
           ref={footerRef}
           className={`site-footer${isExpanded ? ' is-expanded' : ''}`}
           aria-label="درباره مهرآب"
-          initial={false}
-          animate={{ height: isExpanded ? expandedHeight : COLLAPSED_HEIGHT }}
-          transition={reducedMotion ? { duration: 0 } : footerSpring}
+          style={{ height: COLLAPSED_HEIGHT }}
         >
           <motion.div
             className="site-footer-brand"
-            initial={false}
-            animate={isExpanded ? expandedBadge : collapsedBadge}
-            transition={reducedMotion ? { duration: 0 } : footerSpring}
+            style={{ left: badgeLeft, top: badgeTop, width: badgeWidth, height: badgeHeight }}
           >
             <MaterialShape active={isExpanded && visible} />
             <img className="site-footer-logo" src="/assets/aistudio/mehrab-logo-white.png" alt="لوگوی مهرآب" />
           </motion.div>
 
           <md-icon-button
+            type="button"
             className="site-footer-toggle"
             aria-label={isExpanded ? 'جمع کردن فوتر' : 'باز کردن فوتر'}
             aria-expanded={isExpanded}
             aria-controls="footer-details"
             onClick={() => {
-              manualScrollRef.current = window.scrollY;
-              setExpanded((expanded) => !expanded);
+              if (!expandedRef.current) revealFooter();
+              else collapseFooter(true);
             }}
           >
             <md-icon>{isExpanded ? 'expand_more' : 'expand_less'}</md-icon>
