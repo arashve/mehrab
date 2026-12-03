@@ -82,12 +82,13 @@ export function SiteFooter() {
   const collapseFooter = useCallback((followSheet: boolean) => {
     if (previewResetRef.current !== null) window.clearTimeout(previewResetRef.current);
     scrollAnimationRef.current?.stop();
-    autoScrollRef.current = false;
+    autoScrollRef.current = followSheet;
     expandedRef.current = false;
     if (followSheet) document.documentElement.classList.add('footer-dragging');
     setExpanded(false);
     if (reducedMotion) {
       applyProgress(0, followSheet);
+      autoScrollRef.current = false;
       document.documentElement.classList.remove('footer-dragging');
       return;
     }
@@ -96,6 +97,7 @@ export function SiteFooter() {
       onUpdate: (value) => applyProgress(value, followSheet),
       onComplete: () => {
         applyProgress(0, followSheet);
+        autoScrollRef.current = false;
         scrollAnimationRef.current = null;
         document.documentElement.classList.remove('footer-dragging');
       },
@@ -139,10 +141,17 @@ export function SiteFooter() {
     const onWheel = (event: WheelEvent) => {
       if (autoScrollRef.current) {
         event.preventDefault();
-        if (event.deltaY < 0) collapseFooter(true);
+        if (expandedRef.current && event.deltaY < 0) collapseFooter(true);
         return;
       }
-      if (expandedRef.current || event.ctrlKey || event.metaKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (expandedRef.current) {
+        if (event.deltaY < 0) {
+          event.preventDefault();
+          collapseFooter(true);
+        }
+        return;
+      }
       const top = stageRef.current?.getBoundingClientRect().top ?? Infinity;
       if (top >= window.innerHeight) return;
       if (event.deltaY <= 0) {
@@ -163,15 +172,23 @@ export function SiteFooter() {
       touchStartY = event.touches[0]?.clientY ?? null;
     };
     const onTouchMove = (event: TouchEvent) => {
+      const currentY = event.touches[0]?.clientY ?? touchStartY;
       if (autoScrollRef.current) {
         event.preventDefault();
-        if (touchStartY !== null && (event.touches[0]?.clientY ?? touchStartY) > touchStartY + 24) collapseFooter(true);
+        if (expandedRef.current && touchStartY !== null && currentY !== null && currentY > touchStartY + 8) collapseFooter(true);
         return;
       }
-      if (expandedRef.current || touchStartY === null) return;
+      if (expandedRef.current) {
+        if (touchStartY !== null && currentY !== null && currentY > touchStartY) {
+          event.preventDefault();
+          if (currentY > touchStartY + 8) collapseFooter(true);
+        }
+        return;
+      }
+      if (touchStartY === null) return;
       const top = stageRef.current?.getBoundingClientRect().top ?? Infinity;
       if (top >= window.innerHeight) return;
-      const distance = touchStartY - (event.touches[0]?.clientY ?? touchStartY);
+      const distance = touchStartY - (currentY ?? touchStartY);
       if (distance <= 0) return;
       event.preventDefault();
       if (distance >= REVEAL_DISTANCE) {
@@ -181,7 +198,7 @@ export function SiteFooter() {
     };
     const onTouchEnd = () => {
       touchStartY = null;
-      if (!expandedRef.current && revealProgress.get() > 0) settlePreview();
+      if (!autoScrollRef.current && !expandedRef.current && revealProgress.get() > 0) settlePreview();
     };
     const onResize = () => setViewportWidth(window.innerWidth);
     window.addEventListener('scroll', onScroll, { passive: true });
