@@ -12,10 +12,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from 'react';
-import {
-  APP_SCREENSHOT_PATH,
-  WEB_SCREENSHOT_PATH,
-} from '../data/mehrabData';
+import { APP_SCREENSHOT_PATH, WEB_SCREENSHOT_PATH } from '../data/mehrabData';
 import { M3_DURATION, M3_EASING } from './M3Motion';
 import { SiteFooter } from './SiteFooter';
 
@@ -23,82 +20,50 @@ const slides = [
   {
     id: 'app',
     icon: 'android',
+    eyebrow: 'اپلیکیشن اندرویدی',
     title: 'اپلیکیشن وصول مطالبات',
-    description: 'ثبت عملیات میدانی و پیگیری ارسال اطلاعات.',
-    image: APP_SCREENSHOT_PATH,
-    imageAlt: 'نمای اپلیکیشن وصول مطالبات مهرآب',
-    widths: ['50%', '8%', '0%'],
-    expanded: [1, 0, 0],
+    description: 'ثبت عملیات میدانی، جست‌وجوی اشتراک و پیگیری اطلاعات در هر زمان.',
+    widths: [85, 15],
+    expanded: [1, 0],
     action: 'app',
   },
   {
     id: 'web',
     icon: 'language',
-    title: 'سامانه تحت وب مهرآب',
-    description: 'میز خدمت، گزارش‌ها و ابزار پشتیبانی یکپارچه.',
-    image: WEB_SCREENSHOT_PATH,
-    imageAlt: 'نمای سامانه تحت وب مهرآب',
-    widths: ['34%', '50%', '8%'],
-    expanded: [1, 1, 0],
-    action: 'web',
-  },
-  {
-    id: 'cartable',
-    icon: 'support_agent',
-    title: 'کارتابل خدمات مشترکین',
-    description: 'ثبت و پیگیری درخواست‌ها برای کارشناسان و مدیران.',
-    image: '/assets/aistudio/mehrab-pattern.jpeg',
-    imageAlt: 'نقوش انتزاعی آبی مهرآب',
-    widths: ['8%', '34%', '34%'],
-    expanded: [0, 1, 1],
-    action: 'web',
-  },
-  {
-    id: 'reports',
-    icon: 'monitoring',
-    title: 'پایش و گزارش‌های مدیریتی',
-    description: 'نمایش وضعیت سرویس‌ها و گزارش‌های مورد نیاز مدیران.',
-    image: '/assets/aistudio/mehrab-sculptures.png',
-    imageAlt: 'اشکال سه‌بعدی آبی مهرآب',
-    widths: ['0%', '8%', '50%'],
-    expanded: [0, 0, 1],
+    eyebrow: 'سامانه تحت وب',
+    title: 'سامانه مدیریت خدمات مشترکین',
+    description: 'میز خدمت، کارتابل و گزارش‌ها در یک فضای ساده و یکپارچه.',
+    widths: [15, 85],
+    expanded: [0, 1],
     action: 'web',
   },
 ] as const;
 
-const carouselPages = [0, 1, 2];
+const carouselPages = [0, 1];
 type CarouselSlide = (typeof slides)[number];
 
 function CarouselItem({
   item,
   index,
   progress,
-  visible,
+  active,
   onOpen,
 }: {
   item: CarouselSlide;
   index: number;
   progress: MotionValue<number>;
-  visible: boolean;
+  active: boolean;
   onOpen: () => void;
 }) {
-  const flexGrow = useTransform(
-    progress,
-    carouselPages,
-    item.widths.map((width) => Number.parseFloat(width))
-  );
+  const flexGrow = useTransform(progress, carouselPages, [...item.widths]);
   const captionOpacity = useTransform(progress, carouselPages, [...item.expanded]);
-  const itemOpacity = useTransform(
-    progress,
-    carouselPages,
-    item.widths.map((width) => (width === '0%' ? 0 : 1))
-  );
+  const peekOpacity = useTransform(progress, carouselPages, item.expanded.map((expanded) => 1 - expanded));
 
   return (
     <motion.div
       className="hero-carousel-item"
-      style={{ flexGrow, opacity: itemOpacity }}
-      aria-hidden={!visible}
+      style={{ flexGrow }}
+      data-expanded={active ? 'true' : 'false'}
       role="group"
       aria-roledescription="slide"
       aria-label={`${index + 1} از ${slides.length}: ${item.title}`}
@@ -107,20 +72,34 @@ function CarouselItem({
         <button
           className={`hero-carousel-card-button hero-carousel-card-${item.id}`}
           type="button"
-          tabIndex={visible ? 0 : -1}
-          aria-label={`نمایش ${item.title}`}
+          aria-label={`${active ? 'باز کردن' : 'نمایش'} ${item.title}`}
           onClick={onOpen}
         >
           <md-ripple />
           <md-focus-ring />
-          <img src={item.image} alt={item.imageAlt} draggable={false} />
-          <span className="hero-carousel-scrim" aria-hidden="true" />
+          {item.id === 'app' ? (
+            <span className="hero-carousel-media hero-carousel-media-app" aria-hidden="true">
+              <img src={APP_SCREENSHOT_PATH} alt="" draggable={false} />
+            </span>
+          ) : (
+            <span className="hero-carousel-media hero-carousel-media-web" aria-hidden="true">
+              <span className="hero-carousel-media-frame">
+                <span className="hero-carousel-browser-bar"><i /><i /><i /></span>
+                <img src={WEB_SCREENSHOT_PATH} alt="" draggable={false} />
+              </span>
+            </span>
+          )}
           <motion.span className="hero-carousel-caption" style={{ opacity: captionOpacity }}>
             <md-icon className="hero-carousel-icon">{item.icon}</md-icon>
+            <span className="hero-carousel-eyebrow">{item.eyebrow}</span>
             <span className="hero-carousel-title">{item.title}</span>
             <span className="hero-carousel-description">
               {item.description}
             </span>
+            <span className="hero-carousel-action">آشنایی بیشتر <md-icon>arrow_back</md-icon></span>
+          </motion.span>
+          <motion.span className="hero-carousel-peek-mark" style={{ opacity: peekOpacity }} aria-hidden="true">
+            <md-icon>{item.icon}</md-icon>
           </motion.span>
         </button>
       </md-filled-card>
@@ -143,7 +122,7 @@ export function HomePage({
   const carouselProgress = useMotionValue(0);
   const pointerStart = useRef<{ x: number; progress: number } | null>(null);
   const suppressClick = useRef(false);
-  const lastPage = slides.length - 2;
+  const lastPage = slides.length - 1;
 
   const goToPage = (page: number) => {
     const nextPage = Math.max(0, Math.min(lastPage, page));
@@ -156,13 +135,7 @@ export function HomePage({
 
   const handleSlideClick = (item: CarouselSlide) => {
     if (!item.expanded[activePage]) {
-      const targetPage = carouselPages.reduce((closest, page) => {
-        if (!item.expanded[page]) return closest;
-        return Math.abs(page - activePage) < Math.abs(closest - activePage)
-          ? page
-          : closest;
-      }, 0);
-      goToPage(targetPage);
+      goToPage(item.id === 'app' ? 0 : 1);
       return;
     }
 
@@ -278,7 +251,7 @@ export function HomePage({
                     item={item}
                     index={index}
                     progress={carouselProgress}
-                    visible={index >= activePage - 1 && index <= activePage + 2}
+                    active={Boolean(item.expanded[activePage])}
                     onOpen={() => handleSlideClick(item)}
                   />
                 ))}
@@ -290,7 +263,7 @@ export function HomePage({
                   className={page === activePage ? 'hero-dot active' : 'hero-dot'}
                   type="button"
                   aria-pressed={page === activePage}
-                  aria-label={['اپلیکیشن و سامانه', 'سامانه و کارتابل', 'کارتابل و گزارش‌ها'][page]}
+                  aria-label={page === 0 ? 'اپلیکیشن وصول مطالبات' : 'سامانه مدیریت خدمات مشترکین'}
                   key={page}
                   onClick={() => goToPage(page)}
                 >
