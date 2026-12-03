@@ -6,9 +6,9 @@ import {
   SearchDialog,
   WebPortalPreviewDialog,
 } from './components/Dialogs';
-import { HeroCarousel } from './components/HeroCarousel';
-import { M3_EASING } from './components/M3Motion';
+import { HomePage } from './components/HomePage';
 import { NavigationRail } from './components/NavigationRail';
+import { M3_EASING } from './components/M3Motion';
 
 /**
  * Exact implementation of Frame_26085513:
@@ -30,7 +30,7 @@ export default function App() {
     return false;
   });
 
-  const [activeNav, setActiveNav] = useState<string>('home');
+  const [activeNav, setActiveNav] = useState<string>('products');
   const [contactOpen, setContactOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [appPreviewOpen, setAppPreviewOpen] = useState(false);
@@ -51,9 +51,11 @@ export default function App() {
     if (id === 'contact') {
       setContactOpen(true);
     } else if (id === 'products') {
-      setAppPreviewOpen(true);
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (id === 'about') {
+      document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
     }
   }, []);
 
@@ -70,7 +72,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] transition-colors duration-200 flex flex-col">
-        {/* Right-Side Pure White Material 3 Navigation Rail */}
         <NavigationRail
           activeItem={activeNav}
           onSelectItem={handleSelectNav}
@@ -79,21 +80,12 @@ export default function App() {
           onToggleTheme={() => setIsDark((prev) => !prev)}
         />
 
-        {/* Main #EEF1F8 Canvas */}
-        <div className="md:pr-[84px] flex-1 flex flex-col justify-between min-h-screen">
-          {/* Top Hero + Carousel Section */}
-          <main className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-16">
-            <HeroCarousel
-              onContactClick={() => setContactOpen(true)}
-              onOpenAppPreview={() => setAppPreviewOpen(true)}
-              onOpenWebPreview={() => setWebPreviewOpen(true)}
-            />
-          </main>
-
-          {/* Bottom White Rounded Surface Sheet (exact match to bottom of Frame_26085513, ready for next sections) */}
-          <div className="w-full pl-0 pr-0 sm:pr-6 lg:pr-8 pt-24 sm:pt-36">
-            <div className="w-full min-h-[120px] sm:min-h-[150px] rounded-tr-[36px] bg-[var(--md-sys-color-surface-container-lowest)] transition-colors duration-200" />
-          </div>
+        <div className="md:pr-[100px] flex-1 min-h-screen">
+          <HomePage
+            onContactClick={() => setContactOpen(true)}
+            onOpenAppPreview={() => setAppPreviewOpen(true)}
+            onOpenWebPreview={() => setWebPreviewOpen(true)}
+          />
         </div>
 
         {/* Official Material 3 Dialogs */}
@@ -125,7 +117,6 @@ export default function App() {
           onContactClick={() => setContactOpen(true)}
         />
 
-        {/* Flat Material 3 Snackbar */}
         <AnimatePresence>
           {snackbar && (
             <motion.div

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { M3_SPRING, MehrabLogo } from './M3Shapes';
+import { M3_SPRING } from './M3Shapes';
 
 export interface RailItem {
   id: string;
@@ -9,9 +9,9 @@ export interface RailItem {
 }
 
 export const RAIL_ITEMS: RailItem[] = [
-  { id: 'home', label: 'خانه', icon: 'home' },
-  { id: 'products', label: 'محصولات', icon: 'apps' },
-  { id: 'contact', label: 'تماس', icon: 'mail' },
+  { id: 'products', label: 'محصولات', icon: 'star' },
+  { id: 'about', label: 'درباره ما', icon: 'star' },
+  { id: 'contact', label: 'تماس', icon: 'star' },
 ];
 
 interface NavigationRailProps {
@@ -42,9 +42,9 @@ export function NavigationRail({
       {/* Desktop Material 3 Navigation Rail (Right Edge in RTL) */}
       <aside
         aria-label="ناوبری سامانه مهرآب"
-        className="hidden md:flex fixed top-0 right-0 bottom-0 z-40 w-[84px] flex-col items-center justify-between py-6 bg-[var(--md-sys-color-surface-container-lowest)] transition-colors duration-200"
+        className="hidden md:flex fixed top-0 right-0 bottom-0 z-40 w-[100px] flex-col items-center justify-between py-6 bg-[var(--md-sys-color-surface-container-lowest)] transition-colors duration-200"
       >
-        <div className="flex flex-col items-center gap-6 w-full">
+        <div className="flex flex-col items-center gap-10 w-full">
           {/* Mehrab Logo directly on the white rail (matching Frame_26085513) */}
           <button
             type="button"
@@ -54,21 +54,22 @@ export function NavigationRail({
           >
             <md-ripple />
             <md-focus-ring />
-            <MehrabLogo className="w-11 h-9 relative z-10" />
+            <img
+              src="/assets/aistudio/mehrab-logo-white.png"
+              alt="لوگوی مهرآب"
+              className="brand-logo-blue relative z-10"
+            />
           </button>
 
           {/* Rounded-Square Tonal Search Button (matching Frame_26085513) */}
-          <button
-            type="button"
+          <md-filled-tonal-icon-button
             onClick={onOpenSearch}
             aria-label="جستجو در سامانه مهرآب"
             title="جستجو"
-            className="relative overflow-hidden w-12 h-12 rounded-2xl bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] flex items-center justify-center cursor-pointer transition-[border-radius,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:rounded-[20px] active:scale-95"
+            className="rail-search"
           >
-            <md-ripple />
-            <md-focus-ring />
-            <md-icon className="text-[22px] relative z-10">search</md-icon>
-          </button>
+            <md-icon>search</md-icon>
+          </md-filled-tonal-icon-button>
 
           {/* 3 Navigation Rail Items */}
           <nav className="flex flex-col items-center gap-4 w-full px-2 pt-1">
@@ -139,7 +140,11 @@ export function NavigationRail({
           onClick={() => onSelectItem('home')}
           className="flex items-center gap-2.5 cursor-pointer"
         >
-          <MehrabLogo className="w-9 h-8" />
+          <img
+            src="/assets/aistudio/mehrab-logo-white.png"
+            alt="لوگوی مهرآب"
+            className="brand-logo-blue"
+          />
           <span className="text-base font-bold text-[var(--md-sys-color-on-surface)]">
             سامانه مهرآب
           </span>
