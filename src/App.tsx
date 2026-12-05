@@ -1,16 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { GetStartedPage } from './features/get-started/GetStartedPage';
+import { HomePage } from './features/home/HomePage';
+import { SupportPage } from './features/support/SupportPage';
+import { BRAND_SHELL_COPY, type NavTabId } from './shared/content/shell.content';
 import {
   AppPreviewDialog,
   ContactDialog,
   SearchDialog,
   WebPortalPreviewDialog,
-} from './components/Dialogs';
-import { GetStartedPage } from './components/GetStartedPage';
-import { HomePage } from './components/HomePage';
-import { NavigationRail, type NavTabId } from './components/NavigationRail';
-import { SupportPage } from './components/SupportPage';
-import { M3_EASING, M3ScrollProgress } from './components/M3Motion';
+} from './shared/dialogs';
+import { NavigationRail } from './shared/layout/NavigationRail';
+import { M3_EASING, M3ScrollProgress } from './shared/motion/M3Motion';
+import { applyMaterialBlueTheme } from './shared/theme/materialBlueTheme';
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -19,7 +21,7 @@ export default function App() {
       if (stored === 'dark') return true;
       if (stored === 'light') return false;
     } catch {
-      // Ignore storage errors
+      // خطاهای دسترسی به حافظه مرورگر نادیده گرفته می‌شوند
     }
     return false;
   });
@@ -32,11 +34,12 @@ export default function App() {
   const [snackbar, setSnackbar] = useState<string | null>(null);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
+    applyMaterialBlueTheme(isDark);
+
     try {
       window.localStorage.setItem('mehrab-theme', isDark ? 'dark' : 'light');
     } catch {
-      // Ignore storage errors
+      // خطاهای دسترسی به حافظه مرورگر نادیده گرفته می‌شوند
     }
   }, [isDark]);
 
@@ -85,7 +88,6 @@ export default function App() {
               onContactClick={() => setContactOpen(true)}
               onOpenAppPreview={() => setAppPreviewOpen(true)}
               onOpenWebPreview={() => setWebPreviewOpen(true)}
-              onNavigateTab={handleSelectTab}
             />
           )}
 
@@ -99,7 +101,6 @@ export default function App() {
           )}
         </div>
 
-        {/* Material 3 Dialogs */}
         <ContactDialog
           open={contactOpen}
           onClose={() => setContactOpen(false)}
@@ -149,7 +150,7 @@ export default function App() {
                 onClick={() => setSnackbar(null)}
                 className="text-xs font-semibold text-[var(--md-sys-color-inverse-primary)] hover:underline cursor-pointer shrink-0"
               >
-                بستن
+                {BRAND_SHELL_COPY.snackbarClose}
               </button>
             </motion.div>
           )}

@@ -2,15 +2,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Material Design 3 System Tokens (@material/web)
-   Tonal Surfaces · Zero Borders · Expressive Rhythm
+   ۱. توکن‌های کامل سیستم رنگی آبی متریال دیزاین ۳ (Seed #365E97)
    ========================================================================== */
 :root {
   --md-icon-font: 'Material Symbols Rounded';
   --md-ref-typeface-brand: 'Vazirmatn', system-ui, -apple-system, sans-serif;
   --md-ref-typeface-plain: 'Vazirmatn', system-ui, -apple-system, sans-serif;
 
-  /* Official Material 3 shape scale tokens */
+  /* مقیاس گوشه‌های استاندارد متریال ۳ */
   --md-sys-shape-corner-none: 0px;
   --md-sys-shape-corner-extra-small: 4px;
   --md-sys-shape-corner-small: 8px;
@@ -19,48 +18,66 @@
   --md-sys-shape-corner-extra-large: 28px;
   --md-sys-shape-corner-full: 9999px;
 
-  /* Material 3 HCT Tonal Palette — Seed #365E97 (Mehrab Blue) */
-  --md-sys-color-primary: #365e97;
+  /* مقادیر پیش‌فرض پالت آبی متریال ۳ (حالت روشن) */
+  --md-sys-color-primary: #375e97;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #d7e2ff;
-  --md-sys-color-on-primary-container: #001b3e;
+  --md-sys-color-primary-container: #d6e3ff;
+  --md-sys-color-on-primary-container: #1b467d;
+  --md-sys-color-primary-fixed: #d6e3ff;
+  --md-sys-color-primary-fixed-dim: #a9c7ff;
+  --md-sys-color-on-primary-fixed: #001b3d;
+  --md-sys-color-on-primary-fixed-variant: #1b467d;
 
-  --md-sys-color-secondary: #286772;
+  --md-sys-color-secondary: #555f71;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #c6eaf1;
-  --md-sys-color-on-secondary-container: #001f25;
+  --md-sys-color-secondary-container: #d9e3f8;
+  --md-sys-color-on-secondary-container: #3e4758;
+  --md-sys-color-secondary-fixed: #d9e3f8;
+  --md-sys-color-secondary-fixed-dim: #bdc7dc;
+  --md-sys-color-on-secondary-fixed: #121c2b;
+  --md-sys-color-on-secondary-fixed-variant: #3e4758;
 
-  --md-sys-color-tertiary: #68567d;
+  --md-sys-color-tertiary: #6f5675;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #efdbff;
-  --md-sys-color-on-tertiary-container: #231436;
+  --md-sys-color-tertiary-container: #f8d8fe;
+  --md-sys-color-on-tertiary-container: #563e5c;
+  --md-sys-color-tertiary-fixed: #f8d8fe;
+  --md-sys-color-tertiary-fixed-dim: #dbbce1;
+  --md-sys-color-on-tertiary-fixed: #28132f;
+  --md-sys-color-on-tertiary-fixed-variant: #563e5c;
 
   --md-sys-color-error: #ba1a1a;
   --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #93000a;
 
-  --md-sys-color-background: #fdfdff;
-  --md-sys-color-on-background: #1a1b20;
+  --md-sys-color-background: #f9f9ff;
+  --md-sys-color-on-background: #191c20;
 
-  --md-sys-color-surface: #fdfdff;
+  --md-sys-color-surface: #f9f9ff;
+  --md-sys-color-surface-dim: #d9d9e0;
+  --md-sys-color-surface-bright: #f9f9ff;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f2f3f9;
-  --md-sys-color-surface-container: #eceef5;
-  --md-sys-color-surface-container-high: #e6e8f0;
-  --md-sys-color-surface-container-highest: #e0e2ea;
+  --md-sys-color-surface-container-low: #f3f3fa;
+  --md-sys-color-surface-container: #ededf4;
+  --md-sys-color-surface-container-high: #e7e8ee;
+  --md-sys-color-surface-container-highest: #e2e2e9;
 
-  --md-sys-color-on-surface: #1a1b20;
-  --md-sys-color-on-surface-variant: #44474f;
-  --md-sys-color-outline: #747780;
-  --md-sys-color-outline-variant: #c4c6d0;
+  --md-sys-color-on-surface: #191c20;
+  --md-sys-color-surface-variant: #e0e2ec;
+  --md-sys-color-on-surface-variant: #43474e;
+  --md-sys-color-outline: #74777f;
+  --md-sys-color-outline-variant: #c4c6cf;
 
   --md-sys-color-shadow: transparent;
   --md-sys-color-scrim: #000000;
+  --md-sys-color-surface-tint: #375e97;
 
-  --md-sys-color-inverse-surface: #2f3036;
+  --md-sys-color-inverse-surface: #2e3035;
   --md-sys-color-inverse-on-surface: #f0f0f7;
-  --md-sys-color-inverse-primary: #acc7ff;
+  --md-sys-color-inverse-primary: #a9c7ff;
 
-  /* Official @material/web Component Tokens */
+  /* توکن‌های اختصاصی اجزای @material/web */
   --md-filled-button-container-shape: 9999px;
   --md-filled-button-container-elevation: 0;
   --md-filled-button-hover-container-elevation: 0;
@@ -95,48 +112,58 @@
   --md-fab-primary-pressed-icon-color: var(--md-sys-color-on-primary);
 }
 
+/* مقادیر پیش‌فرض پالت آبی متریال ۳ (حالت تاریک) */
 .dark {
-  --md-sys-color-primary: #acc7ff;
-  --md-sys-color-on-primary: #002f67;
-  --md-sys-color-primary-container: #19467d;
-  --md-sys-color-on-primary-container: #d7e2ff;
+  --md-sys-color-primary: #a9c7ff;
+  --md-sys-color-on-primary: #003063;
+  --md-sys-color-primary-container: #1b467d;
+  --md-sys-color-on-primary-container: #d6e3ff;
 
-  --md-sys-color-secondary: #94ced9;
-  --md-sys-color-on-secondary: #00363e;
-  --md-sys-color-secondary-container: #064e59;
-  --md-sys-color-on-secondary-container: #c6eaf1;
+  --md-sys-color-secondary: #bdc7dc;
+  --md-sys-color-on-secondary: #283141;
+  --md-sys-color-secondary-container: #3e4758;
+  --md-sys-color-on-secondary-container: #d9e3f8;
 
-  --md-sys-color-tertiary: #d3bee7;
-  --md-sys-color-on-tertiary: #38284c;
-  --md-sys-color-tertiary-container: #503f64;
-  --md-sys-color-on-tertiary-container: #efdbff;
+  --md-sys-color-tertiary: #dbbce1;
+  --md-sys-color-on-tertiary: #3e2845;
+  --md-sys-color-tertiary-container: #563e5c;
+  --md-sys-color-on-tertiary-container: #f8d8fe;
 
   --md-sys-color-error: #ffb4ab;
   --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
 
-  --md-sys-color-background: #121318;
-  --md-sys-color-on-background: #e3e2e9;
+  --md-sys-color-background: #111318;
+  --md-sys-color-on-background: #e2e2e9;
 
-  --md-sys-color-surface: #121318;
-  --md-sys-color-surface-container-lowest: #0d0e13;
-  --md-sys-color-surface-container-low: #1a1b21;
-  --md-sys-color-surface-container: #1e2026;
-  --md-sys-color-surface-container-high: #282a30;
-  --md-sys-color-surface-container-highest: #33353b;
+  --md-sys-color-surface: #111318;
+  --md-sys-color-surface-dim: #111318;
+  --md-sys-color-surface-bright: #37393e;
+  --md-sys-color-surface-container-lowest: #0c0e13;
+  --md-sys-color-surface-container-low: #191c20;
+  --md-sys-color-surface-container: #1d2024;
+  --md-sys-color-surface-container-high: #282a2f;
+  --md-sys-color-surface-container-highest: #33353a;
 
-  --md-sys-color-on-surface: #e3e2e9;
-  --md-sys-color-on-surface-variant: #c4c6d0;
+  --md-sys-color-on-surface: #e2e2e9;
+  --md-sys-color-surface-variant: #43474e;
+  --md-sys-color-on-surface-variant: #c4c6cf;
   --md-sys-color-outline: #8e9099;
-  --md-sys-color-outline-variant: #44474f;
+  --md-sys-color-outline-variant: #43474e;
 
   --md-sys-color-shadow: transparent;
   --md-sys-color-scrim: #000000;
+  --md-sys-color-surface-tint: #a9c7ff;
 
-  --md-sys-color-inverse-surface: #e3e2e9;
-  --md-sys-color-inverse-on-surface: #2f3036;
-  --md-sys-color-inverse-primary: #365e97;
+  --md-sys-color-inverse-surface: #e2e2e9;
+  --md-sys-color-inverse-on-surface: #2e3035;
+  --md-sys-color-inverse-primary: #375e97;
 }
 
+/* ==========================================================================
+   ۲. تنظیمات پایه، تایپوگرافی و کمک‌استایل‌های متریال
+   ========================================================================== */
 @layer base {
   html {
     font-family: var(--md-ref-typeface-plain);
@@ -157,7 +184,8 @@
   body {
     background-color: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
-    transition: background-color 240ms cubic-bezier(0.2, 0, 0, 1),
+    transition:
+      background-color 240ms cubic-bezier(0.2, 0, 0, 1),
       color 240ms cubic-bezier(0.2, 0, 0, 1);
     overflow-x: clip;
   }
@@ -169,7 +197,6 @@
   }
 }
 
-/* Official Material Symbols Rounded */
 md-icon {
   font-family: 'Material Symbols Rounded';
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -187,26 +214,29 @@ md-icon.filled {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Adaptive Logo Tint */
+/* رنگ‌آمیزی هوشمند لوگوی مهرآب متناسب با پالت آبی متریال */
 .brand-logo-blue {
   display: block;
   width: 38px;
   height: 34px;
   object-fit: contain;
   filter: brightness(0) saturate(100%) invert(32%) sepia(36%) saturate(900%) hue-rotate(183deg) brightness(92%) contrast(90%);
-  transition: filter 200ms ease;
+  transition: filter 240ms ease;
 }
 
 .dark .brand-logo-blue {
   filter: brightness(0) saturate(100%) invert(78%) sepia(24%) saturate(850%) hue-rotate(185deg) brightness(102%) contrast(98%);
 }
 
-/* Rail Search Tonal Button */
+/* ==========================================================================
+   ۳. ناوبری کناری، دکمه‌های متریال وب و کانتینرهای صفحه
+   ========================================================================== */
 .rail-search {
   width: 56px;
   height: 56px;
@@ -218,9 +248,6 @@ md-icon.filled {
   --md-filled-tonal-icon-button-icon-size: 24px;
 }
 
-/* ==========================================================================
-   Page Containers: Full-Width Hero Edge-to-Edge + Narrower Centered Content
-   ========================================================================== */
 .m3-page-shell {
   width: 100%;
   flex: 1 1 auto;
@@ -229,12 +256,6 @@ md-icon.filled {
 .m3-hero-shell {
   width: 100%;
   padding: 8px 8px 0;
-}
-
-@media (min-width: 768px) {
-  .m3-hero-shell {
-    padding: 10px 10px 0;
-  }
 }
 
 .m3-content-shell {
@@ -249,86 +270,26 @@ md-icon.filled {
 
 @media (min-width: 768px) {
   .m3-content-shell {
-    width: min(78%, 760px);
+    width: min(76%, 820px);
     padding: 0 0 16px;
   }
 
   .m3-content-shell-wide {
-    width: min(84%, 820px);
+    width: min(82%, 880px);
   }
 }
 
 @media (min-width: 1024px) {
   .m3-content-shell {
-    width: min(70%, 980px);
+    width: min(70%, 1260px);
   }
 
   .m3-content-shell-wide {
-    width: min(78%, 1100px);
+    width: min(78%, 1340px);
   }
 }
 
-/* ==========================================================================
-   Hero Showcase & Interactive Material Carousel
-   ========================================================================== */
-.hero-split-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-@media (min-width: 1024px) {
-  .hero-split-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    height: 500px;
-  }
-}
-
-.hero-statement-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 36px 28px;
-  border-radius: 28px;
-  background: var(--md-sys-color-surface-container-low);
-  text-align: right;
-}
-
-@media (min-width: 1024px) {
-  .hero-statement-card {
-    padding: 48px 52px;
-    border-radius: 32px;
-  }
-}
-
-.hero-statement-title {
-  margin: 0;
-  color: var(--md-sys-color-on-surface);
-  font-size: clamp(2.5rem, 4.7vw, 4.35rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-}
-
-.hero-statement-subtitle {
-  margin: 18px 0 0;
-  max-width: 46ch;
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: clamp(15px, 1.2vw, 18px);
-  font-weight: 500;
-  line-height: 1.7;
-}
-
-.hero-statement-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-}
-
-/* Restore Material Web button host padding overridden by Tailwind Preflight */
+/* بازیابی پدینگ دکمه‌های @material/web پس از ریست Tailwind Preflight */
 md-filled-button,
 md-filled-tonal-button,
 md-outlined-button {
@@ -400,378 +361,68 @@ md-text-button[has-icon]:not([trailing-icon]) {
   padding-inline-end: 24px;
 }
 
-/* Carousel Wrapper */
-.hero-showcase {
-  display: flex;
-  align-items: stretch;
-  gap: 10px;
-  min-width: 0;
-  direction: ltr;
-}
-
-.hero-carousel {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 410px;
-  overflow: hidden;
-  border-radius: 28px;
-  touch-action: pan-y;
-  outline: none;
-  cursor: grab;
-}
-
-@media (min-width: 1024px) {
-  .hero-carousel {
-    height: 100%;
-    min-height: 520px;
-    border-radius: 32px;
-  }
-}
-
-.hero-carousel.is-dragging {
-  cursor: grabbing;
-}
-
-.hero-carousel:focus-visible {
-  outline: 3px solid var(--md-sys-color-primary);
-  outline-offset: 3px;
-}
-
-.hero-carousel-track {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  direction: ltr;
-  user-select: none;
-}
-
-.hero-carousel-item {
-  flex: 0 1 0;
-  min-width: 0;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 28px;
-}
-
-@media (min-width: 1024px) {
-  .hero-carousel-item {
-    border-radius: 32px;
-  }
-}
-
-.hero-carousel-card {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: inherit;
-  --md-filled-card-container-color: var(--md-sys-color-surface-container-lowest);
-  --md-filled-card-container-shape: inherit;
-}
-
-.hero-carousel-card-button {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  background: var(--md-sys-color-surface-container-lowest);
-  color: var(--md-sys-color-on-surface);
-  cursor: pointer;
-  text-align: right;
-  transition: background-color 420ms cubic-bezier(0.05, 0.7, 0.1, 1);
-}
-
-.hero-carousel-item[data-expanded='false'] .hero-carousel-card-button {
-  background: var(--md-sys-color-surface-container);
-}
-
-.hero-carousel-item[data-expanded='false'] .hero-carousel-media {
-  opacity: 0.22;
-}
-
-.hero-carousel-media {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: hidden;
-  pointer-events: none;
-  transition: opacity 420ms cubic-bezier(0.05, 0.7, 0.1, 1);
-}
-
-.hero-carousel-media-app::before {
-  position: absolute;
-  bottom: -60px;
-  left: -40px;
-  width: 320px;
-  height: 320px;
-  border-radius: 9999px;
-  background: var(--md-sys-color-primary-container);
-  opacity: 0.75;
-  content: '';
-}
-
-.hero-carousel-media-app img {
-  position: absolute;
-  bottom: -12px;
-  left: 28px;
-  display: block;
-  width: min(215px, 38%);
-  height: auto;
-  border-radius: 24px 24px 0 0;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  transition: transform 500ms cubic-bezier(0.05, 0.7, 0.1, 1);
-}
-
-.hero-carousel-card-button:hover .hero-carousel-media-app img {
-  transform: translateY(-6px);
-}
-
-.hero-carousel-media-web::before {
-  position: absolute;
-  bottom: -70px;
-  left: -48px;
-  width: 360px;
-  height: 360px;
-  border-radius: 9999px;
-  background: var(--md-sys-color-secondary-container);
-  opacity: 0.85;
-  content: '';
-}
-
-.hero-carousel-media-frame {
-  position: absolute;
-  bottom: 0;
-  left: -8px;
-  display: block;
-  width: max(250px, 56%);
-  height: 62%;
-  overflow: hidden;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-bottom: 0;
-  border-radius: 20px 20px 0 0;
-  background: var(--md-sys-color-surface-container-lowest);
-  transition: transform 500ms cubic-bezier(0.05, 0.7, 0.1, 1);
-}
-
-.hero-carousel-card-button:hover .hero-carousel-media-frame {
-  transform: translateY(-6px);
-}
-
-.hero-carousel-browser-bar {
-  display: flex;
-  height: 28px;
-  align-items: center;
-  gap: 5px;
-  padding: 0 12px;
-  background: var(--md-sys-color-surface-container);
-}
-
-.hero-carousel-browser-bar i {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--md-sys-color-outline-variant);
-}
-
-.hero-carousel-media-frame img {
-  display: block;
-  width: 100%;
-  height: calc(100% - 28px);
-  object-fit: cover;
-  object-position: 54% 0;
-}
-
-.hero-carousel-caption {
-  position: absolute;
-  z-index: 1;
-  top: 32px;
-  right: 28px;
-  display: flex;
-  width: 46%;
-  min-width: 0;
-  align-items: flex-start;
-  flex-direction: column;
-  direction: rtl;
-  text-align: right;
-  pointer-events: none;
-}
-
-.hero-carousel-icon {
+/* ==========================================================================
+   ۴. بخش هیرو صفحه‌اول و پشتیبانی
+   ========================================================================== */
+.hero-split-grid {
   display: grid;
-  width: 46px;
-  height: 46px;
-  place-items: center;
-  margin-bottom: 16px;
-  border-radius: 16px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-primary);
-  font-size: 24px;
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
 
-.hero-carousel-eyebrow {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--md-sys-color-primary);
-  font-size: 12px;
-  font-weight: 700;
+@media (min-width: 1024px) {
+  .hero-split-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    height: 516px;
+  }
 }
 
-.hero-carousel-title {
-  display: block;
+.hero-statement-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px 28px;
+  border-radius: 28px;
+  background: var(--md-sys-color-surface-container-low);
+  text-align: right;
+}
+
+@media (min-width: 1024px) {
+  .hero-statement-card {
+    padding: 48px 52px;
+    border-radius: 32px;
+  }
+}
+
+.hero-statement-title {
+  margin: 0;
   color: var(--md-sys-color-on-surface);
-  font-size: clamp(19px, 1.9vw, 26px);
+  font-size: clamp(2.5rem, 4.7vw, 4.35rem);
   font-weight: 800;
-  line-height: 1.38;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
-.hero-carousel-description {
-  display: block;
-  margin-top: 10px;
+.hero-statement-subtitle {
+  margin: 18px 0 0;
+  max-width: 46ch;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 14px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 500;
   line-height: 1.7;
 }
 
-.hero-carousel-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 18px;
-  color: var(--md-sys-color-primary);
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.hero-carousel-action md-icon {
-  font-size: 18px;
-}
-
-.hero-carousel-peek-mark {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 46px;
-  height: 46px;
-  place-items: center;
-  border-radius: 16px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-primary);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.hero-carousel-peek-mark md-icon {
-  font-size: 24px;
-}
-
-.hero-dots {
+.hero-statement-actions {
   display: flex;
-  flex: 0 0 12px;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.hero-dot {
-  position: relative;
-  display: flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.hero-dot-indicator {
-  z-index: 1;
-  display: block;
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-radius: 999px;
-  background: var(--md-sys-color-outline-variant);
-  pointer-events: none;
-  transition:
-    height 350ms cubic-bezier(0.05, 0.7, 0.1, 1),
-    background-color 350ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.hero-dot.active .hero-dot-indicator {
-  height: 24px;
-  background: var(--md-sys-color-primary);
-}
-
-@media (max-width: 640px) {
-  .hero-carousel {
-    height: 360px;
-    border-radius: 24px;
-  }
-  .hero-carousel-item {
-    border-radius: 24px;
-  }
-  .hero-carousel-media-app img {
-    left: 10px;
-    width: 145px;
-  }
-  .hero-carousel-media-frame {
-    left: -12px;
-    width: 205px;
-    height: 55%;
-  }
-  .hero-carousel-caption {
-    top: 22px;
-    right: 16px;
-    width: 52%;
-  }
-  .hero-carousel-icon {
-    width: 36px;
-    height: 36px;
-    margin-bottom: 10px;
-    font-size: 20px;
-  }
-  .hero-carousel-title {
-    font-size: 16px;
-  }
-  .hero-carousel-description {
-    display: -webkit-box;
-    overflow: hidden;
-    margin-top: 6px;
-    font-size: 12px;
-    line-height: 1.55;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-  .hero-carousel-action {
-    margin-top: 12px;
-    font-size: 12px;
-  }
-  .hero-carousel-peek-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-  }
-  .hero-carousel-peek-mark md-icon {
-    font-size: 19px;
-  }
+  gap: 10px;
+  margin-top: 28px;
 }
 
 /* ==========================================================================
-   Material Design Editorial Sections & Card Grids
+   ۵. کارت‌ها و بخش‌های ویراستاری متریال یو (Corner-Morph + Spring)
    ========================================================================== */
 .m3-section-stack {
   display: flex;
@@ -804,7 +455,6 @@ md-text-button[has-icon]:not([trailing-icon]) {
   line-height: 1.75;
 }
 
-/* Material Tonal Tile Card (matches m3.material.io clean rounded cards) */
 .m3-editorial-card {
   position: relative;
   display: flex;
@@ -813,16 +463,25 @@ md-text-button[has-icon]:not([trailing-icon]) {
   width: 100%;
   border: 0;
   padding: 0;
-  border-radius: 24px;
+  border-radius: 28px;
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface);
   text-align: right;
   cursor: pointer;
-  transition: background-color 220ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center;
+  transition:
+    background-color 240ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 .m3-editorial-card:hover {
   background: var(--md-sys-color-surface-container);
+  border-radius: 34px;
+}
+
+.m3-editorial-card:active {
+  border-radius: 22px;
 }
 
 .m3-editorial-card:focus-visible {
@@ -836,6 +495,15 @@ md-text-button[has-icon]:not([trailing-icon]) {
   overflow: hidden;
   border-radius: 24px;
   background: var(--md-sys-color-primary-container);
+  transition: border-radius 420ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.m3-editorial-card:hover .m3-editorial-media {
+  border-radius: 32px;
+}
+
+.m3-editorial-card:active .m3-editorial-media {
+  border-radius: 20px;
 }
 
 .m3-editorial-media img {
@@ -843,11 +511,11 @@ md-text-button[has-icon]:not([trailing-icon]) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 460ms cubic-bezier(0.05, 0.7, 0.1, 1);
+  transition: transform 540ms cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 .m3-editorial-card:hover .m3-editorial-media img {
-  transform: scale(1.025);
+  transform: scale(1.035);
 }
 
 .m3-editorial-body {
@@ -878,24 +546,37 @@ md-text-button[has-icon]:not([trailing-icon]) {
   line-height: 1.65;
 }
 
-/* Horizontal Split Featured Card (like "What's new at Google I/O") */
 .m3-split-feature-card {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   width: 100%;
   overflow: hidden;
   border: 0;
   padding: 0;
-  border-radius: 28px;
+  border-radius: 30px;
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface);
   text-align: right;
   cursor: pointer;
-  transition: background-color 220ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center;
+  transition:
+    background-color 240ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 440ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 .m3-split-feature-card:hover {
   background: var(--md-sys-color-surface-container);
+  border-radius: 38px;
+}
+
+.m3-split-feature-card:active {
+  border-radius: 24px;
+}
+
+.m3-split-feature-card:hover .m3-editorial-media {
+  border-radius: 34px;
 }
 
 .m3-split-feature-card:focus-visible {
@@ -910,8 +591,21 @@ md-text-button[has-icon]:not([trailing-icon]) {
   }
 }
 
+.m3-step-squircle {
+  border-radius: 14px;
+  transition:
+    border-radius 400ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 220ms ease;
+}
+
+.group:hover .m3-step-squircle {
+  border-radius: 22px;
+  transform: rotate(-8deg) scale(1.1);
+}
+
 /* ==========================================================================
-   Site Footer — Interactive Expanding Sheet Anchored at Page Bottom
+   ۶. فوتر کشویی فنری (SiteFooter)
    ========================================================================== */
 .site-footer-stage {
   margin: 48px 0 64px 0;
@@ -1172,7 +866,9 @@ md-text-button[has-icon]:not([trailing-icon]) {
   }
 }
 
-/* Hero Video-Like Motion Reel */
+/* ==========================================================================
+   ۷. انیمیشن‌های موشن‌ریل هیرو و کاهش حرکت دسترس‌پذیر
+   ========================================================================== */
 @keyframes mehrab-reel-up {
   0% {
     transform: translate3d(0, 0, 0);
