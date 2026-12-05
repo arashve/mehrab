@@ -2,34 +2,28 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { M3_SPRING } from './M3Shapes';
 
+export type NavTabId = 'home' | 'get-started' | 'support';
+
 export interface RailItem {
-  id: string;
+  id: NavTabId;
   label: string;
   icon: string;
 }
 
 export const RAIL_ITEMS: RailItem[] = [
-  { id: 'products', label: 'محصولات', icon: 'star' },
-  { id: 'about', label: 'درباره ما', icon: 'star' },
-  { id: 'contact', label: 'تماس', icon: 'star' },
+  { id: 'home', label: 'خانه', icon: 'home' },
+  { id: 'get-started', label: 'شروع کار', icon: 'apps' },
+  { id: 'support', label: 'پشتیبانی', icon: 'support_agent' },
 ];
 
 interface NavigationRailProps {
-  activeItem: string;
-  onSelectItem: (id: string) => void;
+  activeItem: NavTabId;
+  onSelectItem: (id: NavTabId) => void;
   onOpenSearch: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
 }
 
-/**
- * Pixel-faithful Material 3 Navigation Rail matching Frame_26085513:
- * - Pure white (#FFFFFF) surface on right edge (RTL), zero border, zero shadow.
- * - Top: Clean Mehrab Logo directly on the rail.
- * - Below Logo: Tonal rounded-2xl Search button (#DDE5F5).
- * - Below Search: 3 Material 3 rail destinations with active pill indicator.
- * - Bottom: Circular #355E95 Dark/Light Mode FAB.
- */
 export function NavigationRail({
   activeItem,
   onSelectItem,
@@ -39,18 +33,18 @@ export function NavigationRail({
 }: NavigationRailProps) {
   return (
     <>
-      {/* Desktop Material 3 Navigation Rail (Right Edge in RTL) */}
+      {/* Desktop Material 3 Slim Navigation Rail (Right Edge in RTL) */}
       <aside
         aria-label="ناوبری سامانه مهرآب"
-        className="hidden md:flex fixed top-0 right-0 bottom-0 z-40 w-[100px] flex-col items-center justify-between py-6 bg-[var(--md-sys-color-surface-container-lowest)] transition-colors duration-200"
+        className="hidden md:flex fixed top-0 right-0 bottom-0 z-40 w-[88px] flex-col items-center justify-between py-5 bg-[var(--md-sys-color-surface-container-low)] transition-colors duration-200"
       >
-        <div className="flex flex-col items-center gap-10 w-full">
-          {/* Mehrab Logo directly on the white rail (matching Frame_26085513) */}
+        <div className="flex flex-col items-center gap-6 w-full">
+          {/* Mehrab Logo */}
           <button
             type="button"
             onClick={() => onSelectItem('home')}
             aria-label="صفحه اصلی سامانه مهرآب"
-            className="relative overflow-hidden w-14 h-12 rounded-2xl flex items-center justify-center cursor-pointer transition-transform duration-200 active:scale-95"
+            className="relative overflow-hidden w-12 h-11 rounded-2xl flex items-center justify-center cursor-pointer transition-transform duration-200 active:scale-95"
           >
             <md-ripple />
             <md-focus-ring />
@@ -61,7 +55,7 @@ export function NavigationRail({
             />
           </button>
 
-          {/* Rounded-Square Tonal Search Button (matching Frame_26085513) */}
+          {/* Rounded-Square Tonal Search Button */}
           <md-filled-tonal-icon-button
             onClick={onOpenSearch}
             aria-label="جستجو در سامانه مهرآب"
@@ -71,8 +65,8 @@ export function NavigationRail({
             <md-icon>search</md-icon>
           </md-filled-tonal-icon-button>
 
-          {/* 3 Navigation Rail Items */}
-          <nav className="flex flex-col items-center gap-4 w-full px-2 pt-1">
+          {/* 3 Main Page Tabs */}
+          <nav className="flex flex-col items-center gap-3.5 w-full px-1.5 pt-1">
             {RAIL_ITEMS.map((item) => {
               const isActive = activeItem === item.id;
               return (
@@ -104,7 +98,7 @@ export function NavigationRail({
                     </md-icon>
                   </span>
                   <span
-                    className={`text-[12px] leading-tight whitespace-nowrap transition-colors duration-150 ${
+                    className={`text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-150 ${
                       isActive
                         ? 'font-bold text-[var(--md-sys-color-on-surface)]'
                         : 'font-medium text-[var(--md-sys-color-on-surface-variant)] group-hover:text-[var(--md-sys-color-on-surface)]'
@@ -134,7 +128,7 @@ export function NavigationRail({
       </aside>
 
       {/* Mobile Compact Header */}
-      <header className="md:hidden flex items-center justify-between px-4 py-3 bg-[var(--md-sys-color-surface-container-lowest)]">
+      <header className="md:hidden flex items-center justify-between px-4 py-3 bg-[var(--md-sys-color-surface-container-low)]">
         <button
           type="button"
           onClick={() => onSelectItem('home')}
@@ -145,12 +139,12 @@ export function NavigationRail({
             alt="لوگوی مهرآب"
             className="brand-logo-blue"
           />
-          <span className="text-base font-bold text-[var(--md-sys-color-on-surface)]">
+          <span className="text-base font-bold text-[var(--md-sys-color-on-surface)] whitespace-nowrap">
             سامانه مهرآب
           </span>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <md-filled-tonal-icon-button
             aria-label="جستجو"
             onClick={onOpenSearch}
@@ -172,7 +166,7 @@ export function NavigationRail({
       {/* Mobile Material 3 Bottom Navigation Bar */}
       <nav
         aria-label="ناوبری موبایل"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[var(--md-sys-color-surface-container-lowest)] flex items-center justify-around px-2"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[var(--md-sys-color-surface-container-low)] flex items-center justify-around px-2"
       >
         {RAIL_ITEMS.map((item) => {
           const isActive = activeItem === item.id;
@@ -182,7 +176,7 @@ export function NavigationRail({
               type="button"
               onClick={() => onSelectItem(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className="flex flex-col items-center justify-center gap-1 min-w-[68px] py-1 cursor-pointer"
+              className="flex flex-col items-center justify-center gap-0.5 min-w-[72px] py-1 cursor-pointer"
             >
               <span className="relative overflow-hidden flex items-center justify-center w-14 h-7 rounded-full">
                 {isActive && (

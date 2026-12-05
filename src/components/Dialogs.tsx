@@ -56,8 +56,18 @@ export function ContactDialog({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      setError('لطفاً نام و شماره تماس خود را وارد کنید.');
+    const normalizedPhone = phone
+      .trim()
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[\s-]/g, '');
+
+    if (!name.trim()) {
+      setError('لطفاً نام خود یا نام سازمان را وارد کنید.');
+      return;
+    }
+    if (!/^(\+98|0)?9\d{9}$|^0\d{2,3}\d{7,8}$/.test(normalizedPhone)) {
+      setError('لطفاً یک شماره تماس معتبر (مثلاً 09123456789) وارد کنید.');
       return;
     }
     setError('');

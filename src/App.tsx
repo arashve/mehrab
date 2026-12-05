@@ -6,18 +6,12 @@ import {
   SearchDialog,
   WebPortalPreviewDialog,
 } from './components/Dialogs';
+import { GetStartedPage } from './components/GetStartedPage';
 import { HomePage } from './components/HomePage';
-import { NavigationRail } from './components/NavigationRail';
-import { M3_EASING } from './components/M3Motion';
+import { NavigationRail, type NavTabId } from './components/NavigationRail';
+import { SupportPage } from './components/SupportPage';
+import { M3_EASING, M3ScrollProgress } from './components/M3Motion';
 
-/**
- * Exact implementation of Frame_26085513:
- * - Right side: Pure white Material 3 Navigation Rail (Logo, Search FAB, 3 items, Dark/Light FAB)
- * - Main canvas (#EEF1F8):
- *   1. Top row: Frameless Hero title/CTA on right + Vertical 3-dot indicator + White M3 Carousel on left
- *   2. Generous open canvas space ready for upcoming designed sections
- *   3. Bottom-left white surface sheet with rounded top-right corner matching Frame_26085513
- */
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -30,7 +24,7 @@ export default function App() {
     return false;
   });
 
-  const [activeNav, setActiveNav] = useState<string>('products');
+  const [activeTab, setActiveTab] = useState<NavTabId>('home');
   const [contactOpen, setContactOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [appPreviewOpen, setAppPreviewOpen] = useState(false);
@@ -46,17 +40,9 @@ export default function App() {
     }
   }, [isDark]);
 
-  const handleSelectNav = useCallback((id: string) => {
-    setActiveNav(id);
-    if (id === 'contact') {
-      setContactOpen(true);
-    } else if (id === 'products') {
-      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (id === 'about') {
-      document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleSelectTab = useCallback((tab: NavTabId) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleNotify = useCallback((message: string) => {
@@ -72,23 +58,48 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] transition-colors duration-200 flex flex-col">
+        <M3ScrollProgress />
+
         <NavigationRail
-          activeItem={activeNav}
-          onSelectItem={handleSelectNav}
+          activeItem={activeTab}
+          onSelectItem={handleSelectTab}
           onOpenSearch={() => setSearchOpen(true)}
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
         />
 
-        <div className="md:pr-[100px] flex-1 min-h-screen">
-          <HomePage
-            onContactClick={() => setContactOpen(true)}
-            onOpenAppPreview={() => setAppPreviewOpen(true)}
-            onOpenWebPreview={() => setWebPreviewOpen(true)}
-          />
+        <div className="md:pr-[88px] flex-1 min-h-screen flex flex-col">
+          {activeTab === 'home' && (
+            <HomePage
+              key="tab-home"
+              onContactClick={() => setContactOpen(true)}
+              onOpenAppPreview={() => setAppPreviewOpen(true)}
+              onOpenWebPreview={() => setWebPreviewOpen(true)}
+              onNavigateTab={handleSelectTab}
+            />
+          )}
+
+          {activeTab === 'get-started' && (
+            <GetStartedPage
+              key="tab-get-started"
+              onContactClick={() => setContactOpen(true)}
+              onOpenAppPreview={() => setAppPreviewOpen(true)}
+              onOpenWebPreview={() => setWebPreviewOpen(true)}
+              onNavigateTab={handleSelectTab}
+            />
+          )}
+
+          {activeTab === 'support' && (
+            <SupportPage
+              key="tab-support"
+              onContactClick={() => setContactOpen(true)}
+              onNotify={handleNotify}
+              onNavigateTab={handleSelectTab}
+            />
+          )}
         </div>
 
-        {/* Official Material 3 Dialogs */}
+        {/* Material 3 Dialogs */}
         <ContactDialog
           open={contactOpen}
           onClose={() => setContactOpen(false)}
