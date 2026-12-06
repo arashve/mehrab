@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { M3_EXPRESSIVE_SPRINGS, M3RevealSection } from '../../../shared/motion/M3Motion';
+import { SECTION_HEADING, SECTION_LEAD } from '../../../shared/styles/tailwind';
 import { SUPPORT_LOGS_CONTENT, type LogCategory } from '../support.content';
 
 export function AuditLogsSection() {
@@ -14,8 +15,8 @@ export function AuditLogsSection() {
     <M3RevealSection aria-label={SUPPORT_LOGS_CONTENT.ariaLabel}>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
-          <h2 className="m3-section-heading">{SUPPORT_LOGS_CONTENT.heading}</h2>
-          <p className="m3-section-lead">{SUPPORT_LOGS_CONTENT.lead}</p>
+          <h2 className={SECTION_HEADING}>{SUPPORT_LOGS_CONTENT.heading}</h2>
+          <p className={SECTION_LEAD}>{SUPPORT_LOGS_CONTENT.lead}</p>
         </div>
 
         <div

@@ -88,7 +88,7 @@ export function MaterialShape({ active }: { active: boolean }) {
 
   return (
     <motion.svg
-      className="site-footer-badge"
+      className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
       viewBox="0 0 100 100"
       style={{ rotate: rotation }}
       aria-hidden="true"

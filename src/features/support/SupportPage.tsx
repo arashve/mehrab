@@ -1,4 +1,5 @@
 import { SiteFooter } from '../../shared/layout/SiteFooter';
+import { CONTENT_SHELL, PAGE_SHELL, SECTION_STACK } from '../../shared/styles/tailwind';
 import { AuditLogsSection } from './components/AuditLogsSection';
 import { MonitoringServicesSection } from './components/MonitoringServicesSection';
 import { SupportContactSection } from './components/SupportContactSection';
@@ -17,11 +18,11 @@ export function SupportPage({
 }: SupportPageProps) {
   return (
     <>
-      <main className="m3-page-shell flex-1">
+      <main className={PAGE_SHELL}>
         <SupportHeroSection onNavigateGetStarted={() => onNavigateTab('get-started')} />
 
-        <div className="m3-content-shell">
-          <div className="m3-section-stack">
+        <div className={CONTENT_SHELL}>
+          <div className={SECTION_STACK}>
             <MonitoringServicesSection />
             <AuditLogsSection />
             <SupportContactSection onNotify={onNotify} />

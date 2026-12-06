@@ -42,7 +42,7 @@ export function NavigationRail({
               src={SHARED_ASSETS.logoWhite}
               alt="لوگوی مهرآب"
               referrerPolicy="no-referrer"
-              className="brand-logo-blue relative z-10"
+              className="relative z-10 block h-[34px] w-[38px] object-contain [filter:brightness(0)_saturate(100%)_invert(32%)_sepia(36%)_saturate(900%)_hue-rotate(183deg)_brightness(92%)_contrast(90%)] transition-[filter] duration-[240ms] dark:[filter:brightness(0)_saturate(100%)_invert(78%)_sepia(24%)_saturate(850%)_hue-rotate(185deg)_brightness(102%)_contrast(98%)]"
             />
           </button>
 
@@ -50,7 +50,7 @@ export function NavigationRail({
             onClick={onOpenSearch}
             aria-label={BRAND_SHELL_COPY.searchButtonLabel}
             title={BRAND_SHELL_COPY.searchTitle}
-            className="rail-search"
+            className="h-14 w-14 [--md-filled-tonal-icon-button-container-width:56px] [--md-filled-tonal-icon-button-container-height:56px] [--md-filled-tonal-icon-button-container-shape:16px] [--md-filled-tonal-icon-button-container-color:var(--md-sys-color-primary-container)] [--md-filled-tonal-icon-button-icon-color:var(--md-sys-color-on-primary-container)] [--md-filled-tonal-icon-button-icon-size:24px]"
           >
             <md-icon>search</md-icon>
           </md-filled-tonal-icon-button>
@@ -127,7 +127,7 @@ export function NavigationRail({
             src={SHARED_ASSETS.logoWhite}
             alt="لوگوی مهرآب"
             referrerPolicy="no-referrer"
-            className="brand-logo-blue"
+            className="block h-[34px] w-[38px] object-contain [filter:brightness(0)_saturate(100%)_invert(32%)_sepia(36%)_saturate(900%)_hue-rotate(183deg)_brightness(92%)_contrast(90%)] transition-[filter] duration-[240ms] dark:[filter:brightness(0)_saturate(100%)_invert(78%)_sepia(24%)_saturate(850%)_hue-rotate(185deg)_brightness(102%)_contrast(98%)]"
           />
           <span className="text-base font-bold text-[var(--md-sys-color-on-surface)] whitespace-nowrap">
             {BRAND_SHELL_COPY.companyShort}

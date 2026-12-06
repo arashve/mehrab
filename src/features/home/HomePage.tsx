@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { SiteFooter } from '../../shared/layout/SiteFooter';
+import { CONTENT_SHELL, PAGE_SHELL, SECTION_STACK } from '../../shared/styles/tailwind';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { GoalsCycleSection } from './components/GoalsCycleSection';
 import { HomeHeroSection } from './components/HomeHeroSection';
@@ -31,11 +32,11 @@ export function HomePage({
 
   return (
     <>
-      <main className="m3-page-shell flex-1">
+      <main className={PAGE_SHELL}>
         <HomeHeroSection onAction={handleAction} />
 
-        <div className="m3-content-shell">
-          <div className="m3-section-stack">
+        <div className={CONTENT_SHELL}>
+          <div className={SECTION_STACK}>
             <ProductsSection onAction={handleAction} />
             <CapabilitiesSection onAction={handleAction} />
             <GoalsCycleSection onAction={handleAction} />

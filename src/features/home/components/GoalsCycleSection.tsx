@@ -1,4 +1,13 @@
 import { M3RevealSection } from '../../../shared/motion/M3Motion';
+import {
+  EDITORIAL_BODY,
+  EDITORIAL_CARD,
+  EDITORIAL_DESC,
+  EDITORIAL_MEDIA,
+  EDITORIAL_TITLE,
+  SECTION_HEADING,
+  SECTION_LEAD,
+} from '../../../shared/styles/tailwind';
 import { HOME_GOALS_CYCLE_CONTENT, type HomeActionTarget } from '../home.content';
 
 interface GoalsCycleSectionProps {
@@ -11,8 +20,8 @@ export function GoalsCycleSection({ onAction }: GoalsCycleSectionProps) {
   return (
     <M3RevealSection aria-label={HOME_GOALS_CYCLE_CONTENT.ariaLabel}>
       <div className="mb-5">
-        <h2 className="m3-section-heading">{HOME_GOALS_CYCLE_CONTENT.heading}</h2>
-        <p className="m3-section-lead">{HOME_GOALS_CYCLE_CONTENT.lead}</p>
+        <h2 className={SECTION_HEADING}>{HOME_GOALS_CYCLE_CONTENT.heading}</h2>
+        <p className={SECTION_LEAD}>{HOME_GOALS_CYCLE_CONTENT.lead}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-12">
@@ -21,11 +30,11 @@ export function GoalsCycleSection({ onAction }: GoalsCycleSectionProps) {
             key={goal.id}
             type="button"
             onClick={() => onAction('get-started')}
-            className="m3-editorial-card group"
+            className={EDITORIAL_CARD}
           >
             <md-ripple />
             <div
-              className={`m3-editorial-media h-[200px] p-7 flex flex-col justify-between ${
+              className={`${EDITORIAL_MEDIA} h-[200px] p-7 flex flex-col justify-between ${
                 goal.tone === 'secondary'
                   ? 'bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]'
                   : 'bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)]'
@@ -50,9 +59,9 @@ export function GoalsCycleSection({ onAction }: GoalsCycleSectionProps) {
                 <div className="text-sm font-bold mt-1">{goal.metric}</div>
               </div>
             </div>
-            <div className="m3-editorial-body">
-              <h3 className="m3-editorial-title">{goal.title}</h3>
-              <p className="m3-editorial-desc">{goal.shortDesc}</p>
+            <div className={EDITORIAL_BODY}>
+              <h3 className={EDITORIAL_TITLE}>{goal.title}</h3>
+              <p className={EDITORIAL_DESC}>{goal.shortDesc}</p>
             </div>
           </button>
         ))}
@@ -70,7 +79,7 @@ export function GoalsCycleSection({ onAction }: GoalsCycleSectionProps) {
             key={item.step}
             type="button"
             onClick={() => onAction('get-started')}
-            className="m3-editorial-card !p-6 flex-row items-start justify-between gap-4"
+            className={`${EDITORIAL_CARD} !p-6 flex-row items-start justify-between gap-4`}
           >
             <md-ripple />
             <div className="flex flex-col gap-1.5 text-right">

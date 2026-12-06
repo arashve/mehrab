@@ -69,7 +69,7 @@ export function RoleGuideBlock() {
               key={step.num}
               className="group rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] p-5 flex items-start gap-3.5"
             >
-              <span className="m3-step-squircle tabular-nums w-9 h-9 bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] grid place-items-center text-xs font-extrabold shrink-0">
+              <span className="tabular-nums grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-[var(--md-sys-color-primary-container)] text-xs font-extrabold text-[var(--md-sys-color-on-primary-container)] transition-[border-radius,transform,background-color] duration-400 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:rounded-[22px]">
                 {step.num}
               </span>
               <div>

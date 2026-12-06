@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { M3_EXPRESSIVE_SPRINGS } from '../../../shared/motion/M3Motion';
+import { HERO_SHELL } from '../../../shared/styles/tailwind';
 import { GET_STARTED_HERO_CONTENT, type GetStartedSectionId } from '../getStarted.content';
 
 interface GetStartedHeroProps {
@@ -8,7 +9,7 @@ interface GetStartedHeroProps {
 
 export function GetStartedHero({ onJumpToSection }: GetStartedHeroProps) {
   return (
-    <div className="m3-hero-shell">
+    <div className={HERO_SHELL}>
       <section
         aria-label={GET_STARTED_HERO_CONTENT.ariaLabel}
         className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] px-5 py-12 sm:px-10 sm:py-16 lg:py-20"

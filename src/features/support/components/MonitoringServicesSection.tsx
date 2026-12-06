@@ -1,5 +1,15 @@
 import { useState } from 'react';
 import { M3ExpressiveCard, M3RevealSection } from '../../../shared/motion/M3Motion';
+import {
+  EDITORIAL_BODY,
+  EDITORIAL_CARD,
+  EDITORIAL_DESC,
+  EDITORIAL_MEDIA,
+  EDITORIAL_META,
+  EDITORIAL_TITLE,
+  SECTION_HEADING,
+  SECTION_LEAD,
+} from '../../../shared/styles/tailwind';
 import { SUPPORT_MONITORING_CONTENT } from '../support.content';
 
 export function MonitoringServicesSection() {
@@ -10,8 +20,8 @@ export function MonitoringServicesSection() {
   return (
     <M3RevealSection aria-label={SUPPORT_MONITORING_CONTENT.ariaLabel}>
       <div className="mb-5">
-        <h2 className="m3-section-heading">{SUPPORT_MONITORING_CONTENT.heading}</h2>
-        <p className="m3-section-lead">{SUPPORT_MONITORING_CONTENT.lead}</p>
+        <h2 className={SECTION_HEADING}>{SUPPORT_MONITORING_CONTENT.heading}</h2>
+        <p className={SECTION_LEAD}>{SUPPORT_MONITORING_CONTENT.lead}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
@@ -29,13 +39,13 @@ export function MonitoringServicesSection() {
             <M3ExpressiveCard
               key={service.id}
               onClick={() => setSelectedServiceId(service.id)}
-              className={`m3-editorial-card group text-right ${
+              className={`${EDITORIAL_CARD} text-right ${
                 isSelected ? 'ring-2 ring-[var(--md-sys-color-primary)]' : ''
               }`}
             >
               <md-ripple />
               <div
-                className={`m3-editorial-media h-[170px] p-5 flex flex-col justify-between ${
+                className={`${EDITORIAL_MEDIA} h-[170px] p-5 flex flex-col justify-between ${
                   idx === 0
                     ? 'bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)]'
                     : idx === 1
@@ -60,12 +70,12 @@ export function MonitoringServicesSection() {
                 </svg>
               </div>
 
-              <div className="m3-editorial-body">
-                <span className="m3-editorial-meta tabular-nums">
+              <div className={EDITORIAL_BODY}>
+                <span className={`${EDITORIAL_META} tabular-nums text-[var(--md-sys-color-on-surface-variant)]`}>
                   {service.responseMs} · {service.throughput}
                 </span>
-                <h3 className="m3-editorial-title">{service.name}</h3>
-                <p className="m3-editorial-desc">{service.subtitle}</p>
+                <h3 className={EDITORIAL_TITLE}>{service.name}</h3>
+                <p className={EDITORIAL_DESC}>{service.subtitle}</p>
               </div>
             </M3ExpressiveCard>
           );

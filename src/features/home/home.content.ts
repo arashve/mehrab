@@ -1,5 +1,5 @@
 import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpg';
-import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.png';
+import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.jpeg';
 import { SHARED_ASSETS } from '../../shared/content/shell.content';
 
 /**

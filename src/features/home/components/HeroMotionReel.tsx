@@ -20,7 +20,7 @@ export function HeroMotionReel({ onAction }: HeroMotionReelProps) {
         type="button"
         onClick={() => onAction('app')}
         aria-label="پیش‌نمایش اپلیکیشن اندرویدی وصول مطالبات"
-        className="w-full rounded-[22px] bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] pt-4 px-3.5 flex flex-col justify-between items-center overflow-hidden cursor-pointer text-right"
+        className="w-full rounded-[22px] bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] py-4 px-3.5 flex flex-col justify-between items-center overflow-hidden cursor-pointer text-right"
       >
         <div className="w-full px-1 pb-3">
           <div className="text-[10.5px] font-bold opacity-80">{reel.appCard.eyebrow}</div>
@@ -205,13 +205,11 @@ export function HeroMotionReel({ onAction }: HeroMotionReelProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: M3_EASING.emphasizedDecelerate }}
       aria-label={HOME_HERO_CONTENT.reelAriaLabel}
-      className={`relative rounded-[28px] lg:rounded-[32px] bg-[var(--md-sys-color-surface-container)] overflow-hidden h-[380px] lg:h-[516px] min-h-0 ${
-        isPaused ? 'hero-reel-paused' : ''
-      }`}
+      className="relative min-h-0 h-[380px] overflow-hidden rounded-[28px] bg-[var(--md-sys-color-surface-container)] lg:h-[516px] lg:rounded-[32px]"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 px-2.5 h-full">
         <div className="overflow-hidden h-full">
-          <div className="hero-reel-track-up flex flex-col gap-2.5 pb-2.5">
+          <div className={`flex flex-col gap-2.5 pb-2.5 [animation:mehrab-reel-up_26s_linear_infinite] [will-change:transform] ${isPaused ? '[animation-play-state:paused]' : ''}`}>
             <div className="flex flex-col gap-2.5">{col1Cards}</div>
             <div className="flex flex-col gap-2.5" aria-hidden="true">
               {col1Cards}
@@ -220,7 +218,7 @@ export function HeroMotionReel({ onAction }: HeroMotionReelProps) {
         </div>
 
         <div className="overflow-hidden h-full">
-          <div className="hero-reel-track-down flex flex-col gap-2.5 pb-2.5">
+          <div className={`flex flex-col gap-2.5 pb-2.5 [animation:mehrab-reel-down_30s_linear_infinite] [will-change:transform] ${isPaused ? '[animation-play-state:paused]' : ''}`}>
             <div className="flex flex-col gap-2.5">{col2Cards}</div>
             <div className="flex flex-col gap-2.5" aria-hidden="true">
               {col2Cards}
@@ -229,7 +227,7 @@ export function HeroMotionReel({ onAction }: HeroMotionReelProps) {
         </div>
 
         <div className="hidden sm:block overflow-hidden h-full">
-          <div className="hero-reel-track-up-fast flex flex-col gap-2.5 pb-2.5">
+          <div className={`flex flex-col gap-2.5 pb-2.5 [animation:mehrab-reel-up_22s_linear_infinite] [will-change:transform] ${isPaused ? '[animation-play-state:paused]' : ''}`}>
             <div className="flex flex-col gap-2.5">{col3Cards}</div>
             <div className="flex flex-col gap-2.5" aria-hidden="true">
               {col3Cards}

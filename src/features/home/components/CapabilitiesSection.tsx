@@ -1,5 +1,16 @@
 import { M3RevealSection } from '../../../shared/motion/M3Motion';
 import {
+  EDITORIAL_BODY,
+  EDITORIAL_CARD,
+  EDITORIAL_DESC,
+  EDITORIAL_IMAGE,
+  EDITORIAL_MEDIA,
+  EDITORIAL_META,
+  EDITORIAL_TITLE,
+  SECTION_HEADING,
+  SECTION_LEAD,
+} from '../../../shared/styles/tailwind';
+import {
   HOME_CAPABILITIES_CONTENT,
   type HomeActionTarget,
   type HomeCapabilityWidgetCardContent,
@@ -12,7 +23,7 @@ interface CapabilitiesSectionProps {
 function renderWidgetPreview(card: HomeCapabilityWidgetCardContent) {
   if (card.kind === 'workflow') {
     return (
-      <div className="m3-editorial-media h-[176px] bg-[var(--md-sys-color-primary-container)] flex items-center justify-center p-5">
+      <div className={`${EDITORIAL_MEDIA} h-[176px] bg-[var(--md-sys-color-primary-container)] flex items-center justify-center p-5`}>
         <div className="flex items-center gap-2 transition-transform duration-300 group-hover:scale-105">
           <span className="px-4 py-2.5 rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] text-xs font-bold flex items-center gap-1.5">
             <md-icon className="text-[17px]">check</md-icon>
@@ -28,7 +39,7 @@ function renderWidgetPreview(card: HomeCapabilityWidgetCardContent) {
 
   if (card.kind === 'offline') {
     return (
-      <div className="m3-editorial-media h-[176px] bg-[var(--md-sys-color-secondary-container)] flex items-center justify-center p-5">
+      <div className={`${EDITORIAL_MEDIA} h-[176px] bg-[var(--md-sys-color-secondary-container)] flex items-center justify-center p-5`}>
         <div className="flex items-center gap-4 text-[var(--md-sys-color-on-secondary-container)] transition-transform duration-300 group-hover:scale-105">
           <svg viewBox="0 0 120 32" className="w-28 h-8" aria-hidden="true">
             <path
@@ -46,7 +57,7 @@ function renderWidgetPreview(card: HomeCapabilityWidgetCardContent) {
   }
 
   return (
-    <div className="m3-editorial-media h-[176px] bg-[var(--md-sys-color-tertiary-container)] flex items-center justify-center p-5">
+    <div className={`${EDITORIAL_MEDIA} h-[176px] bg-[var(--md-sys-color-tertiary-container)] flex items-center justify-center p-5`}>
       <div className="flex items-center gap-1.5 bg-[var(--md-sys-color-surface-container-lowest)] p-1.5 rounded-full transition-transform duration-300 group-hover:scale-105">
         {(card.tags ?? []).map((tag, index) => (
           <span
@@ -75,8 +86,8 @@ export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
       className="scroll-mt-6"
     >
       <div className="mb-5">
-        <h2 className="m3-section-heading">{HOME_CAPABILITIES_CONTENT.heading}</h2>
-        <p className="m3-section-lead">{HOME_CAPABILITIES_CONTENT.lead}</p>
+        <h2 className={SECTION_HEADING}>{HOME_CAPABILITIES_CONTENT.heading}</h2>
+        <p className={SECTION_LEAD}>{HOME_CAPABILITIES_CONTENT.lead}</p>
       </div>
 
       <div className="flex flex-col gap-2.5">
@@ -86,19 +97,20 @@ export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
               key={card.id}
               type="button"
               onClick={() => onAction(card.action)}
-              className="m3-editorial-card group"
+              className={EDITORIAL_CARD}
             >
               <md-ripple />
-              <div className="m3-editorial-media h-[220px] sm:h-[250px] bg-[var(--md-sys-color-surface-container-high)]">
+              <div className={`${EDITORIAL_MEDIA} h-[220px] bg-[var(--md-sys-color-surface-container-high)] sm:h-[250px]`}>
                 <img
                   src={card.image}
                   alt={card.imageAlt}
                   referrerPolicy="no-referrer"
+                  className={EDITORIAL_IMAGE}
                 />
               </div>
-              <div className="m3-editorial-body">
+              <div className={EDITORIAL_BODY}>
                 <span
-                  className={`m3-editorial-meta ${
+                  className={`${EDITORIAL_META} ${
                     card.metaTone === 'primary'
                       ? 'text-[var(--md-sys-color-primary)]'
                       : 'text-[var(--md-sys-color-secondary)]'
@@ -106,8 +118,8 @@ export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
                 >
                   {card.meta}
                 </span>
-                <h3 className="m3-editorial-title">{card.title}</h3>
-                <p className="m3-editorial-desc">{card.description}</p>
+                <h3 className={EDITORIAL_TITLE}>{card.title}</h3>
+                <p className={EDITORIAL_DESC}>{card.description}</p>
               </div>
             </button>
           ))}
@@ -119,13 +131,13 @@ export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
               key={card.id}
               type="button"
               onClick={() => onAction(card.action)}
-              className="m3-editorial-card group"
+              className={EDITORIAL_CARD}
             >
               <md-ripple />
               {renderWidgetPreview(card)}
-              <div className="m3-editorial-body">
-                <h3 className="m3-editorial-title">{card.title}</h3>
-                <p className="m3-editorial-desc">{card.description}</p>
+              <div className={EDITORIAL_BODY}>
+                <h3 className={EDITORIAL_TITLE}>{card.title}</h3>
+                <p className={EDITORIAL_DESC}>{card.description}</p>
               </div>
             </button>
           ))}

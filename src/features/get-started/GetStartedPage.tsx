@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SiteFooter } from '../../shared/layout/SiteFooter';
+import { CONTENT_SHELL_WIDE, PAGE_SHELL } from '../../shared/styles/tailwind';
 import { GetStartedHero } from './components/GetStartedHero';
 import { RoleGuideBlock } from './components/RoleGuideBlock';
 import { StickyVisualPane } from './components/StickyVisualPane';
@@ -60,10 +61,10 @@ export function GetStartedPage({
 
   return (
     <>
-      <main className="m3-page-shell flex-1">
+      <main className={PAGE_SHELL}>
         <GetStartedHero onJumpToSection={jumpToSection} />
 
-        <div className="m3-content-shell m3-content-shell-wide">
+        <div className={CONTENT_SHELL_WIDE}>
           <section
             aria-label={guideAriaLabel}
             className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"

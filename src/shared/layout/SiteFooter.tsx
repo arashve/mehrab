@@ -291,27 +291,33 @@ export function SiteFooter({ onContactClick }: { onContactClick: () => void }) {
   }, [applyProgress, collapseFooter, hasBottomNav, reducedMotion, revealFooter, revealProgress]);
 
   return (
-    <div ref={stageRef} id="about" className="site-footer-stage">
+    <div
+      ref={stageRef}
+      id="about"
+      className="my-12 mb-16 [direction:ltr] [overflow-anchor:none] md:mt-16 md:mr-8 md:mb-0"
+    >
       <motion.footer
         ref={footerRef}
-        className={`site-footer${isExpanded ? ' is-expanded' : ''}`}
+        className={`group relative block overflow-hidden rounded-t-[var(--md-sys-shape-corner-extra-large)] bg-[var(--md-sys-color-surface-container-lowest)] [direction:ltr] md:rounded-tl-none md:rounded-tr-[var(--md-sys-shape-corner-extra-large)] ${isExpanded ? 'is-expanded' : ''}`}
         aria-label={FOOTER_CONTENT.ariaLabel}
         style={{ height: COLLAPSED_HEIGHT }}
       >
         <motion.div
-          className="site-footer-brand"
+          className="absolute z-[1] grid place-items-center text-[var(--md-sys-color-primary)]"
           style={{ left: badgeLeft, top: badgeTop, width: badgeWidth, height: badgeHeight }}
         >
           <MaterialShape active={isExpanded && visible} />
           <img
-            className="site-footer-logo"
+            className="relative z-[1] block h-auto w-[52%] object-contain"
             src={SHARED_ASSETS.logoWhite}
             alt="لوگوی مهرآب"
             referrerPolicy="no-referrer"
           />
         </motion.div>
 
-        <div className="site-footer-collapsed-bar">
+        <div
+          className="pointer-events-none absolute left-24 right-16 top-0 flex h-[88px] items-center justify-between gap-4 [direction:rtl] transition-opacity duration-[180ms] group-[.is-expanded]:opacity-0 max-[640px]:left-[84px] max-[640px]:right-[52px]"
+        >
           <div className="min-w-0">
             <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)] truncate">
               {FOOTER_CONTENT.companyName}
@@ -324,7 +330,7 @@ export function SiteFooter({ onContactClick }: { onContactClick: () => void }) {
 
         <md-icon-button
           type="button"
-          className="site-footer-toggle"
+          className="absolute right-2.5 top-6 z-[3] h-10 w-10 cursor-pointer opacity-90 transition-opacity duration-[180ms] [--md-icon-button-icon-color:var(--md-sys-color-primary)] [--md-icon-button-icon-size:26px] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-within:opacity-100 group-[.is-expanded]:opacity-100"
           aria-label={isExpanded ? FOOTER_CONTENT.collapseLabel : FOOTER_CONTENT.expandLabel}
           aria-expanded={isExpanded}
           aria-controls="footer-details"
@@ -335,11 +341,14 @@ export function SiteFooter({ onContactClick }: { onContactClick: () => void }) {
         >
           <md-icon>{isExpanded ? 'expand_more' : 'expand_less'}</md-icon>
         </md-icon-button>
-        <span className="site-footer-scroll-indicator" aria-hidden="true" />
+        <span
+          className="pointer-events-none absolute right-[22px] top-[26px] block h-9 w-[5px] rounded-full bg-[var(--md-sys-color-primary)] opacity-[0.45] transition-opacity duration-[180ms] ease-linear group-hover:opacity-0 group-focus-within:opacity-0 group-[.is-expanded]:opacity-0 [@media(hover:none)]:opacity-0"
+          aria-hidden="true"
+        />
 
         <div
           id="footer-details"
-          className="site-footer-cards"
+          className="pointer-events-none absolute right-12 top-11 flex w-[min(46%,540px)] flex-col gap-2 [direction:rtl] group-[.is-expanded]:pointer-events-auto max-[900px]:right-6 max-[900px]:w-[52%] max-[640px]:top-36 max-[640px]:right-3.5 max-[640px]:left-3.5 max-[640px]:w-auto"
           aria-hidden={!isExpanded}
           inert={!isExpanded}
         >
@@ -360,20 +369,30 @@ export function SiteFooter({ onContactClick }: { onContactClick: () => void }) {
                     }
               }
             >
-              <md-elevated-card className="site-footer-card">
-                <span className="site-footer-card-icon">
-                  <md-icon>{value.icon}</md-icon>
+              <md-elevated-card
+                className="flex min-h-28 flex-row items-center gap-4 rounded-[var(--md-sys-shape-corner-extra-large)] px-[22px] py-4 text-right [--md-elevated-card-container-color:var(--md-sys-color-surface-container-low)] [--md-elevated-card-container-elevation:0] [--md-elevated-card-container-shape:var(--md-sys-shape-corner-extra-large)] max-[900px]:min-h-[106px] max-[900px]:px-4 max-[900px]:py-3.5 max-[640px]:min-h-[92px] max-[640px]:gap-3 max-[640px]:rounded-[22px] max-[640px]:px-3.5 max-[640px]:py-3"
+              >
+                <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[var(--md-sys-shape-corner-large)] bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] max-[640px]:h-10 max-[640px]:w-10 max-[640px]:rounded-xl">
+                  <md-icon className="text-2xl">{value.icon}</md-icon>
                 </span>
                 <div>
-                  <h2>{value.title}</h2>
-                  <p>{value.description}</p>
+                  <h2 className="mb-1 mt-0 text-base font-bold text-[var(--md-sys-color-on-surface)] max-[640px]:text-sm">
+                    {value.title}
+                  </h2>
+                  <p className="m-0 text-[13px] leading-[1.55] text-[var(--md-sys-color-on-surface-variant)] max-[640px]:text-xs">
+                    {value.description}
+                  </p>
                 </div>
               </md-elevated-card>
             </motion.div>
           ))}
         </div>
 
-        <div className="site-footer-meta-bar" aria-hidden={!isExpanded} inert={!isExpanded}>
+        <div
+          className="pointer-events-none absolute bottom-6 left-12 right-12 flex items-center justify-between gap-4 border-t border-[var(--md-sys-color-outline-variant)] pt-4 text-[12.5px] text-[var(--md-sys-color-on-surface-variant)] opacity-0 [direction:rtl] transition-opacity duration-[220ms] ease-in-out group-[.is-expanded]:pointer-events-auto group-[.is-expanded]:opacity-100 max-[900px]:left-6 max-[900px]:right-6 max-[640px]:bottom-[18px] max-[640px]:left-3.5 max-[640px]:right-3.5 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-2 max-[640px]:text-[11.5px]"
+          aria-hidden={!isExpanded}
+          inert={!isExpanded}
+        >
           <span>{FOOTER_CONTENT.copyright}</span>
           <md-text-button onClick={onContactClick}>
             <md-icon slot="icon">support_agent</md-icon>
