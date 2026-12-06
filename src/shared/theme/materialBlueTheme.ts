@@ -10,7 +10,7 @@ import {
  * رنگ بذر رسمی سامانه مهرآب (Mehrab Blue)
  * با تغییر این کد رنگ، تمام ۳۸ توکن روشن و تاریک متریال ۳ به‌صورت خودکار محاسبه می‌شوند.
  */
-export const MEHRAB_BLUE_SEED_HEX = '#365E97';
+export const MEHRAB_BLUE_SEED_HEX = '#3F51B5';
 
 export type MaterialColorTokens = Record<`--md-sys-color-${string}`, string>;
 
@@ -99,4 +99,7 @@ export function applyMaterialBlueTheme(isDark: boolean): void {
   for (const [tokenName, value] of Object.entries(tokens)) {
     root.style.setProperty(tokenName, value);
   }
+
+  // Keep the primary role exactly at the requested brand color.
+  root.style.setProperty('--md-sys-color-primary', '#3F51B5');
 }
