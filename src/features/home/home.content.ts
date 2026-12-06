@@ -1,5 +1,6 @@
 import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpg';
-import aiBannerImg from '../../assets/images/mehrab_ai_banner_1796490743233.jpg';
+import aiBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.png';
+import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.jpg';
 import { SHARED_ASSETS } from '../../shared/content/shell.content';
 
 /**
@@ -194,7 +195,7 @@ export const HOME_CAPABILITIES_CONTENT = {
       title: 'هوش مصنوعی مهرآب و تحلیل هوشمند',
       description:
         'تحلیل الگوهای کارتابل، اولویت‌بندی خودکار پرونده‌ها و پیشنهاد هوشمند مسیر رسیدگی برای تصمیم‌گیری دقیق مدیریتی.',
-      image: aiBannerImg,
+      image: securityBannerImg,
       imageAlt: 'هوش مصنوعی مهرآب و تصمیم‌یار هوشمند',
       action: 'get-started',
     },
