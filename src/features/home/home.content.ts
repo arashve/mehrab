@@ -1,6 +1,10 @@
-import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpg';
-import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.jpeg';
+import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpeg';
+import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.png';
+import analyticsImg from '../../assets/images/mehrab_analytics_179649074323.png';  
+import UpgradeImg from '../../assets/images/mehrab_upgrade_1796490743233.png';
+import aiBannerImg from '../../assets/images/mehrab_ai_decision_support_1796490743233.png';
 import { SHARED_ASSETS } from '../../shared/content/shell.content';
+import { UpscaleImageResponse } from '@google/genai';
 
 /**
  * فایل محتوای صفحه خانه (Home)
@@ -33,12 +37,11 @@ export interface HomeCapabilityVisualCardContent {
 
 export interface HomeCapabilityWidgetCardContent {
   id: string;
-  kind: 'workflow' | 'offline' | 'provinces';
   title: string;
   description: string;
+  image: string;
+  imageAlt: string;
   action: HomeActionTarget;
-  badgeText?: string;
-  tags?: string[];
 }
 
 export interface HomeGoalCardContent {
@@ -160,7 +163,7 @@ export const HOME_PRODUCTS_CONTENT = {
       title: 'مانیتورینگ لحظه‌ای و اتصال استانی',
       description:
         'پایش پاسخ‌دهی سرویس وصول، کارتابل ادمین و درگاه ۳۱ استان با انتقال خودکار به مسیر پشتیبان.',
-      image: '/assets/aistudio/Gemini_Generated_Image_mrhcyymrhcyymrhc_1_e5429f30.png',
+      image: '/assets/aistudio/mehrab-pattern.jpeg',
       imageAlt: 'نمای گرافیکی مانیتورینگ لحظه‌ای و اتصال استانی مهرآب',
       action: 'support',
     },
@@ -202,28 +205,29 @@ export const HOME_CAPABILITIES_CONTENT = {
   widgetCards: [
     {
       id: 'balanced-cartable',
-      kind: 'workflow',
-      badgeText: 'ارجاع خودکار',
       title: 'توزیع متوازن کارتابل',
       description:
         'ارجاع هوشمند درخواست‌ها متناسب با ظرفیت کارشناسان و حذف صف‌های انباشته.',
+      image: analyticsImg,
+      imageAlt: 'توزیع متوازن کارتابل مهرآب',
       action: 'web',
     },
     {
       id: 'offline-sync',
-      kind: 'offline',
       title: 'ثبت آفلاین و ارسال فوری',
+      image: aiBannerImg,
+      imageAlt: 'ثبت آفلاین و همگام‌سازی عملیات مهرآب',
       description:
         'ذخیره امن عملیات در محل و همگام‌سازی خودکار به محض برقراری اتصال شبکه.',
       action: 'app',
     },
     {
       id: 'provincial-config',
-      kind: 'provinces',
-      tags: ['استانی', 'ستادی', 'میدانی'],
       title: 'پیکربندی پویا برای ۳۱ استان',
       description:
         'انطباق کامل با قوانین بومی و ساختار سازمانی هر شرکت آب و فاضلاب استانی.',
+      image: UpgradeImg,
+      imageAlt: 'پیکربندی پویا برای استان‌های سامانه مهرآب',
       action: 'get-started',
     },
   ] as HomeCapabilityWidgetCardContent[],

@@ -67,44 +67,7 @@ export function GoalsCycleSection({ onAction }: GoalsCycleSectionProps) {
         ))}
       </div>
 
-      <div className="mb-4">
-        <h3 className="text-xl sm:text-2xl font-bold text-[var(--md-sys-color-on-surface)]">
-          {HOME_GOALS_CYCLE_CONTENT.stepsHeading}
-        </h3>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-        {steps.map((item, idx) => (
-          <button
-            key={item.step}
-            type="button"
-            onClick={() => onAction('get-started')}
-            className={`${EDITORIAL_CARD} !p-6 flex-row items-start justify-between gap-4`}
-          >
-            <md-ripple />
-            <div className="flex flex-col gap-1.5 text-right">
-              <span
-                className={`tabular-nums text-xs font-bold ${
-                  idx % 2 === 0
-                    ? 'text-[var(--md-sys-color-primary)]'
-                    : 'text-[var(--md-sys-color-secondary)]'
-                }`}
-              >
-                گام {item.step} · {item.outcome}
-              </span>
-              <span className="text-base font-bold text-[var(--md-sys-color-on-surface)]">
-                {item.title}
-              </span>
-              <span className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
-                {item.summary}
-              </span>
-            </div>
-            <md-icon className="text-[var(--md-sys-color-on-surface-variant)] shrink-0 mt-1">
-              arrow_back
-            </md-icon>
-          </button>
-        ))}
-      </div>
+     
     </M3RevealSection>
   );
 }
