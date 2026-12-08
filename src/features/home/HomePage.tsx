@@ -11,7 +11,7 @@ interface HomePageProps {
   onContactClick: () => void;
   onOpenAppPreview: () => void;
   onOpenWebPreview: () => void;
-  onNavigateTab: (tab: 'get-started' | 'support') => void;
+  onNavigateTab: (tab: 'get-started' | 'gallery') => void;
 }
 
 export function HomePage({

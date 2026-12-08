@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { GetStartedPage } from './features/get-started/GetStartedPage';
 import { HomePage } from './features/home/HomePage';
-import { SupportPage } from './features/support/SupportPage';
+import { GalleryPage } from './features/gallery/GalleryPage';
 import { BRAND_SHELL_COPY, type NavTabId } from './shared/content/shell.content';
 import {
   AppPreviewDialog,
@@ -91,12 +91,10 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'support' && (
-            <SupportPage
-              key="tab-support"
-              onContactClick={() => setContactOpen(true)}
+          {activeTab === 'gallery' && (
+            <GalleryPage
+              key="tab-gallery"
               onNotify={handleNotify}
-              onNavigateTab={handleSelectTab}
             />
           )}
         </div>
@@ -113,6 +111,7 @@ export default function App() {
           onSelectResult={(action) => {
             if (action === 'app') setAppPreviewOpen(true);
             else if (action === 'web') setWebPreviewOpen(true);
+            else if (action === 'gallery') handleSelectTab('gallery');
             else setContactOpen(true);
           }}
         />

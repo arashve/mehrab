@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { SiteFooter } from '../../shared/layout/SiteFooter';
 import { CONTENT_SHELL_WIDE, PAGE_SHELL } from '../../shared/styles/tailwind';
 import { GetStartedHero } from './components/GetStartedHero';
 import { RoleGuideBlock } from './components/RoleGuideBlock';
@@ -60,8 +59,7 @@ export function GetStartedPage({
   } = GET_STARTED_SECTIONS_CONTENT;
 
   return (
-    <>
-      <main className={PAGE_SHELL}>
+    <main className={`${PAGE_SHELL} pb-24 md:pb-12`}>
         <GetStartedHero onJumpToSection={jumpToSection} />
 
         <div className={CONTENT_SHELL_WIDE}>
@@ -248,8 +246,5 @@ export function GetStartedPage({
           </section>
         </div>
       </main>
-
-      <SiteFooter onContactClick={onContactClick} />
-    </>
   );
 }

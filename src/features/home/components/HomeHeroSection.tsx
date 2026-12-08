@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { M3_EASING } from '../../../shared/motion/M3Motion';
 import { HERO_SHELL } from '../../../shared/styles/tailwind';
 import { HOME_HERO_CONTENT, type HomeActionTarget } from '../home.content';
-import { HeroMotionReel } from './HeroMotionReel';
+import { HeroLoopStage } from './HeroLoopStage';
 
 interface HomeHeroSectionProps {
   onAction: (target: HomeActionTarget) => void;
@@ -38,7 +38,7 @@ export function HomeHeroSection({ onAction }: HomeHeroSectionProps) {
           </div>
         </motion.div>
 
-        <HeroMotionReel onAction={onAction} />
+        <HeroLoopStage />
       </section>
     </div>
   );

@@ -1,4 +1,4 @@
-export type NavTabId = 'home' | 'get-started' | 'support';
+export type NavTabId = 'home' | 'get-started' | 'gallery';
 
 export interface RailItem {
   id: NavTabId;
@@ -26,7 +26,7 @@ export const SHARED_ASSETS = {
 export const RAIL_ITEMS: RailItem[] = [
   { id: 'home', label: 'خانه', icon: 'home' },
   { id: 'get-started', label: 'شروع کار', icon: 'apps' },
-  { id: 'support', label: 'پشتیبانی', icon: 'support_agent' },
+  { id: 'gallery', label: 'گالری', icon: 'photo_library' },
 ];
 
 export const BRAND_SHELL_COPY = {
@@ -77,7 +77,7 @@ export const FOOTER_CONTENT = {
 /**
  * محتوای مودال جستجو
  */
-export type SearchActionId = 'app' | 'web' | 'contact';
+export type SearchActionId = 'app' | 'web' | 'gallery' | 'contact';
 
 export interface SearchResultItem {
   id: SearchActionId;
@@ -88,7 +88,7 @@ export interface SearchResultItem {
 
 export const SEARCH_DIALOG_CONTENT = {
   title: 'جستجو در سامانه مهرآب',
-  placeholder: 'جستجو در اپلیکیشن، سامانه وب یا پشتیبانی...',
+  placeholder: 'جستجو در اپلیکیشن، سامانه وب یا گالری پست‌ها...',
   emptyText: 'موردی یافت نشد.',
   closeLabel: 'بستن',
   items: [
@@ -105,10 +105,16 @@ export const SEARCH_DIALOG_CONTENT = {
       icon: 'language',
     },
     {
+      id: 'gallery',
+      title: 'گالری پست‌ها و رویدادهای مهرآب',
+      subtitle: 'تازه‌ترین پست‌های اندروید، وب و پروژه‌های آبفا',
+      icon: 'photo_library',
+    },
+    {
       id: 'contact',
-      title: 'ارتباط با پشتیبانی و مشاوره',
+      title: 'ارتباط و درخواست دمو',
       subtitle: 'ثبت درخواست معرفی و استقرار استانی',
-      icon: 'support_agent',
+      icon: 'call',
     },
   ] as SearchResultItem[],
 };

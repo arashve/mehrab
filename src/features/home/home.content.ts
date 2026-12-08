@@ -1,16 +1,15 @@
 import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpeg';
 import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.png';
-import analyticsImg from '../../assets/images/mehrab_analytics_179649074323.png';  
+import analyticsImg from '../../assets/images/mehrab_analytics_179649074323.png';
 import UpgradeImg from '../../assets/images/mehrab_upgrade_1796490743233.png';
 import aiBannerImg from '../../assets/images/mehrab_ai_decision_support_1796490743233.png';
-import { SHARED_ASSETS } from '../../shared/content/shell.content';
 
 /**
  * فایل محتوای صفحه خانه (Home)
  * برای تغییر متون، تیترها، آمار و تصاویر صفحه اصلی، تنها کافی است مقادیر این فایل را ویرایش کنید.
  */
 
-export type HomeActionTarget = 'app' | 'web' | 'contact' | 'get-started' | 'support';
+export type HomeActionTarget = 'app' | 'web' | 'contact' | 'get-started' | 'gallery';
 
 export interface HomeProductCardContent {
   id: string;
@@ -62,68 +61,19 @@ export interface HomeCycleStepContent {
 }
 
 /**
- * ۱. بخش معرفی بالای صفحه (Hero) و کارت‌های متحرک نمایشگر
+ * ۱. بخش معرفی بالای صفحه (Hero) و انیمیشن پیوسته متریال ۳
  */
 export const HOME_HERO_CONTENT = {
   sectionAriaLabel: 'معرفی سامانه مهرآب',
-  reelAriaLabel: 'نمایش زنده اجزای سامانه مهرآب',
+  stageAriaLabel: 'نمایشگر انیمیشن چرخه ورودی و خروجی متریال ۳ در طیف آبی مهرآب',
   title: 'سامانه مهرآب',
   subtitle:
     'پلتفرم یکپارچه مدیریت خدمات مشترکین، کارتابل پشتیبانی و اپلیکیشن میدانی وصول مطالبات؛ طراحی‌شده توسط شرکت توسعه سازه‌های اطلاعاتی نوین مهرآب.',
   primaryCta: 'شروع کار',
-  pauseLabel: 'توقف حرکت نمایشگر',
-  playLabel: 'پخش حرکت نمایشگر',
+  pauseLabel: 'توقف انیمیشن',
+  playLabel: 'پخش انیمیشن',
   pauseTitle: 'توقف حرکت',
   playTitle: 'پخش حرکت',
-  reel: {
-    appCard: {
-      eyebrow: 'اپلیکیشن اندروید',
-      title: 'وصول مطالبات',
-      image: SHARED_ASSETS.appScreenshot,
-      imageAlt: 'نمای اپلیکیشن وصول مطالبات',
-    },
-    identityCard: {
-      eyebrow: 'هویت بصری مهرآب',
-      title: 'طراحی متریال ۳',
-      logo: SHARED_ASSETS.logoWhite,
-    },
-    syncCard: {
-      badge: 'آفلاین و برخط',
-      title: 'ثبت عملیات میدانی و ارسال مطمئن',
-    },
-    webCard: {
-      eyebrow: 'پورتال تحت وب',
-      title: 'میز خدمت و کارتابل',
-      image: SHARED_ASSETS.webScreenshot,
-      imageAlt: 'نمای سامانه تحت وب مهرآب',
-    },
-    revenueCard: {
-      title: 'گزارش درآمد قبوض',
-      badge: 'خروجی اکسل',
-    },
-    sculpturesCard: {
-      image: '/assets/aistudio/mehrab-sculptures.png',
-      imageAlt: 'اشکال گرافیکی سامانه مهرآب',
-    },
-    provincialCard: {
-      uptime: '۸ استان',
-      title: 'آبفای استانی فعال',
-      subtitle: 'بهره‌برداری عملیاتی و یکپارچه',
-    },
-    patternCard: {
-      image: '/assets/aistudio/mehrab-pattern.jpeg',
-      imageAlt: 'نقوش طراحی متریال مهرآب',
-    },
-    cartableCard: {
-      badge: 'ارجاع متوازن',
-      title: 'کارتابل اختصاصی پشتیبانی',
-      subtitle: 'ثبت و پیگیری مستند درخواست‌ها',
-    },
-    darkModeCard: {
-      title: 'پشتیبانی حالت تاریک',
-      subtitle: 'کاهش خستگی در شیفت میدانی',
-    },
-  },
 } as const;
 
 /**
@@ -164,7 +114,7 @@ export const HOME_PRODUCTS_CONTENT = {
         'پلتفرم یکپارچه مهرآب هم‌اکنون در ۸ شرکت آب و فاضلاب استانی به‌صورت عملیاتی استفاده می‌شود و خدمات مشترکین و وصول مطالبات را در مقیاس استانی پشتیبانی می‌کند.',
       image: '/assets/aistudio/mehrab-pattern.jpeg',
       imageAlt: 'پوشش استانی و بهره‌برداری ۸ استان آبفا از سامانه مهرآب',
-      action: 'support',
+      action: 'gallery',
     },
   ] as HomeProductCardContent[],
 };
