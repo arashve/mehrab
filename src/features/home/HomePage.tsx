@@ -39,7 +39,7 @@ export function HomePage({
           <div className={SECTION_STACK}>
             <ProductsSection onAction={handleAction} />
             <CapabilitiesSection onAction={handleAction} />
-            <GoalsCycleSection onAction={handleAction} />
+            {/* <GoalsCycleSection onAction={handleAction} /> */}
           </div>
         </div>
       </main>

@@ -192,7 +192,7 @@ export const HOME_CAPABILITIES_CONTENT = {
     },
     {
       id: 'ai',
-      meta: 'هوش مصنوعی مهرآب · تصمیم‌یار',
+      meta: 'هوش مصنوعی مهرآب ',
       metaTone: 'primary',
       title: 'هوش مصنوعی مهرآب و تحلیل هوشمند',
       description:
@@ -213,12 +213,12 @@ export const HOME_CAPABILITIES_CONTENT = {
       action: 'web',
     },
     {
-      id: 'offline-sync',
-      title: 'ثبت آفلاین و ارسال فوری',
+      id: 'ai',
+      title: 'هوش مصنوعی مهرآب · تصمیم‌یار',
       image: aiBannerImg,
-      imageAlt: 'ثبت آفلاین و همگام‌سازی عملیات مهرآب',
+      imageAlt: 'هوش مصنوعی مهرآب و تصمیم‌یار هوشمند',
       description:
-        'ذخیره امن عملیات در محل و همگام‌سازی خودکار به محض برقراری اتصال شبکه.',
+        'تحلیل الگوهای کارتابل، اولویت‌بندی خودکار پرونده‌ها و پیشنهاد هوشمند مسیر رسیدگی برای تصمیم‌گیری دقیق مدیریتی.',
       action: 'app',
     },
     {
