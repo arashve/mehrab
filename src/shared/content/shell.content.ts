@@ -37,6 +37,8 @@ export const BRAND_SHELL_COPY = {
   homeAriaLabel: 'صفحه اصلی سامانه مهرآب',
   searchButtonLabel: 'جستجو در سامانه مهرآب',
   searchTitle: 'جستجو',
+  closeSearchLabel: 'بستن جستجو',
+  closeSearchTitle: 'بستن',
   themeToLight: 'تغییر به حالت روشن',
   themeToDark: 'تغییر به حالت تاریک',
   themeTitleLight: 'حالت روشن',
@@ -75,9 +77,9 @@ export const FOOTER_CONTENT = {
 } as const;
 
 /**
- * محتوای مودال جستجو
+ * محتوای نمای جستجو
  */
-export type SearchActionId = 'app' | 'web' | 'gallery' | 'contact';
+export type SearchActionId = 'app' | 'web' | 'gallery' | 'get-started' | 'contact';
 
 export interface SearchResultItem {
   id: SearchActionId;
@@ -88,8 +90,11 @@ export interface SearchResultItem {
 
 export const SEARCH_DIALOG_CONTENT = {
   title: 'جستجو در سامانه مهرآب',
-  placeholder: 'جستجو در اپلیکیشن، سامانه وب یا گالری پست‌ها...',
-  emptyText: 'موردی یافت نشد.',
+  placeholder: 'جستجو در سامانه مهرآب...',
+  recentSearchesLabel: 'جستجوهای اخیر',
+  clearRecentLabel: 'پاک کردن همه',
+  clearInputLabel: 'پاک کردن متن جستجو',
+  emptyText: 'موردی با این عبارت یافت نشد.',
   closeLabel: 'بستن',
   items: [
     {

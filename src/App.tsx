@@ -44,6 +44,7 @@ export default function App() {
   }, [isDark]);
 
   const handleSelectTab = useCallback((tab: NavTabId) => {
+    setSearchOpen(false);
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -65,8 +66,9 @@ export default function App() {
 
         <NavigationRail
           activeItem={activeTab}
+          isSearchOpen={searchOpen}
           onSelectItem={handleSelectTab}
-          onOpenSearch={() => setSearchOpen(true)}
+          onToggleSearch={() => setSearchOpen((prev) => !prev)}
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
         />
@@ -112,6 +114,7 @@ export default function App() {
             if (action === 'app') setAppPreviewOpen(true);
             else if (action === 'web') setWebPreviewOpen(true);
             else if (action === 'gallery') handleSelectTab('gallery');
+            else if (action === 'get-started') handleSelectTab('get-started');
             else setContactOpen(true);
           }}
         />

@@ -1,32 +1,37 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { M3_EXPRESSIVE_SPRINGS } from '../../../shared/motion/M3Motion';
 import {
   GET_STARTED_SECTIONS_CONTENT,
   type GetStartedRoleId,
 } from '../getStarted.content';
 
-export function RoleGuideBlock() {
-  const [selectedRole, setSelectedRole] = useState<GetStartedRoleId>('sales');
-  const { salesAfterSales } = GET_STARTED_SECTIONS_CONTENT;
-  const currentRole = salesAfterSales.roles[selectedRole];
+interface RoleGuideBlockProps {
+  onOpenAppPreview: () => void;
+}
+
+export function RoleGuideBlock({ onOpenAppPreview }: RoleGuideBlockProps) {
+  const [selectedRole, setSelectedRole] = useState<GetStartedRoleId>('field');
+  const reducedMotion = useReducedMotion();
+  const { androidField } = GET_STARTED_SECTIONS_CONTENT;
+  const currentRole = androidField.roles[selectedRole];
 
   return (
     <>
       <h2 className="text-3xl sm:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
-        {salesAfterSales.title}
+        {androidField.title}
       </h2>
       <p className="mt-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-8">
-        {salesAfterSales.lead}
+        {androidField.lead}
       </p>
 
       <div
         role="tablist"
-        aria-label={salesAfterSales.tabListAriaLabel}
+        aria-label={androidField.tabListAriaLabel}
         className="mt-5 inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-[var(--md-sys-color-surface-container-low)]"
       >
-        {(Object.keys(salesAfterSales.roles) as GetStartedRoleId[]).map((roleKey) => {
-          const role = salesAfterSales.roles[roleKey];
+        {(Object.keys(androidField.roles) as GetStartedRoleId[]).map((roleKey) => {
+          const role = androidField.roles[roleKey];
           const active = selectedRole === roleKey;
           return (
             <button
@@ -35,7 +40,7 @@ export function RoleGuideBlock() {
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedRole(roleKey)}
-              className={`relative flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)] ${
                 active
                   ? 'text-[var(--md-sys-color-on-secondary-container)]'
                   : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
@@ -58,9 +63,9 @@ export function RoleGuideBlock() {
       <AnimatePresence mode="wait">
         <motion.div
           key={selectedRole}
-          initial={{ opacity: 0, y: 8 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
+          exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
           transition={M3_EXPRESSIVE_SPRINGS.spatial}
           className="mt-5 space-y-2.5"
         >
@@ -69,7 +74,7 @@ export function RoleGuideBlock() {
               key={step.num}
               className="group rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] p-5 flex items-start gap-3.5"
             >
-              <span className="tabular-nums grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-[var(--md-sys-color-primary-container)] text-xs font-extrabold text-[var(--md-sys-color-on-primary-container)] transition-[border-radius,transform,background-color] duration-400 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:rounded-[22px]">
+              <span className="tabular-nums grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-[var(--md-sys-color-primary-container)] text-xs font-extrabold text-[var(--md-sys-color-on-primary-container)] transition-[border-radius,transform,background-color] duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:rounded-full">
                 {step.num}
               </span>
               <div>
@@ -84,6 +89,21 @@ export function RoleGuideBlock() {
           ))}
         </motion.div>
       </AnimatePresence>
+
+      <div className="mt-5">
+        <button
+          type="button"
+          onClick={onOpenAppPreview}
+          className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)] px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer min-h-[44px] transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+        >
+          <md-ripple />
+          <md-icon className="text-[18px]">android</md-icon>
+          <span>{androidField.previewButtonLabel}</span>
+          <md-icon className="text-[17px] transition-transform duration-300 group-hover:-translate-x-1">
+            arrow_back
+          </md-icon>
+        </button>
+      </div>
     </>
   );
 }

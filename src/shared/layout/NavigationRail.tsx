@@ -1,24 +1,26 @@
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   BRAND_SHELL_COPY,
   RAIL_ITEMS,
   SHARED_ASSETS,
   type NavTabId,
 } from '../content/shell.content';
-import { M3_SPRING } from '../motion/M3Motion';
+import { M3_EXPRESSIVE_SPRINGS, M3_SPRING } from '../motion/M3Motion';
 
 interface NavigationRailProps {
   activeItem: NavTabId;
+  isSearchOpen: boolean;
   onSelectItem: (id: NavTabId) => void;
-  onOpenSearch: () => void;
+  onToggleSearch: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
 }
 
 export function NavigationRail({
   activeItem,
+  isSearchOpen,
   onSelectItem,
-  onOpenSearch,
+  onToggleSearch,
   isDark,
   onToggleTheme,
 }: NavigationRailProps) {
@@ -27,7 +29,7 @@ export function NavigationRail({
       {/* ریل ناوبری دسکتاپ متریال ۳ (لبه راست در چیدمان راست‌به‌چپ) */}
       <aside
         aria-label={BRAND_SHELL_COPY.railAriaLabel}
-        className="hidden md:flex fixed top-0 right-0 bottom-0 z-40 w-[88px] flex-col items-center justify-between py-5 bg-[var(--md-sys-color-surface-container-low)] transition-colors duration-200"
+        className="hidden md:flex fixed top-0 right-0 bottom-0 z-50 w-[88px] flex-col items-center justify-between py-5 bg-[var(--md-sys-color-surface-container-low)] transition-colors duration-200"
       >
         <div className="flex flex-col items-center gap-6 w-full">
           <button
@@ -46,18 +48,43 @@ export function NavigationRail({
             />
           </button>
 
+          {/* دکمه جستجو که در نمای سرچ به دکمه ضربدر بستن تبدیل می‌شود */}
           <md-filled-tonal-icon-button
-            onClick={onOpenSearch}
-            aria-label={BRAND_SHELL_COPY.searchButtonLabel}
-            title={BRAND_SHELL_COPY.searchTitle}
-            className="h-14 w-14 [--md-filled-tonal-icon-button-container-width:56px] [--md-filled-tonal-icon-button-container-height:56px] [--md-filled-tonal-icon-button-container-shape:16px] [--md-filled-tonal-icon-button-container-color:var(--md-sys-color-primary-container)] [--md-filled-tonal-icon-button-icon-color:var(--md-sys-color-on-primary-container)] [--md-filled-tonal-icon-button-icon-size:24px]"
+            onClick={onToggleSearch}
+            aria-label={
+              isSearchOpen
+                ? BRAND_SHELL_COPY.closeSearchLabel
+                : BRAND_SHELL_COPY.searchButtonLabel
+            }
+            aria-pressed={isSearchOpen}
+            title={
+              isSearchOpen
+                ? BRAND_SHELL_COPY.closeSearchTitle
+                : BRAND_SHELL_COPY.searchTitle
+            }
+            className={`h-14 w-14 [--md-filled-tonal-icon-button-container-width:56px] [--md-filled-tonal-icon-button-container-height:56px] [--md-filled-tonal-icon-button-container-shape:16px] [--md-filled-tonal-icon-button-icon-size:24px] ${
+              isSearchOpen
+                ? '[--md-filled-tonal-icon-button-container-color:var(--md-sys-color-secondary-container)] [--md-filled-tonal-icon-button-icon-color:var(--md-sys-color-on-secondary-container)]'
+                : '[--md-filled-tonal-icon-button-container-color:var(--md-sys-color-primary-container)] [--md-filled-tonal-icon-button-icon-color:var(--md-sys-color-on-primary-container)]'
+            }`}
           >
-            <md-icon>search</md-icon>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isSearchOpen ? 'close-icon' : 'search-icon'}
+                initial={{ opacity: 0, rotate: isSearchOpen ? -90 : 90, scale: 0.7 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: isSearchOpen ? 90 : -90, scale: 0.7 }}
+                transition={M3_EXPRESSIVE_SPRINGS.snappy}
+                className="inline-flex items-center justify-center"
+              >
+                <md-icon>{isSearchOpen ? 'close' : 'search'}</md-icon>
+              </motion.span>
+            </AnimatePresence>
           </md-filled-tonal-icon-button>
 
           <nav className="flex flex-col items-center gap-3.5 w-full px-1.5 pt-1">
             {RAIL_ITEMS.map((item) => {
-              const isActive = activeItem === item.id;
+              const isActive = !isSearchOpen && activeItem === item.id;
               return (
                 <button
                   key={item.id}
@@ -117,7 +144,7 @@ export function NavigationRail({
       </aside>
 
       {/* نوار بالای موبایل */}
-      <header className="md:hidden flex items-center justify-between px-4 py-3 bg-[var(--md-sys-color-surface-container-low)]">
+      <header className="md:hidden sticky top-0 z-50 flex items-center justify-between px-4 py-3 bg-[var(--md-sys-color-surface-container-low)]">
         <button
           type="button"
           onClick={() => onSelectItem('home')}
@@ -136,10 +163,15 @@ export function NavigationRail({
 
         <div className="flex items-center gap-1.5">
           <md-filled-tonal-icon-button
-            aria-label={BRAND_SHELL_COPY.searchTitle}
-            onClick={onOpenSearch}
+            aria-label={
+              isSearchOpen
+                ? BRAND_SHELL_COPY.closeSearchLabel
+                : BRAND_SHELL_COPY.searchTitle
+            }
+            aria-pressed={isSearchOpen}
+            onClick={onToggleSearch}
           >
-            <md-icon>search</md-icon>
+            <md-icon>{isSearchOpen ? 'close' : 'search'}</md-icon>
           </md-filled-tonal-icon-button>
 
           <md-filled-tonal-icon-button
@@ -156,10 +188,10 @@ export function NavigationRail({
       {/* نوار ناوبری پایین موبایل متریال ۳ */}
       <nav
         aria-label={BRAND_SHELL_COPY.mobileNavAriaLabel}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[var(--md-sys-color-surface-container-low)] flex items-center justify-around px-2"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 h-16 bg-[var(--md-sys-color-surface-container-low)] flex items-center justify-around px-2"
       >
         {RAIL_ITEMS.map((item) => {
-          const isActive = activeItem === item.id;
+          const isActive = !isSearchOpen && activeItem === item.id;
           return (
             <button
               key={item.id}
