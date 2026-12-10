@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { GetStartedPage } from './features/get-started/GetStartedPage';
 import { HomePage } from './features/home/HomePage';
@@ -11,6 +12,7 @@ import {
   WebPortalPreviewDialog,
 } from './shared/dialogs';
 import { NavigationRail } from './shared/layout/NavigationRail';
+import type { ThemeRevealOrigin } from './shared/layout/ThemeToggleButton';
 import { M3_EASING, M3ScrollProgress } from './shared/motion/M3Motion';
 import { applyMaterialBlueTheme } from './shared/theme/materialBlueTheme';
 
@@ -32,6 +34,7 @@ export default function App() {
   const [appPreviewOpen, setAppPreviewOpen] = useState(false);
   const [webPreviewOpen, setWebPreviewOpen] = useState(false);
   const [snackbar, setSnackbar] = useState<string | null>(null);
+  const themeTransitionId = useRef(0);
 
   useEffect(() => {
     applyMaterialBlueTheme(isDark);
@@ -53,6 +56,48 @@ export default function App() {
     setSnackbar(message);
   }, []);
 
+  const handleThemeToggle = useCallback(
+    (origin: ThemeRevealOrigin) => {
+      const transitionId = ++themeTransitionId.current;
+      const nextIsDark = !isDark;
+      const root = document.documentElement;
+      const startViewTransition = document.startViewTransition;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const applyTheme = () => {
+        applyMaterialBlueTheme(nextIsDark);
+        flushSync(() => setIsDark(nextIsDark));
+      };
+      const clearRevealOrigin = () => {
+        if (themeTransitionId.current !== transitionId) return;
+        root.classList.remove('theme-transition-active');
+        root.style.removeProperty('--theme-reveal-x');
+        root.style.removeProperty('--theme-reveal-y');
+        root.style.removeProperty('--theme-reveal-radius');
+      };
+
+      if (!startViewTransition || prefersReducedMotion) {
+        applyTheme();
+        return;
+      }
+
+      const farthestX = Math.max(origin.x, window.innerWidth - origin.x);
+      const farthestY = Math.max(origin.y, window.innerHeight - origin.y);
+      root.style.setProperty('--theme-reveal-x', `${origin.x}px`);
+      root.style.setProperty('--theme-reveal-y', `${origin.y}px`);
+      root.style.setProperty('--theme-reveal-radius', `${Math.hypot(farthestX, farthestY)}px`);
+      root.classList.add('theme-transition-active');
+
+      try {
+        const transition = startViewTransition.call(document, applyTheme);
+        void transition.finished.then(clearRevealOrigin, clearRevealOrigin);
+      } catch {
+        clearRevealOrigin();
+        applyTheme();
+      }
+    },
+    [isDark],
+  );
+
   useEffect(() => {
     if (!snackbar) return;
     const timer = window.setTimeout(() => setSnackbar(null), 3600);
@@ -70,7 +115,7 @@ export default function App() {
           onSelectItem={handleSelectTab}
           onToggleSearch={() => setSearchOpen((prev) => !prev)}
           isDark={isDark}
-          onToggleTheme={() => setIsDark((prev) => !prev)}
+          onToggleTheme={handleThemeToggle}
         />
 
         <div className="md:pr-[88px] flex-1 min-h-screen flex flex-col">
@@ -93,12 +138,7 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'gallery' && (
-            <GalleryPage
-              key="tab-gallery"
-              onNotify={handleNotify}
-            />
-          )}
+          {activeTab === 'gallery' && <GalleryPage key="tab-gallery" />}
         </div>
 
         <ContactDialog

@@ -1,14 +1,12 @@
 import {
   APP_PREVIEW_CONTENT,
-  SHARED_ASSETS,
   WEB_PORTAL_PREVIEW_CONTENT,
 } from '../../shared/content/shell.content';
-import { HOME_GOALS_CYCLE_CONTENT } from '../home/home.content';
 
 /**
  * فایل محتوای صفحه «شروع کار» سامانه مهرآب
  * سازمان‌دهی‌شده بر محور چهار ماژول اصلی: وب، اندروید، GIS و امنیت
- * همراه با معرفی معماری یکپارچه و داده‌های پنل چسبان همگام با اسکرول.
+ * همراه با معرفی معماری یکپارچه و پنل ویدیویی همگام با اسکرول.
  */
 
 export type GetStartedSectionId =
@@ -220,67 +218,3 @@ export const GET_STARTED_SECTIONS_CONTENT = {
     },
   },
 };
-
-export const STICKY_VISUAL_PANE_CONTENT = {
-  stationOrder: [
-    { id: 'overview-tech', label: '۰۱' },
-    { id: 'web-reporting', label: '۰۲' },
-    { id: 'android-field', label: '۰۳' },
-    { id: 'gis-customization', label: '۰۴' },
-    { id: 'security-monitoring', label: '۰۵' },
-  ] as { id: GetStartedSectionId; label: string }[],
-  overviewTech: {
-    tag: 'معماری یکپارچه مهرآب',
-    counter: '۰۱ / ۰۵',
-    logo: SHARED_ASSETS.logoWhite,
-    satellites: [
-      { label: 'وب', icon: 'language' },
-      { label: 'اندروید', icon: 'android' },
-      { label: 'GIS', icon: 'map' },
-      { label: 'امنیت', icon: 'shield_lock' },
-    ],
-    title: 'هسته مشترک وب، اندروید، GIS و امنیت',
-    description: 'دگرگونی پیوسته اشکال متریال دیزاین ۳ بر گرد لوگوی مرکزی مهرآب.',
-  },
-  webReporting: {
-    tag: 'ماژول پورتال تحت وب',
-    counter: '۰۲ / ۰۵',
-    tiles: [
-      { icon: 'language', label: 'کارتابل وب' },
-      { icon: 'analytics', label: 'تحلیل هوشمند' },
-      { icon: 'table_view', label: 'خروجی اکسل' },
-    ],
-    cardTitle: 'گزارش‌ساز داینامیک و پیش‌نمایش زنده',
-    cardSubtitle: 'برای مشاهده نمای واقعی پورتال تحت وب کلیک کنید',
-    title: 'تصمیم‌گیری سریع بر پایه داده‌های زنده',
-    description: 'یکپارچگی میز خدمت، گزارش‌گیری پویا و نمودارهای مدیریتی در محیط وب.',
-  },
-  androidField: {
-    tag: 'ماژول اپلیکیشن اندروید',
-    counter: '۰۳ / ۰۵',
-    steps: HOME_GOALS_CYCLE_CONTENT.steps,
-    title: 'چرخه پیوسته عملیات میدانی تا کارتابل وب',
-    description: 'توزیع هوشمند ماموریت، ثبت میدانی و بازتاب آنی در گزارش‌های سازمانی.',
-  },
-  gisCustomization: {
-    tag: 'ماژول GIS و شخصی‌سازی',
-    counter: '۰۴ / ۰۵',
-    image: SHARED_ASSETS.webScreenshot,
-    imageAlt: 'پیش‌نمایش پورتال وب و لایه‌های مکانی GIS سامانه مهرآب',
-    pinLabel: 'همگام‌سازی لایه مکانی فعال',
-    title: 'مدیریت مکانی روی نقشه و قوانین بومی',
-    description: 'انطباق پرونده‌های مشترکین با شبکه جغرافیایی و تنظیمات منعطف سازمانی.',
-  },
-  securityMonitoring: {
-    tag: 'ماژول امنیت و مانیتورینگ',
-    counter: '۰۵ / ۰۵',
-    image: SHARED_ASSETS.appScreenshot,
-    imageAlt: 'پیش‌نمایش اپلیکیشن اندرویدی امن مهرآب',
-    metrics: [
-      { icon: 'verified_user', title: 'کنترل دسترسی نقش‌محور', value: 'RBAC چندلایه' },
-      { icon: 'monitor_heart', title: 'پایش برخط سرویس‌ها', value: 'ممیزی لحظه‌ای' },
-    ],
-    title: 'حفاظت داده‌ها و پایش لحظه‌ای سرویس‌ها',
-    description: 'انتقال رمزنگاری‌شده از اپلیکیشن میدانی و ثبت دقیق تمامی رخدادها.',
-  },
-} as const;

@@ -6,6 +6,7 @@ import {
   type NavTabId,
 } from '../content/shell.content';
 import { M3_EXPRESSIVE_SPRINGS, M3_SPRING } from '../motion/M3Motion';
+import { ThemeToggleButton, type ThemeRevealOrigin } from './ThemeToggleButton';
 
 interface NavigationRailProps {
   activeItem: NavTabId;
@@ -13,7 +14,7 @@ interface NavigationRailProps {
   onSelectItem: (id: NavTabId) => void;
   onToggleSearch: () => void;
   isDark: boolean;
-  onToggleTheme: () => void;
+  onToggleTheme: (origin: ThemeRevealOrigin) => void;
 }
 
 export function NavigationRail({
@@ -128,19 +129,13 @@ export function NavigationRail({
           </nav>
         </div>
 
-        {/* دکمه تغییر حالت روشن / تاریک سیستم آبی متریال */}
-        <md-fab
-          variant="primary"
-          size="small"
-          lowered
-          aria-label={isDark ? BRAND_SHELL_COPY.themeToLight : BRAND_SHELL_COPY.themeToDark}
+        {/* دکمه گرد تغییر تم، یکسان با نسخه موبایل */}
+        <ThemeToggleButton
+          isDark={isDark}
+          ariaLabel={isDark ? BRAND_SHELL_COPY.themeToLight : BRAND_SHELL_COPY.themeToDark}
           title={isDark ? BRAND_SHELL_COPY.themeTitleLight : BRAND_SHELL_COPY.themeTitleDark}
-          onClick={onToggleTheme}
-        >
-          <md-icon slot="icon" className="filled">
-            {isDark ? 'light_mode' : 'dark_mode'}
-          </md-icon>
-        </md-fab>
+          onToggle={onToggleTheme}
+        />
       </aside>
 
       {/* نوار بالای موبایل */}
@@ -174,14 +169,12 @@ export function NavigationRail({
             <md-icon>{isSearchOpen ? 'close' : 'search'}</md-icon>
           </md-filled-tonal-icon-button>
 
-          <md-filled-tonal-icon-button
-            aria-label={isDark ? BRAND_SHELL_COPY.themeToLight : BRAND_SHELL_COPY.themeToDark}
-            onClick={onToggleTheme}
-          >
-            <md-icon className="filled">
-              {isDark ? 'light_mode' : 'dark_mode'}
-            </md-icon>
-          </md-filled-tonal-icon-button>
+          <ThemeToggleButton
+            isDark={isDark}
+            ariaLabel={isDark ? BRAND_SHELL_COPY.themeToLight : BRAND_SHELL_COPY.themeToDark}
+            title={isDark ? BRAND_SHELL_COPY.themeTitleLight : BRAND_SHELL_COPY.themeTitleDark}
+            onToggle={onToggleTheme}
+          />
         </div>
       </header>
 

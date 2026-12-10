@@ -10,23 +10,25 @@ interface GalleryPostCardProps {
 export function GalleryPostCard({ post, variant, onSelect }: GalleryPostCardProps) {
   const [imageError, setImageError] = useState(false);
   const isFeatured = variant === 'featured';
+  const categoryIcon =
+    post.category === 'android' ? 'android' : post.category === 'web' ? 'language' : 'water_drop';
 
   return (
     <button
       type="button"
       onClick={() => onSelect(post)}
-      className={`group relative flex w-full cursor-pointer flex-col overflow-hidden text-right transition-[background-color,border-radius,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)] ${
+      className={`group relative flex w-full cursor-pointer flex-col overflow-hidden text-right text-[var(--md-sys-color-on-surface)] transition-[background-color,border-radius,transform,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)] ${
         isFeatured
-          ? 'rounded-[28px] p-3 bg-[var(--md-sys-color-surface-container-lowest)] dark:bg-[var(--md-sys-color-surface-container-low)] border border-[var(--md-sys-color-outline-variant)]/40 hover:bg-[var(--md-sys-color-surface-container-low)] dark:hover:bg-[var(--md-sys-color-surface-container)] hover:rounded-[32px]'
-          : 'rounded-[24px] p-2.5 bg-[var(--md-sys-color-surface-container-lowest)] dark:bg-[var(--md-sys-color-surface-container-low)] border border-[var(--md-sys-color-outline-variant)]/40 hover:bg-[var(--md-sys-color-surface-container-low)] dark:hover:bg-[var(--md-sys-color-surface-container)] hover:rounded-[28px]'
+          ? 'rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] hover:shadow-md'
+          : 'rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] hover:shadow-md'
       }`}
     >
       <md-ripple />
 
-      {/* کادر تصویر با گوشه گرد متناسب و کادر جایگزین ایمن */}
+      {/* رسانه تمام‌عرض با رنگ جایگزین از پالت پویا */}
       <div
-        className={`relative w-full overflow-hidden bg-[var(--md-sys-color-primary-container)] ${
-          isFeatured ? 'aspect-[16/9] rounded-[18px]' : 'aspect-[16/10] rounded-[16px]'
+        className={`relative w-full overflow-hidden bg-[var(--md-sys-color-secondary-container)] ${
+          isFeatured ? 'aspect-[16/9]' : 'aspect-[16/10]'
         }`}
       >
         {!imageError ? (
@@ -38,37 +40,27 @@ export function GalleryPostCard({ post, variant, onSelect }: GalleryPostCardProp
             className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[var(--md-sys-color-primary-container)] to-[var(--md-sys-color-secondary-container)] px-4 text-center text-[var(--md-sys-color-on-primary-container)]">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-[var(--md-sys-color-on-secondary-container)]">
             <md-icon className="text-3xl opacity-80">image</md-icon>
             <span className="text-xs font-semibold line-clamp-1">{post.title}</span>
           </div>
         )}
       </div>
 
-      {/* بدنه متنی کارت با متادیتای ساده و بدون کپسول */}
       <div
-        className={`flex flex-1 flex-col justify-between ${
-          isFeatured ? 'gap-2 px-3 pt-4 pb-2.5' : 'gap-1.5 px-2.5 pt-3.5 pb-2'
+        className={`flex flex-1 flex-col justify-between gap-3 ${
+          isFeatured ? 'px-5 py-5 sm:px-6 sm:py-6' : 'px-4 py-4'
         }`}
       >
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--md-sys-color-on-surface-variant)]">
-            <span className="font-semibold text-[var(--md-sys-color-primary)]">
-              {post.categoryLabel}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>{post.readTime}</span>
-            {isFeatured && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">{post.dateLabel}</span>
-              </>
-            )}
-          </div>
+        <div className="space-y-2.5">
+          <span className="inline-flex min-h-8 items-center gap-2 rounded-full bg-[var(--md-sys-color-secondary-container)] px-3 text-xs font-semibold text-[var(--md-sys-color-on-secondary-container)]">
+            <md-icon className="text-base">{categoryIcon}</md-icon>
+            {post.categoryLabel}
+          </span>
 
           <h3
             className={`m-0 font-bold leading-[1.45] text-[var(--md-sys-color-on-surface)] ${
-              isFeatured ? 'text-lg sm:text-[19px]' : 'text-[15.5px] line-clamp-2'
+              isFeatured ? 'text-lg sm:text-xl' : 'text-base line-clamp-2'
             }`}
           >
             {post.title}
@@ -76,15 +68,22 @@ export function GalleryPostCard({ post, variant, onSelect }: GalleryPostCardProp
 
           <p
             className={`m-0 leading-[1.7] text-[var(--md-sys-color-on-surface-variant)] ${
-              isFeatured ? 'text-[13.5px] line-clamp-2' : 'text-[12.5px] line-clamp-2'
+              isFeatured ? 'text-sm line-clamp-2' : 'text-[13px] line-clamp-2'
             }`}
           >
             {post.summary}
           </p>
         </div>
 
-        <div className="pt-2 text-[11.5px] font-medium text-[var(--md-sys-color-on-surface-variant)]/85">
-          {post.author}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--md-sys-color-outline-variant)]/50 pt-3 text-xs font-medium text-[var(--md-sys-color-on-surface-variant)]">
+          <span className="inline-flex items-center gap-1.5">
+            <md-icon className="text-base">schedule</md-icon>
+            {post.readTime}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <md-icon className="text-base">calendar_today</md-icon>
+            <span className="tabular-nums">{post.dateLabel}</span>
+          </span>
         </div>
       </div>
     </button>

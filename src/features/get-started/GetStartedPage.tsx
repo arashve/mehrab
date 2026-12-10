@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { M3_EASING, M3_EXPRESSIVE_SPRINGS } from '../../shared/motion/M3Motion';
-import { CONTENT_SHELL_WIDE, PAGE_SHELL } from '../../shared/styles/tailwind';
+import { PAGE_SHELL } from '../../shared/styles/tailwind';
 import { GetStartedHero } from './components/GetStartedHero';
 import { RoleGuideBlock } from './components/RoleGuideBlock';
 import { StickyVisualPane } from './components/StickyVisualPane';
@@ -68,13 +68,13 @@ export function GetStartedPage({
     <main className={`${PAGE_SHELL} pb-24 md:pb-14`}>
       <GetStartedHero onJumpToSection={jumpToSection} />
 
-      <div className={CONTENT_SHELL_WIDE}>
+      <div className="w-full px-3 sm:px-4 pb-3 md:pb-4">
         <section
           aria-label={guideAriaLabel}
           className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
         >
           {/* ستون راست (RTL): محتوای تحریریه ۵ ایستگاه اصلی همراه با جداکننده‌های موج‌دار */}
-          <div className="lg:col-span-6 space-y-4">
+          <div className="lg:col-span-6 lg:max-w-[760px] lg:justify-self-end space-y-4">
             {/* ۰۱: معماری یکپارچه و فناوری‌های نوین */}
             <motion.article
               id="overview-tech"
@@ -314,13 +314,11 @@ export function GetStartedPage({
           </div>
 
           {/* ستون چپ (RTL): پنل تصویری چسبان همگام با اسکرول */}
-          <aside className="lg:col-span-6 lg:sticky lg:top-5 h-[460px] sm:h-[500px] lg:h-[calc(100dvh-40px)]">
-            <StickyVisualPane
-              activeSection={activeSection}
-              onJumpToSection={jumpToSection}
-              onOpenAppPreview={onOpenAppPreview}
-              onOpenWebPreview={onOpenWebPreview}
-            />
+          <aside
+            aria-label="موشن‌گرافی همگام با بخش فعال"
+            className="lg:col-span-6 lg:sticky lg:top-3 h-[460px] sm:h-[500px] lg:h-[calc(100dvh-24px)]"
+          >
+            <StickyVisualPane activeSection={activeSection} />
           </aside>
         </section>
       </div>

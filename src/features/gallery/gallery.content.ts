@@ -37,13 +37,17 @@ export interface GalleryPost {
 export const GALLERY_PAGE_COPY = {
   sectionAriaLabel: 'گالری پست‌ها و گزارش‌های سامانه مهرآب',
   sidebarAriaLabel: 'دسته‌بندی پست‌های گالری',
+  heading: 'گالری مهرآب',
+  description: 'روایت قابلیت‌ها، تجربه‌های میدانی و به‌روزرسانی‌های سامانه',
   featuredAriaLabel: 'پست‌های ویژه گالری',
   timelineAriaLabel: 'فهرست زمانی پست‌های گالری',
   emptyHeading: 'پستی در این دسته‌بندی ثبت نشده است',
   emptyDescription: 'برای مشاهده همه پست‌های منتشرشده، فیلتر تمامی پست‌ها را انتخاب کنید.',
   emptyResetLabel: 'نمایش تمامی پست‌ها',
-  cardClickNotice: (title: string) =>
-    `«${title}» انتخاب شد — نمای اختصاصی مطالعه پست در مرحله بعد اضافه می‌شود.`,
+  backToGalleryLabel: 'بازگشت به گالری',
+  previousLabel: 'مطلب قبلی',
+  nextLabel: 'مطلب بعدی',
+  itemCount: (current: number, total: number) => `مطلب ${current} از ${total}`,
 } as const;
 
 export const GALLERY_CATEGORIES: GalleryCategoryItem[] = [
