@@ -108,7 +108,7 @@ export function SearchDialog({
       key: `guide-${card.id}`,
       action: 'get-started',
       title: card.title,
-      subtitle: `شروع کار — ${card.subtitle}`,
+      subtitle: `درباره ما — ${card.subtitle}`,
       icon: card.icon,
     }));
 

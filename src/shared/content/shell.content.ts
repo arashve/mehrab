@@ -25,7 +25,7 @@ export const SHARED_ASSETS = {
  */
 export const RAIL_ITEMS: RailItem[] = [
   { id: 'home', label: 'خانه', icon: 'home' },
-  { id: 'get-started', label: 'شروع کار', icon: 'apps' },
+  { id: 'get-started', label: 'درباره ما', icon: 'info' },
   { id: 'gallery', label: 'گالری', icon: 'photo_library' },
 ];
 

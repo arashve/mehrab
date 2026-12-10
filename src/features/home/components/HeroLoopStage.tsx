@@ -46,7 +46,7 @@ export function HeroLoopStage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: M3_EASING.emphasizedDecelerate }}
       aria-label={HOME_HERO_CONTENT.stageAriaLabel}
-      className="relative h-[380px] min-h-0 overflow-hidden rounded-[28px] bg-[#3F50B3] lg:h-[516px] lg:rounded-[32px]"
+      className="relative h-[380px] min-h-0 overflow-hidden rounded-[28px] bg-[#3C56B8] lg:h-[516px] lg:rounded-[32px]"
     >
       <video
         ref={videoRef}

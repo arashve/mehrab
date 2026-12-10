@@ -1,13 +1,69 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Thin-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Light-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Medium-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Medium-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Bold-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/shabnam/Shabnam-Bold-FD.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
 /* ==========================================================================
    ۱. توکن‌های کامل سیستم رنگی آبی متریال دیزاین ۳ (Seed #365E97)
    ========================================================================== */
 :root {
   --md-icon-font: 'Material Symbols Rounded';
-  --md-ref-typeface-brand: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-  --md-ref-typeface-plain: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-brand: 'Shabnam', system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-plain: 'Shabnam', system-ui, -apple-system, sans-serif;
 
   /* مقیاس گوشه‌های استاندارد متریال ۳ */
   --md-sys-shape-corner-none: 0px;
@@ -244,18 +300,29 @@ md-text-button[has-icon]:not([trailing-icon]) {
 }
 
 .hero-primary-btn {
-  padding-block: 14px;
-  padding-inline: 28px;
-  min-height: 52px;
-  --md-filled-button-container-height: 52px;
-  --md-filled-button-container-shape: 9999px;
-  --md-filled-button-container-color: var(--md-sys-color-primary);
-  --md-filled-button-label-text-color: var(--md-sys-color-on-primary);
-  --md-filled-button-label-text-font: var(--md-ref-typeface-plain);
-  --md-filled-button-label-text-size: 15px;
-  --md-filled-button-label-text-weight: 600;
-  --md-filled-button-leading-space: 28px;
-  --md-filled-button-trailing-space: 28px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-width: 168px;
+  height: 80px;
+  min-height: 80px;
+  border: 0;
+  border-radius: 9999px;
+  padding: 0 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 80px;
+  white-space: nowrap;
+  text-align: center;
+  direction: rtl;
+  cursor: pointer;
 }
 
 .hero-primary-btn[has-icon]:not([trailing-icon]) {

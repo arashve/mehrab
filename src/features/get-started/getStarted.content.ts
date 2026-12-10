@@ -4,7 +4,7 @@ import {
 } from '../../shared/content/shell.content';
 
 /**
- * فایل محتوای صفحه «شروع کار» سامانه مهرآب
+ * فایل محتوای بخش «درباره ما» سامانه مهرآب
  * سازمان‌دهی‌شده بر محور چهار ماژول اصلی: وب، اندروید، GIS و امنیت
  * همراه با معرفی معماری یکپارچه و پنل ویدیویی همگام با اسکرول.
  */
@@ -24,7 +24,6 @@ export interface QuickJumpCardContent {
   subtitle: string;
   icon: string;
   highlighted?: boolean;
-  fullWidth?: boolean;
 }
 
 export interface RoleGuideContent {
@@ -51,8 +50,9 @@ export const GET_STARTED_SECTION_IDS: GetStartedSectionId[] = [
 ];
 
 export const GET_STARTED_HERO_CONTENT = {
-  ariaLabel: 'شروع کار با سامانه مهرآب',
-  title: 'شروع کار',
+  ariaLabel: 'درباره سامانه مهرآب',
+  title: 'درباره ما',
+  bannerImage: '/assets/get-started/about-banner.jpeg',
   subtitle:
     'با اکوسیستم یکپارچه مهرآب آشنا شوید؛ مسیری ساختاریافته در میان ماژول‌های پورتال وب، اپلیکیشن اندروید، سامانه مکانی GIS و زیرساخت امنیت چندلایه.',
   jumpCards: [
@@ -86,7 +86,6 @@ export const GET_STARTED_HERO_CONTENT = {
       title: 'امنیت چندلایه و پایش برخط سامانه',
       subtitle: 'کنترل دسترسی مبتنی بر نقش، ثبت ممیزی کامل و مانیتورینگ لحظه‌ای سرویس‌ها',
       icon: 'shield_lock',
-      fullWidth: true,
     },
   ] as QuickJumpCardContent[],
 };

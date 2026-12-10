@@ -1,0 +1,95 @@
+.hero-loop-stage {
+  container-type: size;
+}
+
+.hero-loop-video-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 116.79cqh);
+  aspect-ratio: 160 / 137;
+  transform: translate(-50%, -50%);
+}
+
+.hero-logo-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48%;
+  aspect-ratio: 1;
+  opacity: 0;
+  pointer-events: none;
+  animation: hero-logo-follow 3.333s linear infinite;
+}
+
+.hero-logo-symbol {
+  width: 100%;
+  height: 100%;
+  background-color: #3F50B3;
+  -webkit-mask-image: url('/assets/aistudio/mehrab-logo-mark.png');
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image: url('/assets/aistudio/mehrab-logo-mark.png');
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  clip-path: circle(33% at 50% 50%);
+}
+
+@keyframes hero-logo-follow {
+  0%, 16% {
+    left: 6%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-5deg) scale(0.2);
+  }
+
+  24% {
+    left: 30%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-4deg) scale(0.65);
+  }
+
+  27% {
+    left: 38%;
+    opacity: 0.45;
+    transform: translate(-50%, -50%) rotate(-3deg) scale(0.9);
+  }
+
+  30% {
+    left: 44%;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+  }
+
+  45% {
+    left: 51%;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.02, 0.98);
+  }
+
+  60% {
+    left: 58%;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(2deg) scale(1, 1.02);
+  }
+
+  70% {
+    left: 68%;
+    opacity: 0.9;
+    transform: translate(-50%, -50%) rotate(3deg) scale(0.96);
+  }
+
+  75% {
+    left: 77%;
+    opacity: 0.55;
+    transform: translate(-50%, -50%) rotate(4deg) scale(0.82);
+  }
+
+  80%, 100% {
+    left: 78%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(4deg) scale(0.55);
+  }
+}

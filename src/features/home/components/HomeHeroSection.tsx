@@ -22,19 +22,21 @@ export function HomeHeroSection({ onAction }: HomeHeroSectionProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: M3_EASING.emphasizedDecelerate }}
         >
-          <h1 className="m-0 text-[clamp(2.5rem,4.7vw,4.35rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-[var(--md-sys-color-on-surface)]">
+          <h1 className="m-0 text-[clamp(4.5rem,6.7vw,5.35rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-[var(--md-sys-color-on-surface)]">
             {HOME_HERO_CONTENT.title}
           </h1>
-          <p className="mb-0 mt-[18px] max-w-[46ch] text-[clamp(15px,1.2vw,18px)] font-medium leading-[1.7] text-[var(--md-sys-color-on-surface-variant)]">
+          <p className="mb-0 mt-[18px] max-w-[60ch] text-[clamp(17px,1.2vw,18px)] font-medium leading-[2] text-[var(--md-sys-color-on-surface-variant)]">
             {HOME_HERO_CONTENT.subtitle}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
-            <md-filled-button
+            <button
+              type="button"
               className="hero-primary-btn"
               onClick={() => onAction('get-started')}
             >
+              <md-ripple />
               {HOME_HERO_CONTENT.primaryCta}
-            </md-filled-button>
+            </button>
           </div>
         </motion.div>
 
