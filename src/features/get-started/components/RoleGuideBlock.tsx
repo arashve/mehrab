@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { M3_EXPRESSIVE_SPRINGS } from '../../../shared/motion/M3Motion';
+import {
+  M3_EXPRESSIVE_SPRINGS,
+  M3ScrollCard,
+  M3ScrollSequence,
+} from '../../../shared/motion/M3Motion';
 import {
   GET_STARTED_SECTIONS_CONTENT,
   type GetStartedRoleId,
@@ -67,26 +71,27 @@ export function RoleGuideBlock({ onOpenAppPreview }: RoleGuideBlockProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
           transition={M3_EXPRESSIVE_SPRINGS.spatial}
-          className="mt-5 space-y-2.5"
+          className="mt-5"
         >
-          {currentRole.steps.map((step) => (
-            <div
-              key={step.num}
-              className="group rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] p-5 flex items-start gap-3.5"
-            >
-              <span className="tabular-nums grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-[var(--md-sys-color-primary-container)] text-xs font-extrabold text-[var(--md-sys-color-on-primary-container)] transition-[border-radius,transform,background-color] duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:rounded-full">
-                {step.num}
-              </span>
-              <div>
-                <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
-                  {step.title}
+          <M3ScrollSequence className="flex flex-col gap-2.5">
+            {currentRole.steps.map((step) => (
+              <M3ScrollCard key={step.num}>
+                <div className="group rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] p-5 flex items-start gap-3.5">
+                  <span className="tabular-nums grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-[var(--md-sys-color-primary-container)] text-xs font-extrabold text-[var(--md-sys-color-on-primary-container)] transition-[border-radius,transform,background-color] duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:rounded-full">
+                    {step.num}
+                  </span>
+                  <div>
+                    <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
+                      {step.title}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
+                      {step.detail}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
-                  {step.detail}
-                </p>
-              </div>
-            </div>
-          ))}
+              </M3ScrollCard>
+            ))}
+          </M3ScrollSequence>
         </motion.div>
       </AnimatePresence>
 

@@ -27,20 +27,13 @@ export interface GalleryPost {
   summary: string;
   image: string;
   imageAlt: string;
-  dateKey: string;
-  dateLabel: string;
   readTime: string;
   author: string;
-  featured?: boolean;
 }
 
 export const GALLERY_PAGE_COPY = {
   sectionAriaLabel: 'گالری پست‌ها و گزارش‌های سامانه مهرآب',
   sidebarAriaLabel: 'دسته‌بندی پست‌های گالری',
-  heading: 'گالری مهرآب',
-  description: 'روایت قابلیت‌ها، تجربه‌های میدانی و به‌روزرسانی‌های سامانه',
-  featuredAriaLabel: 'پست‌های ویژه گالری',
-  timelineAriaLabel: 'فهرست زمانی پست‌های گالری',
   emptyHeading: 'پستی در این دسته‌بندی ثبت نشده است',
   emptyDescription: 'برای مشاهده همه پست‌های منتشرشده، فیلتر تمامی پست‌ها را انتخاب کنید.',
   emptyResetLabel: 'نمایش تمامی پست‌ها',
@@ -58,7 +51,7 @@ export const GALLERY_CATEGORIES: GalleryCategoryItem[] = [
 ];
 
 export const GALLERY_POSTS: GalleryPost[] = [
-  // دو کارت بزرگ ویژه بالای گالری
+  // پست‌های گالری به ترتیب نمایش
   {
     id: 'feat-web-portal-v4',
     category: 'web',
@@ -68,11 +61,8 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'بازطراحی کامل میز خدمت وب با زبان بصری متریال ۳، گزارش‌سازی پویا و همگام‌سازی لحظه‌ای با پرونده‌های استانی.',
     image: featuredWebPortalImg,
     imageAlt: 'نمای گرافیکی نسل جدید کارتابل تحت وب سامانه مهرآب',
-    dateKey: '1405-01-23',
-    dateLabel: 'دوشنبه ۲۳ / ۰۱ / ۱۴۰۵',
     readTime: '۵ دقیقه مطالعه',
     author: 'تیم محصول وب مهرآب',
-    featured: true,
   },
   {
     id: 'feat-android-field',
@@ -83,14 +73,10 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'ثبت موقعیت مکانی مشترکین، مدیریت مسیرهای روزانه ماموران و صدور قبض و رسید آنی در بستر آفلاین و آنلاین.',
     image: featuredAndroidAppImg,
     imageAlt: 'نمای اپلیکیشن اندرویدی وصول مطالبات مهرآب روی موبایل',
-    dateKey: '1405-01-23',
-    dateLabel: 'دوشنبه ۲۳ / ۰۱ / ۱۴۰۵',
     readTime: '۴ دقیقه مطالعه',
     author: 'تیم مهندسی موبایل مهرآب',
-    featured: true,
   },
 
-  // گروه تاریخ ۱: دوشنبه ۲۳ / ۰۱ / ۱۴۰۵
   {
     id: 'post-android-offline-sync',
     category: 'android',
@@ -100,8 +86,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'ذخیره‌سازی رمزنگاری‌شده رکوردهای میدانی روی دستگاه و ارسال خودکار و بدون تداخل به سرور مرکزی پس از اتصال.',
     image: androidOfflineSyncImg,
     imageAlt: 'همگام‌سازی آفلاین داده‌های اپلیکیشن اندرویدی مهرآب',
-    dateKey: '1405-01-23',
-    dateLabel: 'دوشنبه ۲۳ / ۰۱ / ۱۴۰۵',
     readTime: '۳ دقیقه مطالعه',
     author: 'واحد توسعه اندروید',
   },
@@ -114,8 +98,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'امکان طراحی قالب‌های گزارش سفارشی، فیلترهای چندلایه و خروجی استاندارد اکسل برای مدیران ستادی و مناطق.',
     image: webReportBuilderImg,
     imageAlt: 'سازنده گزارش‌های پویا و تحلیل آماری تحت وب مهرآب',
-    dateKey: '1405-01-23',
-    dateLabel: 'دوشنبه ۲۳ / ۰۱ / ۱۴۰۵',
     readTime: '۴ دقیقه مطالعه',
     author: 'گروه هوش تجاری مهرآب',
   },
@@ -128,13 +110,10 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'مشاهده هم‌زمان خطوط انشعاب، پروفیل مصرف مشترک و کارتابل حوادث بر بستر نقشه یکپارچه شرکت‌های آب و فاضلاب.',
     image: abfaGisNetworkImg,
     imageAlt: 'اتصال لایه‌های GIS به شبکه آبفا در سامانه مهرآب',
-    dateKey: '1405-01-23',
-    dateLabel: 'دوشنبه ۲۳ / ۰۱ / ۱۴۰۵',
     readTime: '۶ دقیقه مطالعه',
     author: 'واحد استقرار آبفای استان‌ها',
   },
 
-  // گروه تاریخ ۲: چهارشنبه ۱۸ / ۰۱ / ۱۴۰۵
   {
     id: 'post-abfa-smart-telemetry',
     category: 'abfa',
@@ -144,8 +123,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'دریافت خودکار داده‌های قرائت از راه دور و تطبیق لحظه‌ای با الگوی مصرف برای شناسایی نشتی و انشعابات غیرمجاز.',
     image: abfaSmartMeteringImg,
     imageAlt: 'پایش هوشمند کنتورها و تله‌متری شبکه آب و فاضلاب',
-    dateKey: '1405-01-18',
-    dateLabel: 'چهارشنبه ۱۸ / ۰۱ / ۱۴۰۵',
     readTime: '۵ دقیقه مطالعه',
     author: 'تیم زیرساخت و تله‌متری',
   },
@@ -158,8 +135,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'ثبت کامل ردپای تغییرات حساس، تفکیک سطوح دسترسی نواحی و اعمال سیاست‌های امنیتی مطابق الزامات افتا.',
     image: securityImg,
     imageAlt: 'سپر امنیتی و ممیزی رخدادها در پورتال تحت وب مهرآب',
-    dateKey: '1405-01-18',
-    dateLabel: 'چهارشنبه ۱۸ / ۰۱ / ۱۴۰۵',
     readTime: '۴ دقیقه مطالعه',
     author: 'کمیته امنیت نرم‌افزار',
   },
@@ -172,13 +147,10 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'تنظیم کنتراست توکن‌های رنگی متریال ۳ و ساده‌سازی گام‌های ثبت اخطار و قطع و وصل انشعاب برای ماموران.',
     image: '/assets/aistudio/Component_1_3__47d03198.png',
     imageAlt: 'رابط کاربری بهینه‌شده اپلیکیشن اندرویدی مهرآب',
-    dateKey: '1405-01-18',
-    dateLabel: 'چهارشنبه ۱۸ / ۰۱ / ۱۴۰۵',
     readTime: '۳ دقیقه مطالعه',
     author: 'استودیو طراحی مهرآب',
   },
 
-  // گروه تاریخ ۳: یکشنبه ۰۸ / ۰۱ / ۱۴۰۵
   {
     id: 'post-abfa-8-provinces',
     category: 'abfa',
@@ -188,8 +160,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'کاهش میانگین زمان رسیدگی به درخواست‌های مشترکین و افزایش نرخ وصول بهنگام مطالبات در مقیاس استانی.',
     image: '/assets/aistudio/mehrab-pattern.jpeg',
     imageAlt: 'گزارش استقرار استانی سامانه مهرآب در ۸ استان',
-    dateKey: '1405-01-08',
-    dateLabel: 'یکشنبه ۰۸ / ۰۱ / ۱۴۰۵',
     readTime: '۷ دقیقه مطالعه',
     author: 'مدیریت پروژه‌های ملی',
   },
@@ -202,8 +172,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'تحلیل خودکار سوابق پرداخت و رتبه‌بندی پرونده‌ها بر اساس اولویت پیگیری برای افزایش بهره‌وری کارتابل.',
     image: aiSupportImg,
     imageAlt: 'تصمیم‌یار هوش مصنوعی در سامانه تحت وب مهرآب',
-    dateKey: '1405-01-08',
-    dateLabel: 'یکشنبه ۰۸ / ۰۱ / ۱۴۰۵',
     readTime: '۵ دقیقه مطالعه',
     author: 'واحد علم داده مهرآب',
   },
@@ -216,13 +184,10 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'چینش بهینه ترتیب بازدید اشتراک‌ها روی نقشه موبایل برای کاهش زمان تردد و پوشش کامل محدوده‌های شهری.',
     image: gisMapImg,
     imageAlt: 'مسیریابی مکانی ماموران در اپلیکیشن اندروید مهرآب',
-    dateKey: '1405-01-08',
-    dateLabel: 'یکشنبه ۰۸ / ۰۱ / ۱۴۰۵',
     readTime: '۴ دقیقه مطالعه',
     author: 'تیم GIS و موبایل',
   },
 
-  // گروه تاریخ ۴: سه‌شنبه ۲۶ / ۱۲ / ۱۴۰۴
   {
     id: 'post-web-analytics-engine',
     category: 'web',
@@ -232,8 +197,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'مقایسه شاخص‌های عملکرد مناطق در بازه‌های زمانی متنوع با نمودارهای تعاملی و رتبه‌بندی دقیق واحدها.',
     image: analyticsImg,
     imageAlt: 'نمودارهای تحلیل آماری در سامانه تحت وب مهرآب',
-    dateKey: '1404-12-26',
-    dateLabel: 'سه‌شنبه ۲۶ / ۱۲ / ۱۴۰۴',
     readTime: '۴ دقیقه مطالعه',
     author: 'تیم محصول وب مهرآب',
   },
@@ -246,8 +209,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'ارتقای پایداری سرویس‌های ابری و کاهش زمان پاسخ‌گویی استعلام‌های بین‌سازمانی در ساعات اوج کاری.',
     image: upgradeImg,
     imageAlt: 'ارتقای معماری و هسته پردازشی سامانه مهرآب',
-    dateKey: '1404-12-26',
-    dateLabel: 'سه‌شنبه ۲۶ / ۱۲ / ۱۴۰۴',
     readTime: '۵ دقیقه مطالعه',
     author: 'واحد معماری نرم‌افزار',
   },
@@ -260,8 +221,6 @@ export const GALLERY_POSTS: GalleryPost[] = [
       'تولید آنی برگه پیگیری با رمزینه پاسخ سریع (QR) جهت پرداخت مستقیم از طریق درگاه‌های بانکی مشترکین.',
     image: '/assets/aistudio/mehrab-sculptures.png',
     imageAlt: 'امکانات چاپگر بلوتوثی در اپلیکیشن وصول مطالبات',
-    dateKey: '1404-12-26',
-    dateLabel: 'سه‌شنبه ۲۶ / ۱۲ / ۱۴۰۴',
     readTime: '۳ دقیقه مطالعه',
     author: 'تیم مهندسی موبایل مهرآب',
   },

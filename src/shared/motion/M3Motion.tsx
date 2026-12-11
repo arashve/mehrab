@@ -98,6 +98,79 @@ export const m3TileVariants: Variants = {
   },
 };
 
+const m3ScrollSequenceVariants: Variants = {
+  hidden: {
+    transition: {
+      staggerChildren: 0.065,
+      staggerDirection: -1,
+    },
+  },
+  visible: {
+    transition: {
+      delayChildren: 0.04,
+      staggerChildren: 0.11,
+    },
+  },
+};
+
+const m3ScrollCardVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+    scale: 0.975,
+    transition: {
+      ...M3_EXPRESSIVE_SPRINGS.snappy,
+      opacity: {
+        duration: 0.16,
+        ease: M3_EASING.emphasizedAccelerate,
+      },
+    },
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      ...M3_EXPRESSIVE_SPRINGS.spatial,
+      opacity: {
+        duration: M3_DURATION.medium4,
+        ease: M3_EASING.emphasizedDecelerate,
+      },
+    },
+  },
+};
+
+export function M3ScrollSequence({
+  children,
+  className = '',
+  ...props
+}: HTMLMotionProps<'div'>) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.08, margin: '0px 0px -48px 0px' }}
+      variants={m3ScrollSequenceVariants}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function M3ScrollCard({
+  children,
+  className = '',
+  ...props
+}: HTMLMotionProps<'div'>) {
+  return (
+    <motion.div variants={m3ScrollCardVariants} className={className} {...props}>
+      {children}
+    </motion.div>
+  );
+}
+
 interface M3RevealSectionProps extends HTMLMotionProps<'section'> {
   children: React.ReactNode;
   immediate?: boolean;

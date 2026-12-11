@@ -1,4 +1,8 @@
-import { M3RevealSection } from '../../../shared/motion/M3Motion';
+import {
+  M3RevealSection,
+  M3ScrollCard,
+  M3ScrollSequence,
+} from '../../../shared/motion/M3Motion';
 import {
   EDITORIAL_BODY,
   EDITORIAL_CARD,
@@ -47,59 +51,61 @@ export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
         <p className={SECTION_LEAD}>{HOME_CAPABILITIES_CONTENT.lead}</p>
       </div>
 
-      <div className="flex flex-col gap-2.5">
+      <M3ScrollSequence className="flex flex-col gap-2.5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           {visualCards.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => onAction(card.action)}
-              className={EDITORIAL_CARD}
-            >
-              <md-ripple />
-              <div className={`${EDITORIAL_MEDIA} h-[220px] bg-[var(--md-sys-color-surface-container-high)] sm:h-[250px]`}>
-                <img
-                  src={card.image}
-                  alt={card.imageAlt}
-                  referrerPolicy="no-referrer"
-                  className={EDITORIAL_IMAGE}
-                />
-              </div>
-              <div className={EDITORIAL_BODY}>
-                <span
-                  className={`${EDITORIAL_META} ${
-                    card.metaTone === 'primary'
-                      ? 'text-[var(--md-sys-color-primary)]'
-                      : 'text-[var(--md-sys-color-secondary)]'
-                  }`}
-                >
-                  {card.meta}
-                </span>
-                <h3 className={EDITORIAL_TITLE}>{card.title}</h3>
-                <p className={EDITORIAL_DESC}>{card.description}</p>
-              </div>
-            </button>
+            <M3ScrollCard key={card.id}>
+              <button
+                type="button"
+                onClick={() => onAction(card.action)}
+                className={EDITORIAL_CARD}
+              >
+                <md-ripple />
+                <div className={`${EDITORIAL_MEDIA} h-[220px] bg-[var(--md-sys-color-surface-container-high)] sm:h-[250px]`}>
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className={EDITORIAL_IMAGE}
+                  />
+                </div>
+                <div className={EDITORIAL_BODY}>
+                  <span
+                    className={`${EDITORIAL_META} ${
+                      card.metaTone === 'primary'
+                        ? 'text-[var(--md-sys-color-primary)]'
+                        : 'text-[var(--md-sys-color-secondary)]'
+                    }`}
+                  >
+                    {card.meta}
+                  </span>
+                  <h3 className={EDITORIAL_TITLE}>{card.title}</h3>
+                  <p className={EDITORIAL_DESC}>{card.description}</p>
+                </div>
+              </button>
+            </M3ScrollCard>
           ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
           {widgetCards.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => onAction(card.action)}
-              className={EDITORIAL_CARD}
-            >
-              <md-ripple />
-              {renderWidgetPreview(card)}
-              <div className={EDITORIAL_BODY}>
-                <h3 className={EDITORIAL_TITLE}>{card.title}</h3>
-                <p className={EDITORIAL_DESC}>{card.description}</p>
-              </div>
-            </button>
+            <M3ScrollCard key={card.id}>
+              <button
+                type="button"
+                onClick={() => onAction(card.action)}
+                className={EDITORIAL_CARD}
+              >
+                <md-ripple />
+                {renderWidgetPreview(card)}
+                <div className={EDITORIAL_BODY}>
+                  <h3 className={EDITORIAL_TITLE}>{card.title}</h3>
+                  <p className={EDITORIAL_DESC}>{card.description}</p>
+                </div>
+              </button>
+            </M3ScrollCard>
           ))}
         </div>
-      </div>
+      </M3ScrollSequence>
     </M3RevealSection>
   );
 }

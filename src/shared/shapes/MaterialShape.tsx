@@ -45,6 +45,37 @@ function shapePath(index: number, progress: number) {
 
 const initialPath = shapePath(0, 0);
 
+const materialShapePaths = {
+  Sunny: shapePath(0, 0),
+  Cookie4Sided: shapePath(0, 1),
+  Oval: shapePath(1, 1),
+  SoftBurst: shapePath(2, 1),
+  Cookie9Sided: shapePath(3, 1),
+  Pentagon: shapePath(4, 1),
+  Pill: shapePath(5, 1),
+} as const;
+
+export type MaterialShapeName = keyof typeof materialShapePaths;
+
+export function MaterialShapeGlyph({
+  shape,
+  className,
+}: {
+  shape: MaterialShapeName;
+  className?: string;
+}) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={materialShapePaths[shape]} fill="currentColor" />
+    </svg>
+  );
+}
+
 export function MaterialShape({ active }: { active: boolean }) {
   const reducedMotion = useReducedMotion();
   const path = useMotionValue(initialPath);

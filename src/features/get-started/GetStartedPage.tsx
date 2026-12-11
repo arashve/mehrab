@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { M3_EASING, M3_EXPRESSIVE_SPRINGS } from '../../shared/motion/M3Motion';
+import {
+  M3_EASING,
+  M3_EXPRESSIVE_SPRINGS,
+  M3ScrollCard,
+  M3ScrollSequence,
+} from '../../shared/motion/M3Motion';
 import { PAGE_SHELL } from '../../shared/styles/tailwind';
 import { GetStartedHero } from './components/GetStartedHero';
 import { RoleGuideBlock } from './components/RoleGuideBlock';
@@ -96,32 +101,33 @@ export function GetStartedPage({
                 ))}
               </div>
 
-              <div className="mt-7 space-y-2.5">
+              <M3ScrollSequence className="mt-7 flex flex-col gap-2.5">
                 {overviewTech.highlights.map((cap) => (
-                  <motion.button
-                    key={cap.id}
-                    type="button"
-                    whileHover={reducedMotion ? undefined : { x: -4 }}
-                    whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-                    transition={M3_EXPRESSIVE_SPRINGS.snappy}
-                    onClick={() => jumpToSection(cap.targetSection)}
-                    className="group relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
-                  >
-                    <md-ripple />
-                    <div>
-                      <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
-                        {cap.title} — {cap.category}
+                  <M3ScrollCard key={cap.id}>
+                    <motion.button
+                      type="button"
+                      whileHover={reducedMotion ? undefined : { x: -4 }}
+                      whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+                      transition={M3_EXPRESSIVE_SPRINGS.snappy}
+                      onClick={() => jumpToSection(cap.targetSection)}
+                      className="group relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                    >
+                      <md-ripple />
+                      <div>
+                        <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
+                          {cap.title} — {cap.category}
+                        </div>
+                        <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-0.5 leading-relaxed">
+                          {cap.shortDesc}
+                        </div>
                       </div>
-                      <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-0.5 leading-relaxed">
-                        {cap.shortDesc}
-                      </div>
-                    </div>
-                    <span className="w-10 h-10 rounded-xl group-hover:rounded-full bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-primary)] grid place-items-center shrink-0 transition-[border-radius] duration-300">
-                      <md-icon>{cap.icon}</md-icon>
-                    </span>
-                  </motion.button>
+                      <span className="w-10 h-10 rounded-xl group-hover:rounded-full bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-primary)] grid place-items-center shrink-0 transition-[border-radius] duration-300">
+                        <md-icon>{cap.icon}</md-icon>
+                      </span>
+                    </motion.button>
+                  </M3ScrollCard>
                 ))}
-              </div>
+              </M3ScrollSequence>
             </motion.article>
 
             <WavyDivider />
@@ -147,32 +153,33 @@ export function GetStartedPage({
                 ))}
               </div>
 
-              <div className="mt-6 space-y-2.5">
+              <M3ScrollSequence className="mt-6 flex flex-col gap-2.5">
                 {webReporting.highlights.map((item) => (
-                  <motion.button
-                    key={item.title}
-                    type="button"
-                    whileHover={reducedMotion ? undefined : { x: -4 }}
-                    whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-                    transition={M3_EXPRESSIVE_SPRINGS.snappy}
-                    onClick={onOpenWebPreview}
-                    className="group relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
-                  >
-                    <md-ripple />
-                    <div>
-                      <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
-                        {item.title}
+                  <M3ScrollCard key={item.title}>
+                    <motion.button
+                      type="button"
+                      whileHover={reducedMotion ? undefined : { x: -4 }}
+                      whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+                      transition={M3_EXPRESSIVE_SPRINGS.snappy}
+                      onClick={onOpenWebPreview}
+                      className="group relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                    >
+                      <md-ripple />
+                      <div>
+                        <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
+                          {item.desc}
+                        </div>
                       </div>
-                      <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
-                        {item.desc}
-                      </div>
-                    </div>
-                    <md-icon className="text-[var(--md-sys-color-primary)] shrink-0">
-                      open_in_new
-                    </md-icon>
-                  </motion.button>
+                      <md-icon className="text-[var(--md-sys-color-primary)] shrink-0">
+                        open_in_new
+                      </md-icon>
+                    </motion.button>
+                  </M3ScrollCard>
                 ))}
-              </div>
+              </M3ScrollSequence>
             </motion.article>
 
             <WavyDivider />
@@ -213,32 +220,33 @@ export function GetStartedPage({
                 {gisCustomization.lead}
               </p>
 
-              <div className="mt-6 space-y-2.5">
+              <M3ScrollSequence className="mt-6 flex flex-col gap-2.5">
                 {gisCustomization.portalHighlights.map((item) => (
-                  <motion.button
-                    key={item.title}
-                    type="button"
-                    whileHover={reducedMotion ? undefined : { x: -4 }}
-                    whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-                    transition={M3_EXPRESSIVE_SPRINGS.snappy}
-                    onClick={onOpenWebPreview}
-                    className="relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
-                  >
-                    <md-ripple />
-                    <div>
-                      <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
-                        {item.title}
+                  <M3ScrollCard key={item.title}>
+                    <motion.button
+                      type="button"
+                      whileHover={reducedMotion ? undefined : { x: -4 }}
+                      whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+                      transition={M3_EXPRESSIVE_SPRINGS.snappy}
+                      onClick={onOpenWebPreview}
+                      className="relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                    >
+                      <md-ripple />
+                      <div>
+                        <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
+                          {item.desc}
+                        </div>
                       </div>
-                      <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
-                        {item.desc}
-                      </div>
-                    </div>
-                    <md-icon className="text-[var(--md-sys-color-primary)] shrink-0">
-                      map
-                    </md-icon>
-                  </motion.button>
+                      <md-icon className="text-[var(--md-sys-color-primary)] shrink-0">
+                        map
+                      </md-icon>
+                    </motion.button>
+                  </M3ScrollCard>
                 ))}
-              </div>
+              </M3ScrollSequence>
             </motion.article>
 
             <WavyDivider />
@@ -262,54 +270,57 @@ export function GetStartedPage({
                 {securityMonitoring.lead}
               </p>
 
-              <div className="mt-6 space-y-2.5">
+              <M3ScrollSequence className="mt-6 flex flex-col gap-2.5">
                 {securityMonitoring.highlights.map((item) => (
+                  <M3ScrollCard key={item.title}>
+                    <motion.button
+                      type="button"
+                      whileHover={reducedMotion ? undefined : { x: -4 }}
+                      whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+                      transition={M3_EXPRESSIVE_SPRINGS.snappy}
+                      onClick={onOpenAppPreview}
+                      className="relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                    >
+                      <md-ripple />
+                      <div>
+                        <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
+                          {item.desc}
+                        </div>
+                      </div>
+                      <md-icon className="text-[var(--md-sys-color-secondary)] shrink-0">
+                        shield_lock
+                      </md-icon>
+                    </motion.button>
+                  </M3ScrollCard>
+                ))}
+
+                <M3ScrollCard>
                   <motion.button
-                    key={item.title}
                     type="button"
-                    whileHover={reducedMotion ? undefined : { x: -4 }}
-                    whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-                    transition={M3_EXPRESSIVE_SPRINGS.snappy}
-                    onClick={onOpenAppPreview}
-                    className="relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                    whileHover={reducedMotion ? undefined : { y: -3 }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.985 }}
+                    transition={M3_EXPRESSIVE_SPRINGS.spatial}
+                    onClick={onContactClick}
+                    className="group relative overflow-hidden w-full rounded-[24px] hover:rounded-[30px] bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] p-5 flex items-center justify-between gap-4 text-right cursor-pointer transition-[border-radius] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
                   >
                     <md-ripple />
                     <div>
-                      <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
-                        {item.title}
+                      <div className="text-sm font-bold">
+                        {securityMonitoring.contactBanner.title}
                       </div>
-                      <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 leading-relaxed">
-                        {item.desc}
+                      <div className="text-xs opacity-85 mt-1">
+                        {securityMonitoring.contactBanner.subtitle}
                       </div>
                     </div>
-                    <md-icon className="text-[var(--md-sys-color-secondary)] shrink-0">
-                      shield_lock
+                    <md-icon className="shrink-0 transition-transform duration-300 group-hover:-translate-x-1">
+                      arrow_back
                     </md-icon>
                   </motion.button>
-                ))}
-
-                <motion.button
-                  type="button"
-                  whileHover={reducedMotion ? undefined : { y: -3 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.985 }}
-                  transition={M3_EXPRESSIVE_SPRINGS.spatial}
-                  onClick={onContactClick}
-                  className="group relative overflow-hidden w-full rounded-[24px] hover:rounded-[30px] bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] p-5 flex items-center justify-between gap-4 text-right cursor-pointer transition-[border-radius] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
-                >
-                  <md-ripple />
-                  <div>
-                    <div className="text-sm font-bold">
-                      {securityMonitoring.contactBanner.title}
-                    </div>
-                    <div className="text-xs opacity-85 mt-1">
-                      {securityMonitoring.contactBanner.subtitle}
-                    </div>
-                  </div>
-                  <md-icon className="shrink-0 transition-transform duration-300 group-hover:-translate-x-1">
-                    arrow_back
-                  </md-icon>
-                </motion.button>
-              </div>
+                </M3ScrollCard>
+              </M3ScrollSequence>
             </motion.article>
           </div>
 

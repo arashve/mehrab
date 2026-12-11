@@ -44,7 +44,12 @@ export function HomePage({
         </div>
       </main>
 
-      <SiteFooter onContactClick={onContactClick} />
+      <SiteFooter
+        onContactClick={onContactClick}
+        onOpenAppPreview={onOpenAppPreview}
+        onOpenWebPreview={onOpenWebPreview}
+        onNavigateTab={onNavigateTab}
+      />
     </>
   );
 }

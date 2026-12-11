@@ -75,10 +75,6 @@ export function GalleryPostDetail({
               <md-icon className="text-base">schedule</md-icon>
               {post.readTime}
             </span>
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <md-icon className="text-base">calendar_today</md-icon>
-              {post.dateLabel}
-            </span>
           </div>
 
           <h1 className="m-0 max-w-4xl text-2xl font-bold leading-[1.5] text-[var(--md-sys-color-on-surface)] sm:text-3xl lg:text-4xl">

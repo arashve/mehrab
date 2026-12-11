@@ -233,10 +233,6 @@
     display: none;
   }
 
-  html.footer-dragging {
-    scroll-behavior: auto;
-  }
-
   body {
     background-color: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
