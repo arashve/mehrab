@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { SHARED_ASSETS, WEB_PORTAL_PREVIEW_CONTENT } from '../content/shell.content';
+import { SHARED_ASSETS } from '../content/shell.content';
+import { useSiteContent } from '../content/SiteContentProvider';
 import { SmartImage } from '../ui/SmartMedia';
 import { useMdDialogSync, type MdDialogElement } from './useMdDialogSync';
 
@@ -12,6 +13,8 @@ export function WebPortalPreviewDialog({
   onClose: () => void;
   onContactClick: () => void;
 }) {
+  const { shell } = useSiteContent();
+  const copy = shell.webPreview;
   const dialogRef = useRef<MdDialogElement | null>(null);
   useMdDialogSync(dialogRef, open, onClose);
 
@@ -27,14 +30,14 @@ export function WebPortalPreviewDialog({
           </span>
           <div className="min-w-0">
             <div className="text-base sm:text-lg font-bold text-[var(--md-sys-color-on-surface)] truncate">
-              {WEB_PORTAL_PREVIEW_CONTENT.title}
+              {copy.title}
             </div>
             <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] truncate">
-              {WEB_PORTAL_PREVIEW_CONTENT.subtitle}
+              {copy.subtitle}
             </div>
           </div>
         </div>
-        <md-icon-button aria-label={WEB_PORTAL_PREVIEW_CONTENT.closeLabel} onClick={onClose} className="shrink-0">
+        <md-icon-button aria-label={copy.closeLabel} onClick={onClose} className="shrink-0">
           <md-icon>close</md-icon>
         </md-icon-button>
       </div>
@@ -42,7 +45,7 @@ export function WebPortalPreviewDialog({
       <div slot="content" className="space-y-5">
         <SmartImage
           src={SHARED_ASSETS.webScreenshot}
-          alt={WEB_PORTAL_PREVIEW_CONTENT.imageAlt}
+          alt={copy.imageAlt}
           priority
           wrapperClassName="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[var(--md-sys-color-surface)]"
           className="w-full h-full object-cover block"
@@ -50,14 +53,14 @@ export function WebPortalPreviewDialog({
             <div className="h-[260px] flex flex-col items-center justify-center gap-2 p-4 text-[var(--md-sys-color-primary)]">
               <md-icon className="text-[40px]">web</md-icon>
               <span className="text-sm font-semibold">
-                {WEB_PORTAL_PREVIEW_CONTENT.fallbackTitle}
+                {copy.fallbackTitle}
               </span>
             </div>
           }
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {WEB_PORTAL_PREVIEW_CONTENT.highlights.map((item) => (
+          {copy.highlights.map((item) => (
             <div
               key={item.title}
               className="rounded-2xl bg-[var(--md-sys-color-surface)] p-4 space-y-1"
@@ -74,14 +77,14 @@ export function WebPortalPreviewDialog({
       </div>
 
       <div slot="actions" className="flex flex-wrap items-center justify-end gap-2">
-        <md-text-button onClick={onClose}>{WEB_PORTAL_PREVIEW_CONTENT.closeLabel}</md-text-button>
+        <md-text-button onClick={onClose}>{copy.closeLabel}</md-text-button>
         <md-filled-button
           onClick={() => {
             onClose();
             onContactClick();
           }}
         >
-          {WEB_PORTAL_PREVIEW_CONTENT.ctaLabel}
+          {copy.ctaLabel}
         </md-filled-button>
       </div>
     </md-dialog>

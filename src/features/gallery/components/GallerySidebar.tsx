@@ -1,10 +1,7 @@
 import { MotionConfig, motion } from 'motion/react';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
 import { M3_EXPRESSIVE_SPRINGS, M3_SPRING } from '../../../shared/motion/M3Motion';
-import {
-  GALLERY_CATEGORIES,
-  GALLERY_PAGE_COPY,
-  type GalleryCategoryId,
-} from '../gallery.content';
+import type { GalleryCategoryId } from '../gallery.content';
 
 interface GallerySidebarProps {
   activeCategory: GalleryCategoryId;
@@ -17,10 +14,12 @@ export function GallerySidebar({
   counts,
   onSelectCategory,
 }: GallerySidebarProps) {
+  const { gallery } = useSiteContent();
+  const categories = gallery.categories;
   return (
     <MotionConfig reducedMotion="never">
       <motion.aside
-        aria-label={GALLERY_PAGE_COPY.sidebarAriaLabel}
+        aria-label={gallery.copy.sidebarAriaLabel}
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         transition={{ ...M3_EXPRESSIVE_SPRINGS.spatial, delay: 0.04 }}
@@ -36,7 +35,7 @@ export function GallerySidebar({
         </div>
 
         <nav className="flex flex-col gap-1.5">
-          {GALLERY_CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const isActive = activeCategory === category.id;
 
             return (

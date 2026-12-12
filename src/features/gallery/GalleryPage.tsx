@@ -6,37 +6,35 @@ import {
   M3ScrollSequence,
 } from '../../shared/motion/M3Motion';
 import { PAGE_SHELL } from '../../shared/styles/tailwind';
+import { useSiteContent } from '../../shared/content/SiteContentProvider';
 import { GalleryCategoryFilters } from './components/GalleryCategoryFilters';
 import { GalleryPostCard } from './components/GalleryPostCard';
 import { GalleryPostDetail } from './components/GalleryPostDetail';
 import { GallerySidebar } from './components/GallerySidebar';
-import {
-  GALLERY_PAGE_COPY,
-  GALLERY_POSTS,
-  type GalleryCategoryId,
-  type GalleryPost,
-} from './gallery.content';
+import type { GalleryCategoryId, GalleryPost } from './gallery.content';
 
 export function GalleryPage() {
+  const { gallery } = useSiteContent();
+  const { posts, copy } = gallery;
   const [activeCategory, setActiveCategory] = useState<GalleryCategoryId>('all');
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
 
   const categoryCounts = useMemo<Record<GalleryCategoryId, number>>(
     () => ({
-      all: GALLERY_POSTS.length,
-      android: GALLERY_POSTS.filter((post) => post.category === 'android').length,
-      web: GALLERY_POSTS.filter((post) => post.category === 'web').length,
-      abfa: GALLERY_POSTS.filter((post) => post.category === 'abfa').length,
+      all: posts.length,
+      android: posts.filter((post) => post.category === 'android').length,
+      web: posts.filter((post) => post.category === 'web').length,
+      abfa: posts.filter((post) => post.category === 'abfa').length,
     }),
-    [],
+    [posts],
   );
 
   const filteredPosts = useMemo(
     () =>
       activeCategory === 'all'
-        ? GALLERY_POSTS
-        : GALLERY_POSTS.filter((post) => post.category === activeCategory),
-    [activeCategory],
+        ? posts
+        : posts.filter((post) => post.category === activeCategory),
+    [activeCategory, posts],
   );
 
   const selectedIndex = selectedPostId
@@ -63,7 +61,7 @@ export function GalleryPage() {
 
   return (
     <main
-      aria-label={GALLERY_PAGE_COPY.sectionAriaLabel}
+      aria-label={copy.sectionAriaLabel}
       className={`${PAGE_SHELL} min-h-screen pb-10 md:pb-8`}
     >
       <AnimatePresence mode="wait">
@@ -103,7 +101,7 @@ export function GalleryPage() {
             >
               <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-5 sm:gap-6 px-3 py-4 sm:px-6 sm:py-8 lg:gap-8 lg:px-10">
                 <section
-                  aria-label={GALLERY_PAGE_COPY.sidebarAriaLabel}
+                  aria-label={copy.sidebarAriaLabel}
                   className="flex flex-col gap-3 rounded-[22px] sm:rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] px-4 py-4 sm:px-6 sm:py-5 lg:hidden"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -141,16 +139,16 @@ export function GalleryPage() {
                         photo_library
                       </md-icon>
                       <h2 className="m-0 text-lg font-bold text-[var(--md-sys-color-on-surface)]">
-                        {GALLERY_PAGE_COPY.emptyHeading}
+                        {copy.emptyHeading}
                       </h2>
                       <p className="m-0 max-w-md text-sm text-[var(--md-sys-color-on-surface-variant)]">
-                        {GALLERY_PAGE_COPY.emptyDescription}
+                        {copy.emptyDescription}
                       </p>
                       <md-filled-tonal-button
                         className="mt-2"
                         onClick={() => setActiveCategory('all')}
                       >
-                        {GALLERY_PAGE_COPY.emptyResetLabel}
+                        {copy.emptyResetLabel}
                       </md-filled-tonal-button>
                     </div>
                   )}

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { APP_PREVIEW_CONTENT, SHARED_ASSETS } from '../content/shell.content';
+import { SHARED_ASSETS } from '../content/shell.content';
+import { useSiteContent } from '../content/SiteContentProvider';
 import { SmartImage } from '../ui/SmartMedia';
 import { useMdDialogSync, type MdDialogElement } from './useMdDialogSync';
 
@@ -12,6 +13,8 @@ export function AppPreviewDialog({
   onClose: () => void;
   onContactClick: () => void;
 }) {
+  const { shell } = useSiteContent();
+  const copy = shell.appPreview;
   const dialogRef = useRef<MdDialogElement | null>(null);
   useMdDialogSync(dialogRef, open, onClose);
 
@@ -27,14 +30,14 @@ export function AppPreviewDialog({
           </span>
           <div className="min-w-0">
             <div className="text-base sm:text-lg font-bold text-[var(--md-sys-color-on-surface)] truncate">
-              {APP_PREVIEW_CONTENT.title}
+              {copy.title}
             </div>
             <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] tabular-nums truncate">
-              {APP_PREVIEW_CONTENT.subtitle}
+              {copy.subtitle}
             </div>
           </div>
         </div>
-        <md-icon-button aria-label={APP_PREVIEW_CONTENT.closeLabel} onClick={onClose} className="shrink-0">
+        <md-icon-button aria-label={copy.closeLabel} onClick={onClose} className="shrink-0">
           <md-icon>close</md-icon>
         </md-icon-button>
       </div>
@@ -43,7 +46,7 @@ export function AppPreviewDialog({
         <div className="sm:col-span-5 flex justify-center">
           <SmartImage
             src={SHARED_ASSETS.appScreenshot}
-            alt={APP_PREVIEW_CONTENT.imageAlt}
+            alt={copy.imageAlt}
             priority
             wrapperClassName="relative w-[175px] sm:w-[210px] aspect-[9/16] rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[var(--md-sys-color-primary-container)]"
             className="w-full h-full object-cover block"
@@ -51,7 +54,7 @@ export function AppPreviewDialog({
               <div className="h-[340px] flex flex-col items-center justify-center gap-2 p-4 text-[var(--md-sys-color-primary)]">
                 <md-icon className="text-[36px]">smartphone</md-icon>
                 <span className="text-xs font-semibold text-center">
-                  {APP_PREVIEW_CONTENT.fallbackTitle}
+                  {copy.fallbackTitle}
                 </span>
               </div>
             }
@@ -59,7 +62,7 @@ export function AppPreviewDialog({
         </div>
 
         <div className="sm:col-span-7 space-y-3">
-          {APP_PREVIEW_CONTENT.highlights.map((item) => (
+          {copy.highlights.map((item) => (
             <div
               key={item.title}
               className="rounded-2xl bg-[var(--md-sys-color-surface)] p-4 space-y-1"
@@ -76,14 +79,14 @@ export function AppPreviewDialog({
       </div>
 
       <div slot="actions" className="flex flex-wrap items-center justify-end gap-2">
-        <md-text-button onClick={onClose}>{APP_PREVIEW_CONTENT.closeLabel}</md-text-button>
+        <md-text-button onClick={onClose}>{copy.closeLabel}</md-text-button>
         <md-filled-button
           onClick={() => {
             onClose();
             onContactClick();
           }}
         >
-          {APP_PREVIEW_CONTENT.ctaLabel}
+          {copy.ctaLabel}
         </md-filled-button>
       </div>
     </md-dialog>

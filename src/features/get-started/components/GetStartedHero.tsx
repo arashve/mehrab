@@ -1,22 +1,25 @@
 import { HERO_SHELL } from '../../../shared/styles/tailwind';
 import { MaterialShapeGlyph } from '../../../shared/shapes/MaterialShape';
 import { SmartImage } from '../../../shared/ui/SmartMedia';
-import { GET_STARTED_HERO_CONTENT, type GetStartedSectionId } from '../getStarted.content';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
+import type { GetStartedSectionId } from '../getStarted.content';
 
 interface GetStartedHeroProps {
   onJumpToSection: (id: GetStartedSectionId) => void;
 }
 
 export function GetStartedHero({ onJumpToSection }: GetStartedHeroProps) {
+  const { about } = useSiteContent();
+  const hero = about.hero;
   return (
     <div className={HERO_SHELL}>
       <section
-        aria-label={GET_STARTED_HERO_CONTENT.ariaLabel}
+        aria-label={hero.ariaLabel}
         className="relative isolate flex min-h-[calc(100svh-84px)] items-center justify-center overflow-hidden rounded-[24px] bg-[var(--md-sys-color-primary-container)] px-4 py-7 sm:min-h-[calc(100svh-24px)] sm:rounded-[34px] sm:px-8 sm:py-12 lg:px-10 lg:py-14"
       >
         <div aria-hidden="true" className="absolute inset-0">
           <SmartImage
-            src={GET_STARTED_HERO_CONTENT.bannerImage}
+            src={hero.bannerImage}
             alt=""
             priority
             wrapperClassName="relative h-full w-full overflow-hidden"
@@ -38,19 +41,19 @@ export function GetStartedHero({ onJumpToSection }: GetStartedHeroProps) {
           <h1
             className="m-0 text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-7xl"
           >
-            {GET_STARTED_HERO_CONTENT.title}
+            {hero.title}
           </h1>
 
           <p
             className="mx-auto mt-3 max-w-2xl text-xs font-medium leading-relaxed text-white/90 sm:mt-4 sm:text-base"
           >
-            {GET_STARTED_HERO_CONTENT.subtitle}
+            {hero.subtitle}
           </p>
 
           <div
             className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-2 text-right sm:mt-8 sm:grid-cols-2 sm:gap-2.5"
           >
-            {GET_STARTED_HERO_CONTENT.jumpCards.map((card) => (
+            {hero.jumpCards.map((card) => (
               <button
                 key={card.id}
                 type="button"

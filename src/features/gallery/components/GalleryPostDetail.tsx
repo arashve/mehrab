@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
 import { M3_EASING } from '../../../shared/motion/M3Motion';
 import { SmartImage } from '../../../shared/ui/SmartMedia';
-import { GALLERY_PAGE_COPY, type GalleryPost } from '../gallery.content';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
+import type { GalleryPost } from '../gallery.content';
 
 interface GalleryPostDetailProps {
   post: GalleryPost;
@@ -24,6 +25,7 @@ export function GalleryPostDetail({
   onPrevious,
   onNext,
 }: GalleryPostDetailProps) {
+  const { gallery } = useSiteContent();
   const categoryIcon =
     post.category === 'android' ? 'android' : post.category === 'web' ? 'language' : 'water_drop';
 
@@ -39,10 +41,10 @@ export function GalleryPostDetail({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <md-text-button onClick={onBack}>
           <md-icon slot="icon">arrow_forward</md-icon>
-          {GALLERY_PAGE_COPY.backToGalleryLabel}
+          {gallery.copy.backToGalleryLabel}
         </md-text-button>
         <span className="rounded-full bg-[var(--md-sys-color-secondary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-sys-color-on-secondary-container)] tabular-nums">
-          {GALLERY_PAGE_COPY.itemCount(position, total)}
+          {gallery.copy.itemCount(position, total)}
         </span>
       </div>
 
@@ -92,11 +94,11 @@ export function GalleryPostDetail({
       <nav aria-label="پیمایش مطالب گالری" className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <md-outlined-button disabled={!hasPrevious} onClick={onPrevious}>
           <md-icon slot="icon">arrow_forward</md-icon>
-          {GALLERY_PAGE_COPY.previousLabel}
+          {gallery.copy.previousLabel}
         </md-outlined-button>
         <md-filled-tonal-button disabled={!hasNext} onClick={onNext}>
           <md-icon slot="icon">arrow_back</md-icon>
-          {GALLERY_PAGE_COPY.nextLabel}
+          {gallery.copy.nextLabel}
         </md-filled-tonal-button>
       </nav>
     </motion.section>

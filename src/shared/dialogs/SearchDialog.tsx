@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { GALLERY_POSTS } from '../../features/gallery/gallery.content';
-import { GET_STARTED_HERO_CONTENT } from '../../features/get-started/getStarted.content';
-import { SEARCH_DIALOG_CONTENT, type SearchActionId } from '../content/shell.content';
+import type { SearchActionId } from '../content/shell.content';
+import { useSiteContent } from '../content/SiteContentProvider';
 import { M3_EASING } from '../motion/M3Motion';
 
 const RECENT_SEARCHES_KEY = 'mehrab-recent-searches';
@@ -46,6 +45,8 @@ export function SearchDialog({
 }) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const reducedMotion = useReducedMotion();
+  const { about, gallery, shell } = useSiteContent();
+  const searchCopy = shell.search;
   const [query, setQuery] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>(loadRecentSearches);
 
@@ -96,7 +97,7 @@ export function SearchDialog({
   };
 
   const allEntries: SearchEntry[] = useMemo(() => {
-    const baseItems: SearchEntry[] = SEARCH_DIALOG_CONTENT.items.map((item) => ({
+    const baseItems: SearchEntry[] = searchCopy.items.map((item) => ({
       key: `core-${item.id}`,
       action: item.id,
       title: item.title,
@@ -104,7 +105,7 @@ export function SearchDialog({
       icon: item.icon,
     }));
 
-    const guideItems: SearchEntry[] = GET_STARTED_HERO_CONTENT.jumpCards.map((card) => ({
+    const guideItems: SearchEntry[] = about.hero.jumpCards.map((card) => ({
       key: `guide-${card.id}`,
       action: 'get-started',
       title: card.title,
@@ -112,7 +113,7 @@ export function SearchDialog({
       icon: card.icon,
     }));
 
-    const postItems: SearchEntry[] = GALLERY_POSTS.map((post) => ({
+    const postItems: SearchEntry[] = gallery.posts.map((post) => ({
       key: `post-${post.id}`,
       action: 'gallery',
       title: post.title,
@@ -121,7 +122,7 @@ export function SearchDialog({
     }));
 
     return [...baseItems, ...guideItems, ...postItems];
-  }, []);
+  }, [about.hero.jumpCards, gallery.posts, searchCopy.items]);
 
   const trimmed = query.trim();
   const normalized = trimmed.toLowerCase();
@@ -140,7 +141,7 @@ export function SearchDialog({
         <motion.section
           role="dialog"
           aria-modal="true"
-          aria-label={SEARCH_DIALOG_CONTENT.title}
+          aria-label={searchCopy.title}
           initial={reducedMotion ? false : { opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
@@ -163,13 +164,13 @@ export function SearchDialog({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={SEARCH_DIALOG_CONTENT.placeholder}
+                placeholder={searchCopy.placeholder}
                 className="w-full bg-transparent text-sm sm:text-lg text-[var(--md-sys-color-on-surface)] placeholder:text-[var(--md-sys-color-on-surface-variant)]/75 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {query && (
                 <md-icon-button
                   type="button"
-                  aria-label={SEARCH_DIALOG_CONTENT.clearInputLabel}
+                  aria-label={searchCopy.clearInputLabel}
                   onClick={() => {
                     setQuery('');
                     inputRef.current?.focus();
@@ -187,7 +188,7 @@ export function SearchDialog({
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <h2 className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
-                    {SEARCH_DIALOG_CONTENT.recentSearchesLabel}
+                    {searchCopy.recentSearchesLabel}
                   </h2>
                   {recentSearches.length > 0 && (
                     <button
@@ -195,7 +196,7 @@ export function SearchDialog({
                       onClick={clearAllRecent}
                       className="text-xs font-medium text-[var(--md-sys-color-primary)] hover:underline cursor-pointer"
                     >
-                      {SEARCH_DIALOG_CONTENT.clearRecentLabel}
+                      {searchCopy.clearRecentLabel}
                     </button>
                   )}
                 </div>
@@ -224,7 +225,7 @@ export function SearchDialog({
                         </button>
                         <button
                           type="button"
-                          aria-label={`${SEARCH_DIALOG_CONTENT.closeLabel} ${term}`}
+                          aria-label={`${searchCopy.closeLabel} ${term}`}
                           onClick={() => removeRecentSearch(term)}
                           className="w-8 h-8 rounded-full grid place-items-center text-[var(--md-sys-color-on-surface-variant)] hover:bg-[var(--md-sys-color-surface-container-high)] cursor-pointer shrink-0"
                         >
@@ -270,7 +271,7 @@ export function SearchDialog({
 
                 {filteredEntries.length === 0 && (
                   <p className="text-sm text-[var(--md-sys-color-on-surface-variant)] py-6">
-                    {SEARCH_DIALOG_CONTENT.emptyText}
+                    {searchCopy.emptyText}
                   </p>
                 )}
               </div>

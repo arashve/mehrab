@@ -57,6 +57,17 @@ export const FOOTER_CONTENT = {
   description: 'پلتفرم یکپارچه مدیریت خدمات مشترکین و عملیات شرکت‌های آب و فاضلاب.',
   copyright: '© ۱۴۰۵ شرکت توسعه سازه‌های اطلاعاتی نوین مهرآب — تمامی حقوق محفوظ است.',
   supportButtonLabel: 'ارتباط با پشتیبانی',
+  quickLinksHeading: 'دسترسی سریع',
+  homeLink: 'خانه',
+  aboutLink: 'درباره مهرآب',
+  galleryLink: 'گالری',
+  productsHeading: 'محصولات',
+  webProductLink: 'پورتال تحت وب',
+  appProductLink: 'اپلیکیشن اندروید',
+  capabilitiesLink: 'امکانات سامانه',
+  contactHeading: 'ارتباط',
+  unifiedPlatformsLink: 'بسترهای یکپارچه',
+  backToTopLink: 'بازگشت به بالا',
 } as const;
 
 /**
@@ -112,6 +123,7 @@ export const SEARCH_DIALOG_CONTENT = {
  */
 export const CONTACT_DIALOG_CONTENT = {
   title: 'ارتباط با پشتیبانی مهرآب',
+  closeLabel: 'بستن',
   lead: 'شماره تماس و نام سازمان خود را ثبت کنید تا کارشناسان شرکت توسعه سازه‌های اطلاعاتی نوین مهرآب با شما تماس بگیرند.',
   namePlaceholder: 'نام و نام خانوادگی / نام سازمان',
   phonePlaceholder: '09123456789',

@@ -7,13 +7,13 @@ import {
   M3ScrollSequence,
 } from '../../shared/motion/M3Motion';
 import { PAGE_SHELL } from '../../shared/styles/tailwind';
+import { useSiteContent } from '../../shared/content/SiteContentProvider';
 import { GetStartedHero } from './components/GetStartedHero';
 import { RoleGuideBlock } from './components/RoleGuideBlock';
 import { StickyVisualPane } from './components/StickyVisualPane';
 import { WavyDivider } from './components/WavyDivider';
 import {
   GET_STARTED_SECTION_IDS,
-  GET_STARTED_SECTIONS_CONTENT,
   type GetStartedSectionId,
 } from './getStarted.content';
 
@@ -31,6 +31,7 @@ export function GetStartedPage({
   const [activeSection, setActiveSection] = useState<GetStartedSectionId>('overview-tech');
   const sectionRefs = useRef<Partial<Record<GetStartedSectionId, HTMLElement | null>>>({});
   const reducedMotion = useReducedMotion();
+  const { about } = useSiteContent();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -67,7 +68,7 @@ export function GetStartedPage({
     webReporting,
     gisCustomization,
     securityMonitoring,
-  } = GET_STARTED_SECTIONS_CONTENT;
+  } = about.sections;
 
   return (
     <main className={`${PAGE_SHELL} pb-10 md:pb-14`}>

@@ -1,4 +1,5 @@
 import { M3RevealSection } from '../../../shared/motion/M3Motion';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
 import {
   EDITORIAL_BODY,
   EDITORIAL_CARD,
@@ -8,20 +9,21 @@ import {
   SECTION_HEADING,
   SECTION_LEAD,
 } from '../../../shared/styles/tailwind';
-import { HOME_GOALS_CYCLE_CONTENT, type HomeActionTarget } from '../home.content';
+import type { HomeActionTarget } from '../home.content';
 
 interface GoalsCycleSectionProps {
   onAction: (target: HomeActionTarget) => void;
 }
 
 export function GoalsCycleSection({ onAction }: GoalsCycleSectionProps) {
-  const { goals, steps } = HOME_GOALS_CYCLE_CONTENT;
+  const { home } = useSiteContent();
+  const { goals, steps } = home.goals;
 
   return (
-    <M3RevealSection aria-label={HOME_GOALS_CYCLE_CONTENT.ariaLabel}>
+    <M3RevealSection aria-label={home.goals.ariaLabel}>
       <div className="mb-5">
-        <h2 className={SECTION_HEADING}>{HOME_GOALS_CYCLE_CONTENT.heading}</h2>
-        <p className={SECTION_LEAD}>{HOME_GOALS_CYCLE_CONTENT.lead}</p>
+        <h2 className={SECTION_HEADING}>{home.goals.heading}</h2>
+        <p className={SECTION_LEAD}>{home.goals.lead}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-12">

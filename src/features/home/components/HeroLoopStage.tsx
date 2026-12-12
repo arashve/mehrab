@@ -3,11 +3,13 @@ import { motion, useReducedMotion } from 'motion/react';
 import { isVideoReady, markVideoReady } from '../../../shared/media/mediaPrefetch';
 import { M3_EASING } from '../../../shared/motion/M3Motion';
 import { VideoStageSkeleton } from '../../../shared/ui/SectionSkeleton';
-import { HOME_HERO_CONTENT } from '../home.content';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
 
 const HERO_LOOP_VIDEO_SRC = '/assets/aistudio/mehrab_hero_loop_blue.mp4';
 
 export function HeroLoopStage() {
+  const { home } = useSiteContent();
+  const hero = home.hero;
   const prefersReducedMotion = useReducedMotion();
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [videoReady, setVideoReady] = useState(() => isVideoReady(HERO_LOOP_VIDEO_SRC));
@@ -59,7 +61,7 @@ export function HeroLoopStage() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: M3_EASING.emphasizedDecelerate }}
-      aria-label={HOME_HERO_CONTENT.stageAriaLabel}
+      aria-label={hero.stageAriaLabel}
       className="relative aspect-[160/137] w-full min-h-0 overflow-hidden rounded-[24px] bg-[#3C56B8] sm:aspect-auto sm:h-[360px] sm:rounded-[28px] lg:h-[516px] lg:rounded-[32px]"
     >
       {!videoReady && (
@@ -87,8 +89,8 @@ export function HeroLoopStage() {
         type="button"
         onClick={() => setUserPaused((prev) => !(prev ?? Boolean(prefersReducedMotion)))}
         aria-pressed={isPaused}
-        aria-label={isPaused ? HOME_HERO_CONTENT.playLabel : HOME_HERO_CONTENT.pauseLabel}
-        title={isPaused ? HOME_HERO_CONTENT.playTitle : HOME_HERO_CONTENT.pauseTitle}
+        aria-label={isPaused ? hero.playLabel : hero.pauseLabel}
+        title={isPaused ? hero.playTitle : hero.pauseTitle}
         className="absolute bottom-3.5 left-3.5 z-20 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[var(--md-sys-color-outline-variant)]/60 bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-on-surface)] transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--md-sys-color-on-primary)]"
       >
         <md-ripple />

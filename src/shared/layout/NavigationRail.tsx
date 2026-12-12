@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  BRAND_SHELL_COPY,
-  RAIL_ITEMS,
   SHARED_ASSETS,
   type NavTabId,
 } from '../content/shell.content';
+import { useSiteContent } from '../content/SiteContentProvider';
 import { prefetchRouteOnIntent } from '../media/mediaPrefetch';
 import { M3_EXPRESSIVE_SPRINGS, M3_SPRING } from '../motion/M3Motion';
 import { ThemeToggleButton, type ThemeRevealOrigin } from './ThemeToggleButton';
@@ -27,6 +26,8 @@ export function NavigationRail({
   isDark,
   onToggleTheme,
 }: NavigationRailProps) {
+  const { shell } = useSiteContent();
+  const { brand } = shell;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const reducedMotion = useReducedMotion();
 
@@ -63,7 +64,7 @@ export function NavigationRail({
     <>
       {/* ریل ناوبری دسکتاپ متریال ۳ (لبه راست در چیدمان راست‌به‌چپ) */}
       <aside
-        aria-label={BRAND_SHELL_COPY.railAriaLabel}
+        aria-label={brand.railAriaLabel}
         className="hidden md:flex fixed top-0 right-0 bottom-0 z-50 w-[88px] flex-col items-center justify-between py-5 bg-[var(--md-sys-color-surface-container-low)] transition-colors duration-200"
       >
         <div className="flex flex-col items-center gap-6 w-full">
@@ -71,7 +72,7 @@ export function NavigationRail({
             type="button"
             onClick={() => onSelectItem('home')}
             onMouseEnter={() => prefetchRouteOnIntent('home')}
-            aria-label={BRAND_SHELL_COPY.homeAriaLabel}
+            aria-label={brand.homeAriaLabel}
             className="relative overflow-hidden w-12 h-11 rounded-2xl flex items-center justify-center cursor-pointer transition-transform duration-200 active:scale-95"
           >
             <md-ripple />
@@ -89,14 +90,14 @@ export function NavigationRail({
             onClick={onToggleSearch}
             aria-label={
               isSearchOpen
-                ? BRAND_SHELL_COPY.closeSearchLabel
-                : BRAND_SHELL_COPY.searchButtonLabel
+                ? brand.closeSearchLabel
+                : brand.searchButtonLabel
             }
             aria-pressed={isSearchOpen}
             title={
               isSearchOpen
-                ? BRAND_SHELL_COPY.closeSearchTitle
-                : BRAND_SHELL_COPY.searchTitle
+                ? brand.closeSearchTitle
+                : brand.searchTitle
             }
             className={`h-14 w-14 [--md-filled-tonal-icon-button-container-width:56px] [--md-filled-tonal-icon-button-container-height:56px] [--md-filled-tonal-icon-button-container-shape:16px] [--md-filled-tonal-icon-button-icon-size:24px] ${
               isSearchOpen
@@ -119,7 +120,7 @@ export function NavigationRail({
           </md-filled-tonal-icon-button>
 
           <nav className="flex flex-col items-center gap-3.5 w-full px-1.5 pt-1">
-            {RAIL_ITEMS.map((item) => {
+            {shell.railItems.map((item) => {
               const isActive = !isSearchOpen && activeItem === item.id;
               return (
                 <button
@@ -168,8 +169,8 @@ export function NavigationRail({
 
         <ThemeToggleButton
           isDark={isDark}
-          ariaLabel={isDark ? BRAND_SHELL_COPY.themeToLight : BRAND_SHELL_COPY.themeToDark}
-          title={isDark ? BRAND_SHELL_COPY.themeTitleLight : BRAND_SHELL_COPY.themeTitleDark}
+          ariaLabel={isDark ? brand.themeToLight : brand.themeToDark}
+          title={isDark ? brand.themeTitleLight : brand.themeTitleDark}
           onToggle={onToggleTheme}
         />
       </aside>
@@ -182,7 +183,7 @@ export function NavigationRail({
             onClick={() => setDrawerOpen((prev) => !prev)}
             aria-expanded={drawerOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={drawerOpen ? BRAND_SHELL_COPY.closeMenuLabel : BRAND_SHELL_COPY.openMenuLabel}
+            aria-label={drawerOpen ? brand.closeMenuLabel : brand.openMenuLabel}
             className="relative overflow-hidden grid h-11 w-11 min-h-11 min-w-11 place-items-center rounded-full text-[var(--md-sys-color-on-surface)] hover:bg-[var(--md-sys-color-surface-container-high)] cursor-pointer transition-colors"
           >
             <md-ripple />
@@ -201,7 +202,7 @@ export function NavigationRail({
               className="block h-[30px] w-[34px] object-contain [filter:brightness(0)_saturate(100%)_invert(32%)_sepia(36%)_saturate(900%)_hue-rotate(183deg)_brightness(92%)_contrast(90%)] transition-[filter] duration-[240ms] dark:[filter:brightness(0)_saturate(100%)_invert(78%)_sepia(24%)_saturate(850%)_hue-rotate(185deg)_brightness(102%)_contrast(98%)]"
             />
             <span className="text-[15px] font-bold text-[var(--md-sys-color-on-surface)] whitespace-nowrap">
-              {BRAND_SHELL_COPY.companyShort}
+              {brand.companyShort}
             </span>
           </button>
         </div>
@@ -210,8 +211,8 @@ export function NavigationRail({
           <md-filled-tonal-icon-button
             aria-label={
               isSearchOpen
-                ? BRAND_SHELL_COPY.closeSearchLabel
-                : BRAND_SHELL_COPY.searchTitle
+                ? brand.closeSearchLabel
+                : brand.searchTitle
             }
             aria-pressed={isSearchOpen}
             onClick={handleToggleSearchFromHeader}
@@ -222,8 +223,8 @@ export function NavigationRail({
 
           <ThemeToggleButton
             isDark={isDark}
-            ariaLabel={isDark ? BRAND_SHELL_COPY.themeToLight : BRAND_SHELL_COPY.themeToDark}
-            title={isDark ? BRAND_SHELL_COPY.themeTitleLight : BRAND_SHELL_COPY.themeTitleDark}
+          ariaLabel={isDark ? brand.themeToLight : brand.themeToDark}
+          title={isDark ? brand.themeTitleLight : brand.themeTitleDark}
             onToggle={onToggleTheme}
           />
         </div>
@@ -247,7 +248,7 @@ export function NavigationRail({
               id="mobile-nav-drawer"
               role="dialog"
               aria-modal="true"
-              aria-label={BRAND_SHELL_COPY.mobileNavAriaLabel}
+              aria-label={brand.mobileNavAriaLabel}
               initial={reducedMotion ? false : { x: '100%' }}
               animate={{ x: 0 }}
               exit={reducedMotion ? undefined : { x: '100%' }}
@@ -268,14 +269,14 @@ export function NavigationRail({
                       className="block h-[30px] w-[34px] object-contain [filter:brightness(0)_saturate(100%)_invert(32%)_sepia(36%)_saturate(900%)_hue-rotate(183deg)_brightness(92%)_contrast(90%)] dark:[filter:brightness(0)_saturate(100%)_invert(78%)_sepia(24%)_saturate(850%)_hue-rotate(185deg)_brightness(102%)_contrast(98%)]"
                     />
                     <span className="text-base font-bold text-[var(--md-sys-color-on-surface)] whitespace-nowrap">
-                      {BRAND_SHELL_COPY.companyShort}
+                      {brand.companyShort}
                     </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setDrawerOpen(false)}
-                    aria-label={BRAND_SHELL_COPY.closeMenuLabel}
+                    aria-label={brand.closeMenuLabel}
                     className="relative overflow-hidden grid h-11 w-11 min-h-11 min-w-11 place-items-center rounded-full text-[var(--md-sys-color-on-surface-variant)] hover:bg-[var(--md-sys-color-surface-container-high)] cursor-pointer"
                   >
                     <md-ripple />
@@ -283,8 +284,8 @@ export function NavigationRail({
                   </button>
                 </div>
 
-                <nav className="mt-4 flex flex-col gap-1.5" aria-label={BRAND_SHELL_COPY.railAriaLabel}>
-                  {RAIL_ITEMS.map((item) => {
+                <nav className="mt-4 flex flex-col gap-1.5" aria-label={brand.railAriaLabel}>
+                  {shell.railItems.map((item) => {
                     const isActive = !isSearchOpen && activeItem === item.id;
                     return (
                       <button
@@ -320,14 +321,14 @@ export function NavigationRail({
                   >
                     <md-ripple />
                     <md-icon className="text-[22px]">search</md-icon>
-                    <span className="whitespace-nowrap">{BRAND_SHELL_COPY.searchButtonLabel}</span>
+                    <span className="whitespace-nowrap">{brand.searchButtonLabel}</span>
                   </button>
                 </nav>
               </div>
 
               <div className="border-t border-[var(--md-sys-color-outline-variant)]/30 pt-4 px-2">
                 <p className="m-0 text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
-                  {BRAND_SHELL_COPY.companyFull}
+                  {brand.companyFull}
                 </p>
               </div>
             </motion.aside>

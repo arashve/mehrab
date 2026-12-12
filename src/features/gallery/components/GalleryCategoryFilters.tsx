@@ -1,8 +1,5 @@
-import {
-  GALLERY_CATEGORIES,
-  GALLERY_PAGE_COPY,
-  type GalleryCategoryId,
-} from '../gallery.content';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
+import type { GalleryCategoryId } from '../gallery.content';
 
 interface GalleryCategoryFiltersProps {
   activeCategory: GalleryCategoryId;
@@ -15,12 +12,14 @@ export function GalleryCategoryFilters({
   counts,
   onSelectCategory,
 }: GalleryCategoryFiltersProps) {
+  const { gallery } = useSiteContent();
+  const categories = gallery.categories;
   return (
     <md-chip-set
-      aria-label={GALLERY_PAGE_COPY.sidebarAriaLabel}
+      aria-label={gallery.copy.sidebarAriaLabel}
       className="flex flex-nowrap overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 gap-2 [--md-filter-chip-label-text-font:var(--md-ref-typeface-plain)]"
     >
-      {GALLERY_CATEGORIES.map((category) => (
+      {categories.map((category) => (
         <md-filter-chip
           key={category.id}
           label={`${category.label} · ${counts[category.id].toLocaleString('fa-IR')}`}

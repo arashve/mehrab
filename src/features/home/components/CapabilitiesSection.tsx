@@ -3,6 +3,7 @@ import {
   M3ScrollCard,
   M3ScrollSequence,
 } from '../../../shared/motion/M3Motion';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
 import {
   EDITORIAL_BODY,
   EDITORIAL_CARD,
@@ -16,7 +17,6 @@ import {
 } from '../../../shared/styles/tailwind';
 import { SmartImage } from '../../../shared/ui/SmartMedia';
 import {
-  HOME_CAPABILITIES_CONTENT,
   type HomeActionTarget,
   type HomeCapabilityWidgetCardContent,
 } from '../home.content';
@@ -37,17 +37,18 @@ function renderWidgetPreview(card: HomeCapabilityWidgetCardContent) {
 }
 
 export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
-  const { visualCards, widgetCards } = HOME_CAPABILITIES_CONTENT;
+  const { home } = useSiteContent();
+  const { visualCards, widgetCards } = home.capabilities;
 
   return (
     <M3RevealSection
-      id={HOME_CAPABILITIES_CONTENT.sectionId}
-      aria-label={HOME_CAPABILITIES_CONTENT.ariaLabel}
+      id={home.capabilities.sectionId}
+      aria-label={home.capabilities.ariaLabel}
       className="scroll-mt-6"
     >
       <div className="mb-5">
-        <h2 className={SECTION_HEADING}>{HOME_CAPABILITIES_CONTENT.heading}</h2>
-        <p className={SECTION_LEAD}>{HOME_CAPABILITIES_CONTENT.lead}</p>
+        <h2 className={SECTION_HEADING}>{home.capabilities.heading}</h2>
+        <p className={SECTION_LEAD}>{home.capabilities.lead}</p>
       </div>
 
       <M3ScrollSequence className="flex flex-col gap-2.5">

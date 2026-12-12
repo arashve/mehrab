@@ -5,10 +5,8 @@ import {
   M3ScrollCard,
   M3ScrollSequence,
 } from '../../../shared/motion/M3Motion';
-import {
-  GET_STARTED_SECTIONS_CONTENT,
-  type GetStartedRoleId,
-} from '../getStarted.content';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
+import type { GetStartedRoleId } from '../getStarted.content';
 
 interface RoleGuideBlockProps {
   onOpenAppPreview: () => void;
@@ -18,7 +16,8 @@ interface RoleGuideBlockProps {
 export function RoleGuideBlock({ onOpenAppPreview, mobileStage }: RoleGuideBlockProps) {
   const [selectedRole, setSelectedRole] = useState<GetStartedRoleId>('field');
   const reducedMotion = useReducedMotion();
-  const { androidField } = GET_STARTED_SECTIONS_CONTENT;
+  const { about } = useSiteContent();
+  const { androidField } = about.sections;
   const currentRole = androidField.roles[selectedRole];
 
   return (

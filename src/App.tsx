@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { HomePage } from './features/home/HomePage';
 import { BRAND_SHELL_COPY, type NavTabId } from './shared/content/shell.content';
+import { SiteContentProvider } from './shared/content/SiteContentProvider';
 import {
   AppPreviewDialog,
   ContactDialog,
@@ -121,8 +122,9 @@ export default function App() {
   }, [snackbar]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] transition-colors duration-200 flex flex-col">
+    <SiteContentProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] transition-colors duration-200 flex flex-col">
         <M3ScrollProgress />
 
         <NavigationRail
@@ -219,7 +221,8 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-    </MotionConfig>
+        </div>
+      </MotionConfig>
+    </SiteContentProvider>
   );
 }

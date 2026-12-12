@@ -3,6 +3,7 @@ import {
   M3ScrollCard,
   M3ScrollSequence,
 } from '../../../shared/motion/M3Motion';
+import { useSiteContent } from '../../../shared/content/SiteContentProvider';
 import {
   EDITORIAL_BODY,
   EDITORIAL_CARD,
@@ -14,23 +15,24 @@ import {
   SECTION_HEADING,
 } from '../../../shared/styles/tailwind';
 import { SmartImage } from '../../../shared/ui/SmartMedia';
-import { HOME_PRODUCTS_CONTENT, type HomeActionTarget } from '../home.content';
+import type { HomeActionTarget } from '../home.content';
 
 interface ProductsSectionProps {
   onAction: (target: HomeActionTarget) => void;
 }
 
 export function ProductsSection({ onAction }: ProductsSectionProps) {
-  const { featured, cards } = HOME_PRODUCTS_CONTENT;
+  const { home } = useSiteContent();
+  const { featured, cards } = home.products;
 
   return (
     <M3RevealSection
-      id={HOME_PRODUCTS_CONTENT.sectionId}
-      aria-label={HOME_PRODUCTS_CONTENT.ariaLabel}
+      id={home.products.sectionId}
+      aria-label={home.products.ariaLabel}
       className="scroll-mt-15"
     >
       <div className="mb-5 sm:mb-7 mt-3 sm:mt-10">
-        <h2 className={SECTION_HEADING}>{HOME_PRODUCTS_CONTENT.heading}</h2>
+        <h2 className={SECTION_HEADING}>{home.products.heading}</h2>
       </div>
 
       <M3ScrollSequence className="flex flex-col gap-2.5">
