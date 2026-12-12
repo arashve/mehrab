@@ -1,48 +1,89 @@
-# مدیریت محتوای مهرآب با تلگرام
+# مدیریت محتوای مهرآب با تلگرام و بله
 
-## اجرا
+هر دو بات روی یک Cloudflare Worker اجرا می‌شوند. متن‌ها در D1 و عکس‌ها در R2 می‌مانند. فایل‌های خود سایت به‌صورت asset ایستا تحویل داده می‌شوند. بعد از هر تغییر محتوا، صفحه را تازه‌سازی کن.
 
-بات و API کنار سایت در یک سرور Node 22.18 یا جدیدتر اجرا می‌شوند. داده‌ها و عکس‌های بات داخل پوشهٔ پایدار `data/` ذخیره می‌شوند.
+## اجرا در سیستم خودت
 
-1. در BotFather یک بات بساز و توکنش را بگیر.
-2. شناسهٔ عددی تلگرامت را به دست بیاور.
-3. فایل `.env` بساز و این مقدارها را تنظیم کن:
-
-   ```env
-   PORT=8787
-   TELEGRAM_BOT_TOKEN=توکن-بات
-   TELEGRAM_ADMIN_IDS=شناسه-عددی-تلگرام
-   CONTENT_DATA_DIR=data
-   ```
-
-4. برای توسعه، دو دستور را در دو ترمینال اجرا کن:
+1. از نمونه، فایل محلی بساز و رازها را داخلش بگذار:
 
    ```sh
-   npm run server
+   cp .dev.vars.example .dev.vars
+   ```
+
+2. برای ربات تلگرام و بازوی بله توکن بگیر. `TELEGRAM_WEBHOOK_SECRET` و `BALE_WEBHOOK_SECRET` را با رشته‌های تصادفی بلند و فقط شامل حروف انگلیسی، عدد، `_` و `-` پر کن.
+3. برای راه‌اندازی محلی، شناسه‌ها را در `.dev.vars` و `wrangler.jsonc` بنویس:
+
+   ```jsonc
+   "vars": {
+     "TELEGRAM_ADMIN_IDS": "شناسه تلگرام",
+     "BALE_ADMIN_IDS": "شناسه بله"
+   }
+   ```
+
+4. دیتابیس محلی را بساز و اجرا کن:
+
+   ```sh
+   npx wrangler d1 migrations apply novinmehrab-content --local
    npm run dev
    ```
 
-5. برای انتشار، `npm run build` و بعد `npm run server` را اجرا کن. دامنه باید با HTTPS به همین سرویس Node برسد و میزبان باید برای `CONTENT_DATA_DIR` فضای ذخیره‌سازی پایدار داشته باشد.
-6. بعد از تنظیم توکن، لینک بات را باز کن و `/start` بزن تا گفت‌وگوی خصوصی فعال شود.
+بات‌های واقعی تا زمان انتشار عمومی، webhook دریافت نمی‌کنند.
 
-بدون توکن و شناسه، سایت از محتوای داخل کد استفاده می‌کند و بات خاموش می‌ماند. توکن را داخل مخزن یا پیام عمومی نگذار.
+## انتشار کم‌هزینه
+
+هزینهٔ Workers/D1/R2 در مصرف پایین می‌تواند صفر بماند؛ سقف‌های رایگان و محدودیت‌ها در Cloudflare اعمال می‌شوند. برای نگه‌داری داده‌های محتوا و عکس، سرویس پولی جدا لازم نیست.
+
+1. ورود به حساب Cloudflare:
+
+   ```sh
+   npx wrangler login
+   ```
+
+2. منابع را بساز. شناسهٔ دیتابیس خروجی دستور اول را جای شناسهٔ صفر در `wrangler.jsonc` بگذار:
+
+   ```sh
+   npx wrangler d1 create novinmehrab-content
+   npx wrangler r2 bucket create novinmehrab-media
+   npx wrangler d1 migrations apply novinmehrab-content --remote
+   ```
+
+3. اول نسخهٔ پایه را منتشر کن تا Worker ساخته شود:
+
+   ```sh
+   npm run deploy
+   ```
+
+4. رازها را با prompt امن ثبت کن؛ توکن‌ها را در Git نگذار:
+
+   ```sh
+   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+   npx wrangler secret put BALE_BOT_TOKEN
+   npx wrangler secret put BALE_WEBHOOK_SECRET
+   ```
+
+5. اگر فعلاً از نشانی `workers.dev` استفاده می‌کنی، همان نشانی را بده؛ بعداً با دامنه هم قابل تنظیم است. رازهای محلی `.dev.vars` باید با رازهای منتشرشده یکی باشند:
+
+   ```sh
+   node --env-file=.dev.vars scripts/set-bot-webhooks.mjs https://YOUR-WORKER.workers.dev
+   ```
+
+6. به هر دو بات `/id` بفرست، شناسه‌ها را در `wrangler.jsonc` ثبت کن و `npm run deploy` را دوباره اجرا کن. دامنهٔ `novinmehrab.ir` بعد از اتصال zone به Cloudflare به‌عنوان Custom Domain اضافه می‌شود؛ بعد از اتصال، همین دستور webhook را با دامنه اجرا کن.
 
 ## دستورهای بات
 
 - `/start` یا `/help` راهنما
-- `/fields` مسیرهای نمونه
-- `/get home.hero.title` وضعیت تغییر ذخیره‌شده
-- `/set home.hero.title متن تازه` تغییر متن
-- `/set gallery.posts[feat-web-portal-v4].title عنوان تازه` تغییر عنوان پست
-- `/set shell.footer.description متن تازه` تغییر متن فوتر
-- `/set gallery.posts json:[...]` جایگزینی آرایهٔ پست‌ها با JSON کامل
-- `/photo gallery.posts[feat-web-portal-v4].image` و بعد فرستادن عکس
-- `/reset home.hero.title` برگشت به متن پیش‌فرض داخل کد
-- `/list` فهرست تغییرها
-- `/link` لینک عمومی بات
+- `/id` شناسهٔ همان پیام‌رسان
+- `/fields` مسیرهای نمونه برای متن‌های صفحه‌ها
+- `/get home.hero.title` دیدن تغییر ذخیره‌شده
+- `/set home.hero.title متن جدید` ویرایش متن
+- `/set gallery.posts[feat-web-portal-v4].title عنوان تازه` ویرایش پست موجود
+- `/post add web | عنوان | خلاصه | متن جایگزین عکس | ۳ دقیقه مطالعه | نویسنده` افزودن پست؛ پس از آن عکس را بفرست
+- `/post delete شناسه` حذف پست
+- `/photo gallery.posts[feat-web-portal-v4].image` جایگزینی عکس و بعد فرستادن عکس JPG، PNG یا WebP تا ۱۰ مگابایت
+- `/reset home.hero.title` برگشت به مقدار داخل کد
+- `/list` مسیرهای ویرایش‌شده
+- `/cancel` لغو انتظار عکس
+- `/link` لینک بات
 
-عکس‌های ارسالی در `data/uploads/` می‌مانند. سایت تغییرها را هر ۳۰ ثانیه می‌خواند. بات فقط به شناسه‌های `TELEGRAM_ADMIN_IDS` در گفت‌وگوی خصوصی پاسخ می‌دهد.
-
-## میزبانی
-
-هاست ایستا به‌تنهایی کافی نیست؛ باید Node را اجرا کند و دیسک پایدار برای `data/` بدهد. اگر سرویس روی هاست ری‌استارت شود، فایل‌های `data/` باید باقی بمانند. برای میزبان‌های بدون دیسک پایدار، این پیاده‌سازی هنوز به اتصال ذخیره‌ساز خارجی نیاز دارد.
+فیلدهای جدید پست با `|` جدا می‌شوند. دسته باید `android`، `web` یا `abfa` باشد. بعد از ساخت پست، شناسه‌اش در پاسخ بات می‌آید و عکس ارسالی همان‌جا به آن وصل می‌شود. بات فقط به شناسه‌های مجاز در گفت‌وگوی خصوصی دسترسی ویرایش می‌دهد.

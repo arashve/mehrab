@@ -10,25 +10,13 @@ import securityImg from '../../assets/images/mehrab_security_monitoring_17964907
 import aiSupportImg from '../../assets/images/mehrab_ai_decision_support_1796490743233.png';
 import upgradeImg from '../../assets/images/mehrab_upgrade_1796490743233.png';
 
-export type GalleryCategoryId = 'all' | 'android' | 'web' | 'abfa';
-export type GalleryPostCategory = Exclude<GalleryCategoryId, 'all'>;
+import type { GalleryCategoryId, GalleryPost } from '../../../shared/content';
+export type { GalleryCategoryId, GalleryPostCategory, GalleryPost } from '../../../shared/content';
 
 export interface GalleryCategoryItem {
   id: GalleryCategoryId;
   label: string;
   icon: string;
-}
-
-export interface GalleryPost {
-  id: string;
-  category: GalleryPostCategory;
-  categoryLabel: string;
-  title: string;
-  summary: string;
-  image: string;
-  imageAlt: string;
-  readTime: string;
-  author: string;
 }
 
 export const GALLERY_PAGE_COPY = {
