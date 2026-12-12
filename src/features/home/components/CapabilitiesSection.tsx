@@ -14,6 +14,7 @@ import {
   SECTION_HEADING,
   SECTION_LEAD,
 } from '../../../shared/styles/tailwind';
+import { SmartImage } from '../../../shared/ui/SmartMedia';
 import {
   HOME_CAPABILITIES_CONTENT,
   type HomeActionTarget,
@@ -26,14 +27,12 @@ interface CapabilitiesSectionProps {
 
 function renderWidgetPreview(card: HomeCapabilityWidgetCardContent) {
   return (
-    <div className={`${EDITORIAL_MEDIA} h-[176px] bg-[var(--md-sys-color-surface-container-high)]`}>
-      <img
-        src={card.image}
-        alt={card.imageAlt}
-        referrerPolicy="no-referrer"
-        className={EDITORIAL_IMAGE}
-      />
-    </div>
+    <SmartImage
+      src={card.image}
+      alt={card.imageAlt}
+      wrapperClassName={`${EDITORIAL_MEDIA} h-[176px] bg-[var(--md-sys-color-surface-container-high)]`}
+      className={EDITORIAL_IMAGE}
+    />
   );
 }
 
@@ -61,14 +60,12 @@ export function CapabilitiesSection({ onAction }: CapabilitiesSectionProps) {
                 className={EDITORIAL_CARD}
               >
                 <md-ripple />
-                <div className={`${EDITORIAL_MEDIA} h-[220px] bg-[var(--md-sys-color-surface-container-high)] sm:h-[250px]`}>
-                  <img
-                    src={card.image}
-                    alt={card.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className={EDITORIAL_IMAGE}
-                  />
-                </div>
+                <SmartImage
+                  src={card.image}
+                  alt={card.imageAlt}
+                  wrapperClassName={`${EDITORIAL_MEDIA} h-[195px] bg-[var(--md-sys-color-surface-container-high)] sm:h-[230px] md:h-[250px]`}
+                  className={EDITORIAL_IMAGE}
+                />
                 <div className={EDITORIAL_BODY}>
                   <span
                     className={`${EDITORIAL_META} ${

@@ -145,10 +145,10 @@ export function SearchDialog({
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: 0.24, ease: M3_EASING.emphasizedDecelerate }}
-          className="fixed top-[62px] bottom-16 inset-x-0 md:inset-y-0 md:left-0 md:right-[88px] z-40 bg-[var(--md-sys-color-surface-container)] flex flex-col overflow-y-auto"
+          className="fixed top-16 bottom-0 inset-x-0 md:inset-y-0 md:left-0 md:right-[88px] z-40 bg-[var(--md-sys-color-surface-container)] flex flex-col overflow-y-auto"
         >
           {/* نوار جستجوی کپسولی تمام‌عرض بالای صفحه مشابه صفحه سرچ متریال ۳ */}
-          <div className="p-2.5 sm:p-4 pb-2 shrink-0">
+          <div className="p-3 sm:p-4 pb-2 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -156,7 +156,7 @@ export function SearchDialog({
                   addRecentSearch(trimmed);
                 }
               }}
-              className="h-14 sm:h-[60px] w-full rounded-full bg-[var(--md-sys-color-surface-container-lowest)] dark:bg-[var(--md-sys-color-surface-container-high)] flex items-center px-6 sm:px-7 gap-3 focus-within:ring-2 focus-within:ring-[var(--md-sys-color-primary)] transition-shadow"
+              className="h-13 sm:h-[60px] w-full rounded-full bg-[var(--md-sys-color-surface-container-lowest)] dark:bg-[var(--md-sys-color-surface-container-high)] flex items-center px-5 sm:px-7 gap-3 focus-within:ring-2 focus-within:ring-[var(--md-sys-color-primary)] transition-shadow"
             >
               <input
                 ref={inputRef}
@@ -164,7 +164,7 @@ export function SearchDialog({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={SEARCH_DIALOG_CONTENT.placeholder}
-                className="w-full bg-transparent text-base sm:text-lg text-[var(--md-sys-color-on-surface)] placeholder:text-[var(--md-sys-color-on-surface-variant)]/75 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="w-full bg-transparent text-sm sm:text-lg text-[var(--md-sys-color-on-surface)] placeholder:text-[var(--md-sys-color-on-surface-variant)]/75 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {query && (
                 <md-icon-button
@@ -182,7 +182,7 @@ export function SearchDialog({
           </div>
 
           {/* بدنه نتایج یا جستجوهای اخیر */}
-          <div className="px-6 sm:px-10 pt-3 pb-10 flex-1 max-w-5xl w-full">
+          <div className="px-4 sm:px-10 pt-3 pb-8 flex-1 max-w-5xl w-full">
             {!trimmed ? (
               <div>
                 <div className="flex items-center justify-between gap-4">

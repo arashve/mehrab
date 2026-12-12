@@ -1,4 +1,5 @@
-import { BRAND_SHELL_COPY, FOOTER_CONTENT, SHARED_ASSETS } from '../content/shell.content';
+import { BRAND_SHELL_COPY, FOOTER_CONTENT } from '../content/shell.content';
+import { SmartImage } from '../ui/SmartMedia';
 
 type FooterTab = 'get-started' | 'gallery';
 
@@ -22,20 +23,21 @@ export function SiteFooter({
     <footer
       id="about"
       aria-label={FOOTER_CONTENT.ariaLabel}
-      className="mt-28 border-t border-[var(--md-sys-color-outline-variant)]/60  [direction:rtl]"
+      className="mt-16 sm:mt-24 lg:mt-28 border-t border-[var(--md-sys-color-outline-variant)]/60 [direction:rtl]"
     >
-      <div className="mx-auto max-w-[1320px] px-5 pb-8 pt-10 sm:px-8 sm:pt-12 md:pb-7">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_repeat(3,minmax(0,1fr))] lg:gap-12">
-          <div className="max-w-[390px]">
+      <div className="mx-auto max-w-[1320px] px-4 pb-8 pt-9 sm:px-8 sm:pt-12 md:pb-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.7fr_repeat(3,minmax(0,1fr))] lg:gap-12">
+          <div className="col-span-2 max-w-[390px] lg:col-span-1">
             <a
               href="#home"
               aria-label={BRAND_SHELL_COPY.homeAriaLabel}
               className="mb-5 inline-flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--md-sys-color-primary)]"
             >
-              <img
+              <SmartImage
                 src="/assets/aistudio/mehrab-logo-mark.png"
                 alt=""
-                className="h-12 w-12 object-contain"
+                wrapperClassName="relative h-12 w-12 overflow-hidden rounded-xl shrink-0"
+                className="h-full w-full object-contain"
               />
               <span className="text-base font-bold text-[var(--md-sys-color-on-surface)]">
                 {BRAND_SHELL_COPY.companyShort}

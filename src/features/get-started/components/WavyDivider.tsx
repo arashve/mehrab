@@ -8,7 +8,7 @@ export function WavyDivider() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="my-12 flex justify-center" aria-hidden="true">
+    <div className="my-8 sm:my-12 flex justify-center" aria-hidden="true">
       <svg
         viewBox="0 0 148 18"
         className="w-36 h-4 text-[var(--md-sys-color-primary)]"

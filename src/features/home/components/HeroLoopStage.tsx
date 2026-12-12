@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { isVideoReady, markVideoReady } from '../../../shared/media/mediaPrefetch';
 import { M3_EASING } from '../../../shared/motion/M3Motion';
+import { VideoStageSkeleton } from '../../../shared/ui/SectionSkeleton';
 import { HOME_HERO_CONTENT } from '../home.content';
 
 const HERO_LOOP_VIDEO_SRC = '/assets/aistudio/mehrab_hero_loop_blue.mp4';
@@ -8,12 +10,18 @@ const HERO_LOOP_VIDEO_SRC = '/assets/aistudio/mehrab_hero_loop_blue.mp4';
 export function HeroLoopStage() {
   const prefersReducedMotion = useReducedMotion();
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  const [videoReady, setVideoReady] = useState(() => isVideoReady(HERO_LOOP_VIDEO_SRC));
   const isPaused = userPaused ?? Boolean(prefersReducedMotion);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      markVideoReady(HERO_LOOP_VIDEO_SRC);
+      setVideoReady(true);
+    }
 
     if (isPaused) {
       video.pause();
@@ -31,12 +39,18 @@ export function HeroLoopStage() {
     }
   }, [isPaused, prefersReducedMotion, userPaused]);
 
+  const markReady = () => {
+    markVideoReady(HERO_LOOP_VIDEO_SRC);
+    setVideoReady(true);
+  };
+
   const handleLoadedMetadata = () => {
     const video = videoRef.current;
     if (!video) return;
     if (prefersReducedMotion && userPaused === null) {
       video.pause();
       video.currentTime = 1.2;
+      markReady();
     }
   };
 
@@ -46,8 +60,12 @@ export function HeroLoopStage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: M3_EASING.emphasizedDecelerate }}
       aria-label={HOME_HERO_CONTENT.stageAriaLabel}
-      className="relative h-[380px] min-h-0 overflow-hidden rounded-[28px] bg-[#3C56B8] lg:h-[516px] lg:rounded-[32px]"
+      className="relative aspect-[160/137] w-full min-h-0 overflow-hidden rounded-[24px] bg-[#3C56B8] sm:aspect-auto sm:h-[360px] sm:rounded-[28px] lg:h-[516px] lg:rounded-[32px]"
     >
+      {!videoReady && (
+        <VideoStageSkeleton darkSurface className="absolute inset-0 z-10 h-full w-full" />
+      )}
+
       <video
         ref={videoRef}
         src={HERO_LOOP_VIDEO_SRC}
@@ -57,8 +75,12 @@ export function HeroLoopStage() {
         playsInline
         preload="auto"
         onLoadedMetadata={handleLoadedMetadata}
+        onLoadedData={markReady}
+        onPlaying={markReady}
         aria-hidden="true"
-        className="block h-full w-full object-contain pointer-events-none select-none"
+        className={`block h-full w-full object-cover sm:object-contain pointer-events-none select-none transition-opacity duration-300 ${
+          videoReady ? 'opacity-100' : 'opacity-0'
+        }`}
       />
 
       <button

@@ -70,16 +70,16 @@ export function GetStartedPage({
   } = GET_STARTED_SECTIONS_CONTENT;
 
   return (
-    <main className={`${PAGE_SHELL} pb-24 md:pb-14`}>
+    <main className={`${PAGE_SHELL} pb-10 md:pb-14`}>
       <GetStartedHero onJumpToSection={jumpToSection} />
 
       <div className="w-full px-3 sm:px-4 pb-3 md:pb-4">
         <section
           aria-label={guideAriaLabel}
-          className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+          className="mt-8 sm:mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
         >
           {/* ستون راست (RTL): محتوای تحریریه ۵ ایستگاه اصلی همراه با جداکننده‌های موج‌دار */}
-          <div className="lg:col-span-6 lg:max-w-[760px] lg:justify-self-end space-y-4">
+          <div className="min-w-0 lg:col-span-6 lg:max-w-[760px] lg:justify-self-end space-y-2 sm:space-y-4">
             {/* ۰۱: معماری یکپارچه و فناوری‌های نوین */}
             <motion.article
               id="overview-tech"
@@ -90,18 +90,22 @@ export function GetStartedPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, ease: M3_EASING.emphasizedDecelerate }}
-              className="scroll-mt-8 py-4"
+              className="scroll-mt-20 lg:scroll-mt-8 py-2 sm:py-4"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
                 {overviewTech.title}
               </h2>
-              <div className="mt-5 space-y-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-8">
+              <div className="mt-3 sm:mt-5 space-y-3 sm:space-y-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-7 sm:leading-8">
                 {overviewTech.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
 
-              <M3ScrollSequence className="mt-7 flex flex-col gap-2.5">
+              <div className="lg:hidden mt-5 h-[220px] sm:h-[280px] w-full">
+                <StickyVisualPane activeSection="overview-tech" compact />
+              </div>
+
+              <M3ScrollSequence className="mt-5 sm:mt-7 flex flex-col gap-2.5">
                 {overviewTech.highlights.map((cap) => (
                   <M3ScrollCard key={cap.id}>
                     <motion.button
@@ -110,10 +114,10 @@ export function GetStartedPage({
                       whileTap={reducedMotion ? undefined : { scale: 0.99 }}
                       transition={M3_EXPRESSIVE_SPRINGS.snappy}
                       onClick={() => jumpToSection(cap.targetSection)}
-                      className="group relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                      className="group relative overflow-hidden w-full rounded-[20px] sm:rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
                     >
                       <md-ripple />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
                           {cap.title} — {cap.category}
                         </div>
@@ -142,18 +146,22 @@ export function GetStartedPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, ease: M3_EASING.emphasizedDecelerate }}
-              className="scroll-mt-8 py-4"
+              className="scroll-mt-20 lg:scroll-mt-8 py-2 sm:py-4"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
                 {webReporting.title}
               </h2>
-              <div className="mt-5 space-y-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-8">
+              <div className="mt-3 sm:mt-5 space-y-3 sm:space-y-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-7 sm:leading-8">
                 {webReporting.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
 
-              <M3ScrollSequence className="mt-6 flex flex-col gap-2.5">
+              <div className="lg:hidden mt-5 h-[220px] sm:h-[280px] w-full">
+                <StickyVisualPane activeSection="web-reporting" compact />
+              </div>
+
+              <M3ScrollSequence className="mt-5 sm:mt-6 flex flex-col gap-2.5">
                 {webReporting.highlights.map((item) => (
                   <M3ScrollCard key={item.title}>
                     <motion.button
@@ -162,10 +170,10 @@ export function GetStartedPage({
                       whileTap={reducedMotion ? undefined : { scale: 0.99 }}
                       transition={M3_EXPRESSIVE_SPRINGS.snappy}
                       onClick={onOpenWebPreview}
-                      className="group relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                      className="group relative overflow-hidden w-full rounded-[20px] sm:rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
                     >
                       <md-ripple />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
                           {item.title}
                         </div>
@@ -194,9 +202,16 @@ export function GetStartedPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, ease: M3_EASING.emphasizedDecelerate }}
-              className="scroll-mt-8 py-4"
+              className="scroll-mt-20 lg:scroll-mt-8 py-2 sm:py-4"
             >
-              <RoleGuideBlock onOpenAppPreview={onOpenAppPreview} />
+              <RoleGuideBlock
+                onOpenAppPreview={onOpenAppPreview}
+                mobileStage={
+                  <div className="lg:hidden mt-5 h-[220px] sm:h-[280px] w-full">
+                    <StickyVisualPane activeSection="android-field" compact />
+                  </div>
+                }
+              />
             </motion.article>
 
             <WavyDivider />
@@ -211,16 +226,20 @@ export function GetStartedPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, ease: M3_EASING.emphasizedDecelerate }}
-              className="scroll-mt-8 py-4"
+              className="scroll-mt-20 lg:scroll-mt-8 py-2 sm:py-4"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
                 {gisCustomization.title}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-8">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-7 sm:leading-8">
                 {gisCustomization.lead}
               </p>
 
-              <M3ScrollSequence className="mt-6 flex flex-col gap-2.5">
+              <div className="lg:hidden mt-5 h-[220px] sm:h-[280px] w-full">
+                <StickyVisualPane activeSection="gis-customization" compact />
+              </div>
+
+              <M3ScrollSequence className="mt-5 sm:mt-6 flex flex-col gap-2.5">
                 {gisCustomization.portalHighlights.map((item) => (
                   <M3ScrollCard key={item.title}>
                     <motion.button
@@ -229,10 +248,10 @@ export function GetStartedPage({
                       whileTap={reducedMotion ? undefined : { scale: 0.99 }}
                       transition={M3_EXPRESSIVE_SPRINGS.snappy}
                       onClick={onOpenWebPreview}
-                      className="relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                      className="relative overflow-hidden w-full rounded-[20px] sm:rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
                     >
                       <md-ripple />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
                           {item.title}
                         </div>
@@ -261,16 +280,20 @@ export function GetStartedPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, ease: M3_EASING.emphasizedDecelerate }}
-              className="scroll-mt-8 py-4"
+              className="scroll-mt-20 lg:scroll-mt-8 py-2 sm:py-4"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--md-sys-color-on-surface)]">
                 {securityMonitoring.title}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-8">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-7 sm:leading-8">
                 {securityMonitoring.lead}
               </p>
 
-              <M3ScrollSequence className="mt-6 flex flex-col gap-2.5">
+              <div className="lg:hidden mt-5 h-[220px] sm:h-[280px] w-full">
+                <StickyVisualPane activeSection="security-monitoring" compact />
+              </div>
+
+              <M3ScrollSequence className="mt-5 sm:mt-6 flex flex-col gap-2.5">
                 {securityMonitoring.highlights.map((item) => (
                   <M3ScrollCard key={item.title}>
                     <motion.button
@@ -279,10 +302,10 @@ export function GetStartedPage({
                       whileTap={reducedMotion ? undefined : { scale: 0.99 }}
                       transition={M3_EXPRESSIVE_SPRINGS.snappy}
                       onClick={onOpenAppPreview}
-                      className="relative overflow-hidden w-full rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-4 flex items-center justify-between gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                      className="relative overflow-hidden w-full rounded-[20px] sm:rounded-[22px] hover:rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-surface-container)] p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 text-right transition-[border-radius,background-color] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
                     >
                       <md-ripple />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-[var(--md-sys-color-on-surface)]">
                           {item.title}
                         </div>
@@ -304,10 +327,10 @@ export function GetStartedPage({
                     whileTap={reducedMotion ? undefined : { scale: 0.985 }}
                     transition={M3_EXPRESSIVE_SPRINGS.spatial}
                     onClick={onContactClick}
-                    className="group relative overflow-hidden w-full rounded-[24px] hover:rounded-[30px] bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] p-5 flex items-center justify-between gap-4 text-right cursor-pointer transition-[border-radius] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+                    className="group relative overflow-hidden w-full rounded-[22px] sm:rounded-[24px] hover:rounded-[30px] bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 text-right cursor-pointer transition-[border-radius] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
                   >
                     <md-ripple />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-sm font-bold">
                         {securityMonitoring.contactBanner.title}
                       </div>
@@ -324,10 +347,10 @@ export function GetStartedPage({
             </motion.article>
           </div>
 
-          {/* ستون چپ (RTL): پنل تصویری چسبان همگام با اسکرول */}
+          {/* ستون چپ (RTL): پنل تصویری چسبان همگام با اسکرول در دسکتاپ */}
           <aside
             aria-label="موشن‌گرافی همگام با بخش فعال"
-            className="lg:col-span-6 lg:sticky lg:top-3 h-[460px] sm:h-[500px] lg:h-[calc(100dvh-24px)]"
+            className="hidden lg:block lg:col-span-6 lg:sticky lg:top-3 lg:h-[calc(100dvh-24px)]"
           >
             <StickyVisualPane activeSection={activeSection} />
           </aside>

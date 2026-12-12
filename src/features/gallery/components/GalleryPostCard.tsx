@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import {
   EDITORIAL_CARD,
   EDITORIAL_IMAGE,
   EDITORIAL_MEDIA,
 } from '../../../shared/styles/tailwind';
+import { SmartImage } from '../../../shared/ui/SmartMedia';
 import type { GalleryPost } from '../gallery.content';
 
 interface GalleryPostCardProps {
@@ -12,7 +12,6 @@ interface GalleryPostCardProps {
 }
 
 export function GalleryPostCard({ post, onSelect }: GalleryPostCardProps) {
-  const [imageError, setImageError] = useState(false);
   const categoryIcon =
     post.category === 'android' ? 'android' : post.category === 'web' ? 'language' : 'water_drop';
 
@@ -24,25 +23,19 @@ export function GalleryPostCard({ post, onSelect }: GalleryPostCardProps) {
     >
       <md-ripple />
 
-      {/* رسانه تمام‌عرض با رنگ جایگزین از پالت پویا */}
-      <div
-        className={`${EDITORIAL_MEDIA} aspect-[16/10] bg-[var(--md-sys-color-surface-container-high)]`}
-      >
-        {!imageError ? (
-          <img
-            src={post.image}
-            alt={post.imageAlt}
-            referrerPolicy="no-referrer"
-            onError={() => setImageError(true)}
-            className={EDITORIAL_IMAGE}
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-[var(--md-sys-color-on-surface-variant)]">
+      {/* رسانه تمام‌عرض همراه با اسکلتون شیمر متریال ۳ */}
+      <SmartImage
+        src={post.image}
+        alt={post.imageAlt}
+        wrapperClassName={`${EDITORIAL_MEDIA} aspect-[16/10] bg-[var(--md-sys-color-surface-container-high)]`}
+        className={EDITORIAL_IMAGE}
+        fallback={
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-[var(--md-sys-color-on-surface-variant)] bg-[var(--md-sys-color-surface-container-high)]">
             <md-icon className="text-3xl opacity-80">image</md-icon>
             <span className="text-xs font-semibold line-clamp-1">{post.title}</span>
           </div>
-        )}
-      </div>
+        }
+      />
 
       <div className="flex flex-1 flex-col justify-between gap-3 px-4 py-4">
         <div className="space-y-2.5">

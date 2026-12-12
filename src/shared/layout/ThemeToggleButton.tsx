@@ -35,7 +35,7 @@ export function ThemeToggleButton({
       title={title}
       aria-pressed={isDark}
       onClick={handleClick}
-      className="relative grid h-12 w-12 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border border-[var(--md-sys-color-outline)] bg-transparent text-[var(--md-sys-color-on-surface)] transition-[background-color,transform] duration-200 hover:bg-[var(--md-sys-color-surface-container-high)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+      className="relative grid h-11 w-11 md:h-12 md:w-12 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border border-[var(--md-sys-color-outline)] bg-transparent text-[var(--md-sys-color-on-surface)] transition-[background-color,transform] duration-200 hover:bg-[var(--md-sys-color-surface-container-high)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
     >
       <md-ripple />
       <md-focus-ring />

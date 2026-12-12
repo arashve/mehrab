@@ -64,7 +64,7 @@ export function GalleryPage() {
   return (
     <main
       aria-label={GALLERY_PAGE_COPY.sectionAriaLabel}
-      className={`${PAGE_SHELL} min-h-screen pb-20 md:pb-8`}
+      className={`${PAGE_SHELL} min-h-screen pb-10 md:pb-8`}
     >
       <AnimatePresence mode="wait">
         {selectedPost ? (
@@ -101,10 +101,10 @@ export function GalleryPage() {
               transition={{ duration: 0.28, ease: M3_EASING.emphasizedDecelerate }}
               className="min-w-0 flex-1"
             >
-              <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:gap-8 lg:px-10">
+              <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-5 sm:gap-6 px-3 py-4 sm:px-6 sm:py-8 lg:gap-8 lg:px-10">
                 <section
                   aria-label={GALLERY_PAGE_COPY.sidebarAriaLabel}
-                  className="flex flex-col gap-4 rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] px-4 py-5 sm:px-6 lg:hidden"
+                  className="flex flex-col gap-3 rounded-[22px] sm:rounded-[24px] bg-[var(--md-sys-color-surface-container-low)] px-4 py-4 sm:px-6 sm:py-5 lg:hidden"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="m-0 text-base font-bold text-[var(--md-sys-color-on-surface)]">

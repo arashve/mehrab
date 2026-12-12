@@ -301,24 +301,46 @@ md-text-button[has-icon]:not([trailing-icon]) {
   align-items: center;
   justify-content: center;
   width: max-content;
-  min-width: 168px;
-  height: 80px;
-  min-height: 80px;
+  min-width: 144px;
+  height: 56px;
+  min-height: 56px;
   border: 0;
   border-radius: 9999px;
-  padding: 0 48px;
+  padding: 0 28px;
   box-sizing: border-box;
   overflow: hidden;
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
   font-family: var(--md-ref-typeface-plain);
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 80px;
+  line-height: 56px;
   white-space: nowrap;
   text-align: center;
   direction: rtl;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .hero-primary-btn {
+    min-width: 156px;
+    height: 66px;
+    min-height: 66px;
+    padding: 0 38px;
+    font-size: 18px;
+    line-height: 66px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-primary-btn {
+    min-width: 168px;
+    height: 80px;
+    min-height: 80px;
+    padding: 0 48px;
+    font-size: 20px;
+    line-height: 80px;
+  }
 }
 
 .hero-primary-btn[has-icon]:not([trailing-icon]) {
@@ -401,9 +423,53 @@ html.theme-transition-active *::after {
   }
 }
 
+/* اسکلتون شیمر با انیمیشن کامپوزیتور GPU هماهنگ با تم روشن و تاریک */
+.m3-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.m3-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 72%, transparent) 48%,
+    transparent 100%
+  );
+  animation: m3-shimmer-sweep 1.45s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  pointer-events: none;
+}
+
+.dark .m3-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--md-sys-color-surface-bright) 58%, transparent) 48%,
+    transparent 100%
+  );
+}
+
+@keyframes m3-shimmer-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .m3-shimmer::after {
+    animation: none;
+    display: none;
   }
   *,
   *::before,

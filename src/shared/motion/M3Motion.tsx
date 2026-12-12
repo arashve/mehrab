@@ -229,7 +229,7 @@ export function M3ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: '100% 50%' }}
-      className="fixed top-0 left-0 right-0 md:right-[88px] h-[3px] z-50 bg-[var(--md-sys-color-primary)] pointer-events-none"
+      className="fixed top-0 left-0 right-0 md:right-[88px] h-[3px] z-[60] bg-[var(--md-sys-color-primary)] pointer-events-none"
     />
   );
 }

@@ -18,7 +18,7 @@ export function GalleryCategoryFilters({
   return (
     <md-chip-set
       aria-label={GALLERY_PAGE_COPY.sidebarAriaLabel}
-      className="flex flex-wrap gap-2 [--md-filter-chip-label-text-font:var(--md-ref-typeface-plain)]"
+      className="flex flex-nowrap overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 gap-2 [--md-filter-chip-label-text-font:var(--md-ref-typeface-plain)]"
     >
       {GALLERY_CATEGORIES.map((category) => (
         <md-filter-chip
@@ -26,7 +26,7 @@ export function GalleryCategoryFilters({
           label={`${category.label} · ${counts[category.id].toLocaleString('fa-IR')}`}
           selected={activeCategory === category.id}
           onClick={() => onSelectCategory(category.id)}
-          className="[--md-filter-chip-container-shape:16px]"
+          className="shrink-0 [--md-filter-chip-container-shape:16px]"
         >
           <md-icon slot="icon">{category.icon}</md-icon>
         </md-filter-chip>

@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'motion/react';
 import { M3_EASING } from '../../../shared/motion/M3Motion';
+import { SmartImage } from '../../../shared/ui/SmartMedia';
 import { GALLERY_PAGE_COPY, type GalleryPost } from '../gallery.content';
 
 interface GalleryPostDetailProps {
@@ -24,7 +24,6 @@ export function GalleryPostDetail({
   onPrevious,
   onNext,
 }: GalleryPostDetailProps) {
-  const [imageError, setImageError] = useState(false);
   const categoryIcon =
     post.category === 'android' ? 'android' : post.category === 'web' ? 'language' : 'water_drop';
 
@@ -35,7 +34,7 @@ export function GalleryPostDetail({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.32, ease: M3_EASING.emphasizedDecelerate }}
       aria-label={post.title}
-      className="mx-auto flex w-full max-w-[1120px] flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
+      className="mx-auto flex w-full max-w-[1120px] flex-col gap-4 sm:gap-5 px-3.5 py-4 sm:px-6 sm:py-8 lg:px-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <md-text-button onClick={onBack}>
@@ -47,26 +46,23 @@ export function GalleryPostDetail({
         </span>
       </div>
 
-      <article className="overflow-hidden rounded-[28px] bg-[var(--md-sys-color-surface-container-low)] sm:rounded-[32px]">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--md-sys-color-primary-container)]">
-          {!imageError ? (
-            <img
-              src={post.image}
-              alt={post.imageAlt}
-              referrerPolicy="no-referrer"
-              onError={() => setImageError(true)}
-              className="block h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-[var(--md-sys-color-on-primary-container)]">
+      <article className="overflow-hidden rounded-[22px] bg-[var(--md-sys-color-surface-container-low)] sm:rounded-[32px]">
+        <SmartImage
+          src={post.image}
+          alt={post.imageAlt}
+          priority
+          wrapperClassName="relative aspect-[16/9] w-full overflow-hidden bg-[var(--md-sys-color-primary-container)]"
+          className="block h-full w-full object-cover"
+          fallback={
+            <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-[var(--md-sys-color-on-primary-container)] bg-[var(--md-sys-color-primary-container)]">
               <md-icon className="text-5xl">image</md-icon>
               <span className="font-semibold">{post.title}</span>
             </div>
-          )}
-        </div>
+          }
+        />
 
-        <div className="flex flex-col gap-5 px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)]">
+        <div className="flex flex-col gap-4 sm:gap-5 px-4 py-5 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-medium text-[var(--md-sys-color-on-surface-variant)]">
             <span className="inline-flex min-h-9 items-center gap-2 rounded-full bg-[var(--md-sys-color-secondary-container)] px-3 text-xs font-semibold text-[var(--md-sys-color-on-secondary-container)]">
               <md-icon className="text-base">{categoryIcon}</md-icon>
               {post.categoryLabel}
@@ -77,10 +73,10 @@ export function GalleryPostDetail({
             </span>
           </div>
 
-          <h1 className="m-0 max-w-4xl text-2xl font-bold leading-[1.5] text-[var(--md-sys-color-on-surface)] sm:text-3xl lg:text-4xl">
+          <h1 className="m-0 max-w-4xl text-xl font-bold leading-[1.5] text-[var(--md-sys-color-on-surface)] sm:text-3xl lg:text-4xl">
             {post.title}
           </h1>
-          <p className="m-0 max-w-4xl text-base leading-[1.9] text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
+          <p className="m-0 max-w-4xl text-sm leading-[1.9] text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
             {post.summary}
           </p>
 
@@ -93,7 +89,7 @@ export function GalleryPostDetail({
         </div>
       </article>
 
-      <nav aria-label="پیمایش مطالب گالری" className="flex items-center justify-between gap-3">
+      <nav aria-label="پیمایش مطالب گالری" className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <md-outlined-button disabled={!hasPrevious} onClick={onPrevious}>
           <md-icon slot="icon">arrow_forward</md-icon>
           {GALLERY_PAGE_COPY.previousLabel}

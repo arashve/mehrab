@@ -45,11 +45,11 @@ export function ContactDialog({
       ref={dialogRef}
       style={{ maxWidth: '520px', width: 'calc(100vw - 32px)' }}
     >
-      <div slot="headline" className="flex items-center justify-between gap-4 w-full">
-        <span className="text-lg font-bold text-[var(--md-sys-color-on-surface)]">
+      <div slot="headline" className="flex items-center justify-between gap-3 sm:gap-4 w-full">
+        <span className="min-w-0 flex-1 truncate text-base sm:text-lg font-bold text-[var(--md-sys-color-on-surface)]">
           {CONTACT_DIALOG_CONTENT.title}
         </span>
-        <md-icon-button aria-label="بستن" onClick={onClose}>
+        <md-icon-button aria-label="بستن" onClick={onClose} className="shrink-0">
           <md-icon>close</md-icon>
         </md-icon-button>
       </div>
@@ -99,7 +99,7 @@ export function ContactDialog({
         )}
       </form>
 
-      <div slot="actions" className="flex items-center gap-2">
+      <div slot="actions" className="flex flex-wrap items-center justify-end gap-2">
         <md-text-button onClick={onClose}>{CONTACT_DIALOG_CONTENT.cancelLabel}</md-text-button>
         <md-filled-button
           onClick={() => {

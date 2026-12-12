@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { GetStartedPage } from './features/get-started/GetStartedPage';
 import { HomePage } from './features/home/HomePage';
-import { GalleryPage } from './features/gallery/GalleryPage';
 import { BRAND_SHELL_COPY, type NavTabId } from './shared/content/shell.content';
 import {
   AppPreviewDialog,
@@ -13,8 +11,22 @@ import {
 } from './shared/dialogs';
 import { NavigationRail } from './shared/layout/NavigationRail';
 import type { ThemeRevealOrigin } from './shared/layout/ThemeToggleButton';
+import { scheduleBackgroundMediaPrefetch } from './shared/media/mediaPrefetch';
 import { M3_EASING, M3ScrollProgress } from './shared/motion/M3Motion';
 import { applyMaterialBlueTheme } from './shared/theme/materialBlueTheme';
+import { PageSkeleton } from './shared/ui/SectionSkeleton';
+
+const GetStartedPage = lazy(() =>
+  import('./features/get-started/GetStartedPage').then((mod) => ({
+    default: mod.GetStartedPage,
+  })),
+);
+
+const GalleryPage = lazy(() =>
+  import('./features/gallery/GalleryPage').then((mod) => ({
+    default: mod.GalleryPage,
+  })),
+);
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -45,6 +57,10 @@ export default function App() {
       // خطاهای دسترسی به حافظه مرورگر نادیده گرفته می‌شوند
     }
   }, [isDark]);
+
+  useEffect(() => {
+    scheduleBackgroundMediaPrefetch();
+  }, []);
 
   const handleSelectTab = useCallback((tab: NavTabId) => {
     setSearchOpen(false);
@@ -130,15 +146,21 @@ export default function App() {
           )}
 
           {activeTab === 'get-started' && (
-            <GetStartedPage
-              key="tab-get-started"
-              onContactClick={() => setContactOpen(true)}
-              onOpenAppPreview={() => setAppPreviewOpen(true)}
-              onOpenWebPreview={() => setWebPreviewOpen(true)}
-            />
+            <Suspense fallback={<PageSkeleton variant="get-started" />}>
+              <GetStartedPage
+                key="tab-get-started"
+                onContactClick={() => setContactOpen(true)}
+                onOpenAppPreview={() => setAppPreviewOpen(true)}
+                onOpenWebPreview={() => setWebPreviewOpen(true)}
+              />
+            </Suspense>
           )}
 
-          {activeTab === 'gallery' && <GalleryPage key="tab-gallery" />}
+          {activeTab === 'gallery' && (
+            <Suspense fallback={<PageSkeleton variant="gallery" />}>
+              <GalleryPage key="tab-gallery" />
+            </Suspense>
+          )}
         </div>
 
         <ContactDialog
@@ -184,7 +206,7 @@ export default function App() {
                 duration: 0.32,
                 ease: M3_EASING.emphasizedDecelerate,
               }}
-              className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-6 sm:right-auto z-50 max-w-md rounded-2xl bg-[var(--md-sys-color-inverse-surface)] text-[var(--md-sys-color-inverse-on-surface)] px-5 py-3.5 text-sm flex items-center justify-between gap-4"
+              className="fixed bottom-5 md:bottom-6 left-4 right-4 sm:left-6 sm:right-auto z-50 max-w-md rounded-2xl bg-[var(--md-sys-color-inverse-surface)] text-[var(--md-sys-color-inverse-on-surface)] px-5 py-3.5 text-sm flex items-center justify-between gap-4"
             >
               <span>{snackbar}</span>
               <button
