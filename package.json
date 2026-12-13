@@ -9,6 +9,9 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:arvan-static": "ARVAN_STATIC_BUILD=1 vite build --mode arvan-static --outDir dist/arvan-static",
+    "package:arvan-static": "npm run build:arvan-static && cd dist/arvan-static && zip -qr ../mehrab-arvan-static.zip .",
+    "package:arvan-edge": "npm run build:arvan-static && node scripts/package-arvan-edge.mjs",
     "preview": "npm run build && vite preview",
     "deploy": "npm run build && wrangler deploy",
     "lint": "tsc --noEmit && tsc --noEmit -p worker/tsconfig.json",

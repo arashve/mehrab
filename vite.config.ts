@@ -6,13 +6,14 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 const projectDirectory = import.meta.dirname;
+const arvanStaticBuild = process.env.ARVAN_STATIC_BUILD === '1';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      cloudflare({ viteEnvironment: { name: 'worker' } }),
+      ...(!arvanStaticBuild ? [cloudflare({ viteEnvironment: { name: 'worker' } })] : []),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -20,7 +21,7 @@ export default defineConfig(() => {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error) {
+          if (error || arvanStaticBuild) {
             return;
           }
           const distDir = path.resolve(projectDirectory, 'dist');
