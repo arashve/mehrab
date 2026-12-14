@@ -69,7 +69,8 @@ export function scheduleBackgroundMediaPrefetch(): void {
   if (idlePrefetchScheduled || typeof window === 'undefined') return;
   idlePrefetchScheduled = true;
 
-  prefetchMediaUrl('/assets/aistudio/mehrab_hero_loop_blue.mp4');
+  prefetchImage('/assets/home/hero-android.jpg');
+  prefetchImage('/assets/home/hero-web.jpg');
   CRITICAL_HOME_IMAGES.forEach(prefetchImage);
 
   const warmSecondary = () => {
@@ -85,7 +86,8 @@ export function scheduleBackgroundMediaPrefetch(): void {
 
 export function prefetchRouteOnIntent(tab: NavTabId): void {
   if (tab === 'home') {
-    prefetchMediaUrl('/assets/aistudio/mehrab_hero_loop_blue.mp4');
+    prefetchImage('/assets/home/hero-android.jpg');
+    prefetchImage('/assets/home/hero-web.jpg');
     CRITICAL_HOME_IMAGES.forEach(prefetchImage);
     return;
   }

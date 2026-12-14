@@ -4,6 +4,7 @@ import {
   hexFromArgb,
   MaterialDynamicColors,
   SchemeTonalSpot,
+  TonalPalette,
 } from '@material/material-color-utilities';
 
 /**
@@ -11,6 +12,8 @@ import {
  * با تغییر این کد رنگ، تمام ۳۸ توکن روشن و تاریک متریال ۳ به‌صورت خودکار محاسبه می‌شوند.
  */
 export const MEHRAB_BLUE_SEED_HEX = '#3F51B5';
+
+export const MEHRAB_SECONDARY_HEX = '#CCC2DC';
 
 export type MaterialColorTokens = Record<`--md-sys-color-${string}`, string>;
 
@@ -26,6 +29,9 @@ export function buildMaterialBlueTokens(
   const seedHct = Hct.fromInt(argbFromHex(seedHex));
   const scheme = new SchemeTonalSpot(seedHct, isDark, 0);
 
+  const secondary = TonalPalette.fromInt(argbFromHex(MEHRAB_SECONDARY_HEX));
+  const secondaryTone = (tone: number) => hexFromArgb(secondary.tone(tone));
+
   return {
     '--md-sys-color-primary': hexFromArgb(dynamicColors.primary().getArgb(scheme)),
     '--md-sys-color-on-primary': hexFromArgb(dynamicColors.onPrimary().getArgb(scheme)),
@@ -36,14 +42,14 @@ export function buildMaterialBlueTokens(
     '--md-sys-color-on-primary-fixed': hexFromArgb(dynamicColors.onPrimaryFixed().getArgb(scheme)),
     '--md-sys-color-on-primary-fixed-variant': hexFromArgb(dynamicColors.onPrimaryFixedVariant().getArgb(scheme)),
 
-    '--md-sys-color-secondary': hexFromArgb(dynamicColors.secondary().getArgb(scheme)),
-    '--md-sys-color-on-secondary': hexFromArgb(dynamicColors.onSecondary().getArgb(scheme)),
-    '--md-sys-color-secondary-container': hexFromArgb(dynamicColors.secondaryContainer().getArgb(scheme)),
-    '--md-sys-color-on-secondary-container': hexFromArgb(dynamicColors.onSecondaryContainer().getArgb(scheme)),
-    '--md-sys-color-secondary-fixed': hexFromArgb(dynamicColors.secondaryFixed().getArgb(scheme)),
-    '--md-sys-color-secondary-fixed-dim': hexFromArgb(dynamicColors.secondaryFixedDim().getArgb(scheme)),
-    '--md-sys-color-on-secondary-fixed': hexFromArgb(dynamicColors.onSecondaryFixed().getArgb(scheme)),
-    '--md-sys-color-on-secondary-fixed-variant': hexFromArgb(dynamicColors.onSecondaryFixedVariant().getArgb(scheme)),
+    '--md-sys-color-secondary': MEHRAB_SECONDARY_HEX,
+    '--md-sys-color-on-secondary': secondaryTone(20),
+    '--md-sys-color-secondary-container': secondaryTone(isDark ? 30 : 90),
+    '--md-sys-color-on-secondary-container': secondaryTone(isDark ? 90 : 30),
+    '--md-sys-color-secondary-fixed': secondaryTone(90),
+    '--md-sys-color-secondary-fixed-dim': MEHRAB_SECONDARY_HEX,
+    '--md-sys-color-on-secondary-fixed': secondaryTone(10),
+    '--md-sys-color-on-secondary-fixed-variant': secondaryTone(30),
 
     '--md-sys-color-tertiary': hexFromArgb(dynamicColors.tertiary().getArgb(scheme)),
     '--md-sys-color-on-tertiary': hexFromArgb(dynamicColors.onTertiary().getArgb(scheme)),

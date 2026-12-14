@@ -84,14 +84,14 @@
   --md-sys-color-on-primary-fixed: #001b3d;
   --md-sys-color-on-primary-fixed-variant: #1b467d;
 
-  --md-sys-color-secondary: #555f71;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #d9e3f8;
-  --md-sys-color-on-secondary-container: #3e4758;
-  --md-sys-color-secondary-fixed: #d9e3f8;
-  --md-sys-color-secondary-fixed-dim: #bdc7dc;
-  --md-sys-color-on-secondary-fixed: #121c2b;
-  --md-sys-color-on-secondary-fixed-variant: #3e4758;
+  --md-sys-color-secondary: #ccc2dc;
+  --md-sys-color-on-secondary: #352d41;
+  --md-sys-color-secondary-container: #e9dff8;
+  --md-sys-color-on-secondary-container: #4b4358;
+  --md-sys-color-secondary-fixed: #e9dff8;
+  --md-sys-color-secondary-fixed-dim: #ccc2dc;
+  --md-sys-color-on-secondary-fixed: #201a2c;
+  --md-sys-color-on-secondary-fixed-variant: #4b4358;
 
   --md-sys-color-tertiary: #6f5675;
   --md-sys-color-on-tertiary: #ffffff;
@@ -175,10 +175,10 @@
   --md-sys-color-primary-container: #1b467d;
   --md-sys-color-on-primary-container: #DEE0FF;
 
-  --md-sys-color-secondary: #bdc7dc;
-  --md-sys-color-on-secondary: #283141;
-  --md-sys-color-secondary-container: #3e4758;
-  --md-sys-color-on-secondary-container: #d9e3f8;
+  --md-sys-color-secondary: #ccc2dc;
+  --md-sys-color-on-secondary: #352d41;
+  --md-sys-color-secondary-container: #4b4358;
+  --md-sys-color-on-secondary-container: #e9dff8;
 
   --md-sys-color-tertiary: #dbbce1;
   --md-sys-color-on-tertiary: #3e2845;
