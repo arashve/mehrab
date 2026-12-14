@@ -19,19 +19,23 @@ export function TechnologyGrid({ items, active }: TechnologyGridProps) {
   const spring = reducedMotion ? { duration: 0 } : M3_EXPRESSIVE_SPRINGS.spatial;
 
   return (
-    <motion.div
+    <div
       aria-label="قابلیت‌های فناوری مهرآب"
-      animate={active && !reducedMotion ? { scale: 1.012 } : { scale: 1 }}
-      transition={spring}
-      className="relative h-65 w-full shrink-0 overflow-hidden rounded-[28px] bg-[#dbe3ff]"
+      className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-[28px] bg-[#dbe3ff] sm:h-[288px]"
     >
-      <SmartImage
-        src="/assets/aistudio/mehrab-blue-sculptures.jpeg"
-        alt="اشکال انتزاعی آبی؛ نماد پلتفرم هوشمند، امن و توسعه‌پذیر مهرآب"
-        wrapperClassName="h-full w-full overflow-hidden"
-        className="h-full w-full object-cover"
-        priority
-      />
+      <motion.div
+        animate={active && !reducedMotion ? { scale: 1.02 } : { scale: 1 }}
+        transition={spring}
+        className="h-full w-full"
+      >
+        <SmartImage
+          src="/assets/aistudio/mehrab-blue-sculptures.jpeg"
+          alt="اشکال انتزاعی آبی؛ نماد پلتفرم هوشمند، امن و توسعه‌پذیر مهرآب"
+          wrapperClassName="h-full w-full overflow-hidden"
+          className="h-full w-full object-cover"
+          priority
+        />
+      </motion.div>
 
       <div className="sr-only">
         {items.map((item) => (
@@ -40,6 +44,6 @@ export function TechnologyGrid({ items, active }: TechnologyGridProps) {
           </span>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

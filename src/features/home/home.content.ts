@@ -96,6 +96,7 @@ export const HOME_PRODUCTS_CONTENT = {
   showcase: {
     provinceLabel: 'استان همراه مهرآب',
     provinceTags: ['خدمات مشترکین', 'وصول مطالبات', 'عملیات میدانی'],
+    provinceHighlightSubtitle: 'پیگیری و تسویه برخط',
     technologyTitle: 'هوشمند، امن و آماده توسعه',
     technologyDescription: 'چهار قابلیت در کنار هم؛ برای مدیریت دقیق‌تر داده‌ها، تصمیم‌ها و عملیات.',
     technologyAction: 'آشنایی با قابلیت‌ها',

@@ -41,20 +41,73 @@ export function ProductsSection({ onAction }: ProductsSectionProps) {
             onBlur={() => setFocused(false)}
             className={`${cardClass} grid bg-[var(--md-sys-color-surface-container-low)] md:grid-cols-2`}
           >
-            <div className="flex min-h-[230px] items-center justify-center gap-5 rounded-[28px] bg-[var(--md-sys-color-secondary-container)]/60 px-6 py-8 sm:gap-8 md:min-h-[280px]" aria-hidden="true">
-              <div className="flex min-w-0 flex-col gap-2 text-xs sm:text-sm">
-                {showcase.provinceTags.map((tag, index) => (
-                  <span key={tag} className={`rounded-xl px-4 py-2.5 ${index === 0 ? 'bg-[var(--md-sys-color-on-secondary-container)] text-[var(--md-sys-color-secondary-container)]' : index === 1 ? 'border border-[var(--md-sys-color-outline)] text-[var(--md-sys-color-on-secondary-container)]' : 'bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface-variant)]'}`}>{tag}</span>
-                ))}
+            <div
+              className="flex min-h-[230px] items-center justify-center gap-5 rounded-[28px] bg-[#ece8f5] px-6 py-8 dark:bg-[var(--md-sys-color-secondary-container)]/50 sm:gap-7 md:min-h-[280px]"
+              aria-hidden="true"
+            >
+              <div className="flex w-[190px] shrink-0 flex-col gap-1.5 sm:w-[224px]">
+                {showcase.provinceTags.map((tag, index) => {
+                  if (index === 0) {
+                    return (
+                      <span
+                        key={tag}
+                        className="flex items-center rounded-full bg-[#625489] px-4 py-2 text-right text-xs font-medium leading-tight text-white dark:bg-[var(--md-sys-color-primary)] dark:text-[var(--md-sys-color-on-primary)] sm:px-5 sm:text-[13px]"
+                      >
+                        {tag}
+                      </span>
+                    );
+                  }
+
+                  if (index === 1) {
+                    return (
+                      <div
+                        key={tag}
+                        className="flex flex-col justify-center rounded-[14px] border border-[#6e6978] bg-transparent px-4 py-2.5 text-right dark:border-[var(--md-sys-color-outline)] sm:px-5 sm:py-3"
+                      >
+                        <span className="text-xs font-medium leading-snug text-[#1d1b20] dark:text-[var(--md-sys-color-on-surface)] sm:text-[13px]">
+                          {tag}
+                        </span>
+                        <span className="mt-0.5 text-[11px] font-normal leading-snug text-[#49454f] dark:text-[var(--md-sys-color-on-surface-variant)]">
+                          {showcase.provinceHighlightSubtitle}
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <span
+                      key={tag}
+                      className="flex items-center rounded-[14px] bg-[#e5d8ff] px-4 py-3 text-right text-xs font-medium leading-tight text-[#211a31] dark:bg-[var(--md-sys-color-tertiary-container)] dark:text-[var(--md-sys-color-on-tertiary-container)] sm:px-5 sm:text-[13px]"
+                    >
+                      {tag}
+                    </span>
+                  );
+                })}
               </div>
-              <div className="flex shrink-0 flex-col items-center gap-3">
-                <span className="text-xs text-[var(--md-sys-color-on-secondary-container)]">{showcase.provinceLabel}</span>
-                <span className="block h-[1em] overflow-hidden text-[100px] font-medium leading-none text-[var(--md-sys-color-on-secondary-container)] sm:text-[120px]" dir="ltr">
+              <div className="flex shrink-0 flex-col items-center gap-1">
+                <span className="text-xs font-normal tracking-wide text-[#49454f] dark:text-[var(--md-sys-color-on-secondary-container)] sm:text-sm">
+                  {showcase.provinceLabel}
+                </span>
+                <span
+                  className="block h-[1em] overflow-hidden text-[76px] font-normal leading-none text-[#49454f] dark:text-[var(--md-sys-color-on-secondary-container)] sm:text-[88px]"
+                  dir="ltr"
+                >
                   {animateNumber ? (
-                    <motion.span className="block" initial={{ y: 0 }} animate={{ y: '-88.8888889%' }} transition={{ duration: 0.9, ease: M3_EASING.emphasizedDecelerate }}>
-                      {Array.from({ length: 9 }, (_, number) => <span className="block h-[1em]" key={number}>{number.toLocaleString('fa-IR')}</span>)}
+                    <motion.span
+                      className="block"
+                      initial={{ y: 0 }}
+                      animate={{ y: '-88.8888889%' }}
+                      transition={{ duration: 0.9, ease: M3_EASING.emphasizedDecelerate }}
+                    >
+                      {Array.from({ length: 9 }, (_, number) => (
+                        <span className="block h-[1em]" key={number}>
+                          {number.toLocaleString('fa-IR')}
+                        </span>
+                      ))}
                     </motion.span>
-                  ) : '۸'}
+                  ) : (
+                    '۸'
+                  )}
                 </span>
               </div>
             </div>
@@ -67,7 +120,7 @@ export function ProductsSection({ onAction }: ProductsSectionProps) {
           </button>
         </M3ScrollCard>
 
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-2.5 md:grid-cols-2">
           <M3ScrollCard className="h-full">
             <button
               type="button"
@@ -88,7 +141,7 @@ export function ProductsSection({ onAction }: ProductsSectionProps) {
           </M3ScrollCard>
           <M3ScrollCard className="h-full">
             <button type="button" onClick={() => onAction('contact')} className={`${cardClass} flex h-full flex-col bg-[var(--md-sys-color-surface-container-low)] hover:bg-[var(--md-sys-color-secondary-container)]/60 focus-visible:bg-[var(--md-sys-color-secondary-container)]/60 motion-safe:transition-colors motion-safe:duration-300`}>
-              <SmartImage src="/assets/home/services-brand-banner.png" alt="نشان مهرآب در میان اشکال برجسته آبی و یاسی" wrapperClassName="h-[260px] w-full overflow-hidden rounded-[28px]" className="h-full w-full object-cover" />
+              <SmartImage src="/assets/home/services-brand-banner.png" alt="نشان مهرآب در میان اشکال برجسته آبی و یاسی" wrapperClassName="h-[240px] w-full shrink-0 overflow-hidden rounded-[28px] sm:h-[288px]" className="h-full w-full object-cover" />
               <div className="flex flex-1 flex-col gap-2 p-6">
                 <h3 className="m-0 text-xl font-bold leading-relaxed">{showcase.servicesTitle}</h3>
                 <p className={descriptionClass}>{showcase.servicesDescription}</p>
