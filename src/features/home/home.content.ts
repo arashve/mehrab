@@ -1,8 +1,8 @@
 import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpeg';
-import securityBannerImg from '../../assets/images/mehrab_security_monitoring_1796490743233.png';
-import analyticsImg from '../../assets/images/mehrab_analytics_179649074323.png';
-import UpgradeImg from '../../assets/images/mehrab_upgrade_1796490743233.png';
-import aiBannerImg from '../../assets/images/mehrab_ai_decision_support_1796490743233.png';
+import securityBannerImg from '../../assets/images/87.jpeg';
+import analyticsImg from '../../assets/images/Component 6.jpg';
+import UpgradeImg from '../../assets/images/Component 7.jpeg';;
+import aiBannerImg from '../../assets/images/Component 6(1).jpg';
 
 /**
  * فایل محتوای صفحه خانه (Home)
@@ -169,15 +169,16 @@ export const HOME_CAPABILITIES_CONTENT = {
     },
   ] as HomeCapabilityVisualCardContent[],
   widgetCards: [
-    {
-      id: 'dynamic-reporting',
-      title: 'گزارش‌گیری پویا و تحلیل آماری',
+        {
+      id: 'modern-tech',
+      title: 'فناوری‌های مدرن و معماری مقیاس‌پذیر',
       description:
-        'ساخت گزارش‌های مدیریتی و مالی بدون وابستگی فنی، همراه با داشبوردهای تحلیلی و خروجی استاندارد اکسل.',
-      image: analyticsImg,
-      imageAlt: 'گزارش‌گیری پویا و تحلیل آماری در سامانه مهرآب',
-      action: 'web',
+        'طراحی‌شده با استانداردهای روز مهندسی نرم‌افزار برای پردازش سریع، پایداری بالا و توسعه پیوسته ماژول‌ها.',
+      image: UpgradeImg,
+      imageAlt: 'فناوری‌های مدرن و معماری مقیاس‌پذیر سامانه مهرآب',
+      action: 'get-started',
     },
+
     {
       id: 'ai',
       title: 'هوش مصنوعی مهرآب · تصمیم‌یار',
@@ -188,13 +189,13 @@ export const HOME_CAPABILITIES_CONTENT = {
       action: 'app',
     },
     {
-      id: 'modern-tech',
-      title: 'فناوری‌های مدرن و معماری مقیاس‌پذیر',
+      id: 'dynamic-reporting',
+      title: 'گزارش‌گیری پویا و تحلیل آماری',
       description:
-        'طراحی‌شده با استانداردهای روز مهندسی نرم‌افزار برای پردازش سریع، پایداری بالا و توسعه پیوسته ماژول‌ها.',
-      image: UpgradeImg,
-      imageAlt: 'فناوری‌های مدرن و معماری مقیاس‌پذیر سامانه مهرآب',
-      action: 'get-started',
+        'ساخت گزارش‌های مدیریتی و مالی بدون وابستگی فنی، همراه با داشبوردهای تحلیلی و خروجی استاندارد اکسل.',
+      image: analyticsImg,
+      imageAlt: 'گزارش‌گیری پویا و تحلیل آماری در سامانه مهرآب',
+      action: 'web',
     },
   ] as HomeCapabilityWidgetCardContent[],
 };
