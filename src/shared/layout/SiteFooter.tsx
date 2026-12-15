@@ -1,5 +1,6 @@
 import { SmartImage } from '../ui/SmartMedia';
 import { useSiteContent } from '../content/SiteContentProvider';
+import blakLogoUrl from '../../assets/images/blak_logo.svg';
 
 type FooterTab = 'get-started' | 'gallery';
 
@@ -36,7 +37,7 @@ export function SiteFooter({
               className="mb-5 inline-flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--md-sys-color-primary)]"
             >
               <SmartImage
-                src="/assets/aistudio/mehrab-logo-mark.png"
+                src={blakLogoUrl}
                 alt=""
                 wrapperClassName="relative h-12 w-12 overflow-hidden rounded-xl shrink-0"
                 className="h-full w-full object-contain"

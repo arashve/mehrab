@@ -1,7 +1,7 @@
 import gisBannerImg from '../../assets/images/mehrab_gis_minimal_map_1796453557301.jpeg';
 import securityBannerImg from '../../assets/images/87.jpeg';
 import analyticsImg from '../../assets/images/Component 6.jpg';
-import UpgradeImg from '../../assets/images/Component 7.jpeg';;
+import UpgradeImg from '../../assets/images/Component 7.jpeg';
 import aiBannerImg from '../../assets/images/Component 6(1).jpg';
 
 /**
